@@ -16,7 +16,6 @@ await migrate(db, { migrationsFolder: "drizzle" });
 const app = new Elysia()
   .use(cors())
   .use(openapi())
-  .get("/", () => "Hello Elysia")
   .use(files)
   .listen(3000);
 

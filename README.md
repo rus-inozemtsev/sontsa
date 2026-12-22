@@ -1,18 +1,16 @@
-# Elysia with Bun runtime
+# Sontsa API
 
-## Getting Started
-To get started with this template, simply paste this command into your terminal:
-```bash
-bun create elysia ./elysia-example
-```
+The API that stores the pictures shared from the Sontsa app. It is built with [Elysia](https://elysiajs.com) and runs on Bun.
 
 ## Development
-To start the development server run:
+Install the dependencies and start the development server:
+
 ```bash
+bun install
 bun run dev
 ```
 
-Open http://localhost:3000/ with your browser to see the result.
+The description of the API opens at http://localhost:3000/openapi.
 
 ## Environment Variables
 

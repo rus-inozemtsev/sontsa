@@ -8,10 +8,10 @@
         "@elysia/cors": "^1.4.3",
         "@elysia/openapi": "^1.4.17",
         "drizzle-orm": "0.45.4",
-        "elysia": "latest",
+        "elysia": "1.4.34",
       },
       "devDependencies": {
-        "bun-types": "latest",
+        "bun-types": "1.5.0",
         "drizzle-kit": "0.31.11",
       },
     },
