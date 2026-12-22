@@ -10,5 +10,8 @@ export const FilesModel = {
   }),
   uploadResponse: t.Object({ id: t.String({ format: "uuid" }) }),
   readParams: t.Object({ id: t.String({ format: "uuid" }) }),
-  readQuery: t.Object({ download: t.Optional(t.Boolean()) }),
+  readQuery: t.Object({
+    download: t.Optional(t.Boolean()),
+    timeZone: t.Optional(t.String()),
+  }),
 };

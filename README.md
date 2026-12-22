@@ -40,7 +40,8 @@ The server applies new migrations when it starts.
 ## Files
 
 - `POST /files` uploads a PNG picture from the `file` field of a form and returns its `id`
-- `GET /files/<id>` returns the picture, `GET /files/<id>?download=true` returns it as an attachment
+- `GET /files/<id>` returns the picture, `GET /files/<id>?download=true` returns it as an attachment named after the upload time in UTC
+- `GET /files/<id>?download=true&timeZone=Europe/Minsk` uses the given time zone in the name
 
 The full description of the API is at `/openapi`.
 
