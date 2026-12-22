@@ -1,1 +1,33 @@
+/**
+ * @see https://tailwindcss.com/docs/theme
+ */
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-kurale), serif;
+  --font-heading: var(--font-manrope), sans-serif;
+}
+
+@theme {
+  --animate-stitch: stitch 350ms ease-out backwards;
+  --animate-note: note 500ms ease-out 700ms backwards;
+
+  @keyframes stitch {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+
+  @keyframes note {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

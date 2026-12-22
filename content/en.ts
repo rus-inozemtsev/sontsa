@@ -1,0 +1,56 @@
+import type { Content } from "@/lib/content";
+
+export const en: Content = {
+  locale: "en",
+  title: "sontsa — a screenshot app with annotations",
+  description:
+    "Capture a screen, a window or an area, then add an arrow, some text or circle what matters by hand.",
+  headline: "The screenshot app we always wished we\u00a0had",
+  ornament:
+    "An ornament of red cross-stitches in a frame, with an arrow and the caption “сонца”",
+  languages: "Language",
+  features: {
+    ai: {
+      title: "AI-ready",
+      text: "Built-in MCP server and Linear\u00a0integration",
+    },
+    platforms: {
+      title: "On any system",
+      text: "macOS, Windows and\u00a0Linux",
+    },
+    keyboard: {
+      title: "Hands on the keyboard",
+      text: "and a digit",
+      screen: "screen",
+      window: "window",
+      area: "area",
+    },
+    sharing: { title: "Easy to share", text: "Snap, mark up, send" },
+    lightness: { title: "Nothing extra", text: "Light and\u00a0fast" },
+  },
+  drawing: {
+    toolbar: "Drawing tools",
+    tools: {
+      select: "Select",
+      text: "Text",
+      pen: "Pen",
+      arrow: "Arrow",
+      line: "Line",
+      rectangle: "Rectangle",
+      ellipse: "Ellipse",
+    },
+    color: "Color",
+    colors: {
+      black: "Black",
+      darkRed: "Dark red",
+      darkBlue: "Dark blue",
+      darkGreen: "Dark green",
+      white: "White",
+      yellow: "Yellow",
+      lightBlue: "Light blue",
+      pink: "Pink",
+    },
+    save: "Save as PNG",
+    layer: "Drawing over the page",
+  },
+};

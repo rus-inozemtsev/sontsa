@@ -16,7 +16,31 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `components/Landing.tsx`, and its texts in `content/`. The page auto-updates as you edit the file.
+
+## Code Checks
+
+The linter, the formatter and the type checker are built into [Bun](https://bun.sh/blog/bun-v1.5), so there is nothing else to install. They need Bun 1.5 or later: run `bun upgrade` to update it.
+
+| Command           | Action                                                      |
+| ----------------- | ----------------------------------------------------------- |
+| `bun lint`        | Finds problems in the code                                  |
+| `bun lint --fix`  | Finds problems and applies the safe fixes                   |
+| `bun fmt`         | Formats all files                                           |
+| `bun fmt --check` | Lists files that are not formatted and does not change them |
+| `bun check`       | Checks the types                                            |
+
+Run all checks before a commit:
+
+```bash
+bun lint && bun fmt --check && bun check
+```
+
+The rules and the ignored files are set in `bunfig.toml`.
+
+## Site Address
+
+Set the `SITE_URL` environment variable to the public address of the site when you build it. The canonical link, the Open Graph image, `robots.txt` and `sitemap.xml` use this address.
 
 ## Learn More
 

@@ -1,0 +1,56 @@
+import type { Content } from "@/lib/content";
+
+export const be: Content = {
+  locale: "be",
+  title: "sontsa — праграма для скрыншотаў з паметкамі",
+  description:
+    "Зніміце экран, акно або ўчастак і адразу дадайце стрэлку, тэкст ці абвядзіце галоўнае ад рукі.",
+  headline: "Праграма для скрыншотаў, якой не\u00a0хапала нам самім",
+  ornament:
+    "Арнамент з чырвоных крыжыкаў у рамцы, з подпісам «сонца» і стрэлкай",
+  languages: "Мова",
+  features: {
+    ai: {
+      title: "Гатова да ШІ",
+      text: "Убудаваны MCP\u2011сервер і\u00a0інтэграцыя з\u00a0Linear",
+    },
+    platforms: {
+      title: "На любой сістэме",
+      text: "macOS, Windows і\u00a0Linux",
+    },
+    keyboard: {
+      title: "Рукі на клавіятуры",
+      text: "і лічба",
+      screen: "экран",
+      window: "акно",
+      area: "участак",
+    },
+    sharing: { title: "Лёгка падзяліцца", text: "Зняў, пазначыў, адправіў" },
+    lightness: { title: "Нічога лішняга", text: "Лёгкая і\u00a0хуткая" },
+  },
+  drawing: {
+    toolbar: "Інструменты малявання",
+    tools: {
+      select: "Выбар",
+      text: "Тэкст",
+      pen: "Аловак",
+      arrow: "Стрэлка",
+      line: "Лінія",
+      rectangle: "Прамавугольнік",
+      ellipse: "Авал",
+    },
+    color: "Колер",
+    colors: {
+      black: "Чорны",
+      darkRed: "Цёмна-чырвоны",
+      darkBlue: "Цёмна-сіні",
+      darkGreen: "Цёмна-зялёны",
+      white: "Белы",
+      yellow: "Жоўты",
+      lightBlue: "Блакітны",
+      pink: "Ружовы",
+    },
+    save: "Захаваць у PNG",
+    layer: "Малюнак паверх старонкі",
+  },
+};

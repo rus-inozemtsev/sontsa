@@ -1,0 +1,56 @@
+import type { Content } from "@/lib/content";
+
+export const ru: Content = {
+  locale: "ru",
+  title: "sontsa — приложение для скриншотов с пометками",
+  description:
+    "Снимите экран, окно или область и сразу добавьте стрелку, текст или обведите главное от руки.",
+  headline: "Приложение для скриншотов, которого не\u00a0хватало нам самим",
+  ornament:
+    "Орнамент из красных крестиков в рамке, с подписью «сонца» и стрелкой",
+  languages: "Язык",
+  features: {
+    ai: {
+      title: "Готово к ИИ",
+      text: "Встроенный MCP\u2011сервер и\u00a0интеграция с\u00a0Linear",
+    },
+    platforms: {
+      title: "На любой системе",
+      text: "macOS, Windows и\u00a0Linux",
+    },
+    keyboard: {
+      title: "Руки на клавиатуре",
+      text: "и цифра",
+      screen: "экран",
+      window: "окно",
+      area: "область",
+    },
+    sharing: { title: "Легко поделиться", text: "Снял, отметил, отправил" },
+    lightness: { title: "Ничего лишнего", text: "Лёгкое и\u00a0быстрое" },
+  },
+  drawing: {
+    toolbar: "Инструменты рисования",
+    tools: {
+      select: "Выбор",
+      text: "Текст",
+      pen: "Карандаш",
+      arrow: "Стрелка",
+      line: "Линия",
+      rectangle: "Прямоугольник",
+      ellipse: "Овал",
+    },
+    color: "Цвет",
+    colors: {
+      black: "Чёрный",
+      darkRed: "Тёмно-красный",
+      darkBlue: "Тёмно-синий",
+      darkGreen: "Тёмно-зелёный",
+      white: "Белый",
+      yellow: "Жёлтый",
+      lightBlue: "Голубой",
+      pink: "Розовый",
+    },
+    save: "Сохранить в PNG",
+    layer: "Рисунок поверх страницы",
+  },
+};
