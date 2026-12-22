@@ -3,7 +3,7 @@
  * @see https://react.dev/reference/react/Suspense
  */
 import { Suspense } from "react";
-import { ButtonLink } from "@/components/ButtonLink";
+import { DownloadPictureLink } from "@/components/DownloadPictureLink";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
@@ -29,7 +29,7 @@ async function Picture({ id, texts }: PictureProps) {
         alt={texts.title}
         className="max-w-full border border-orange-200"
       />
-      <ButtonLink href={`${url}?download=true`}>{texts.download}</ButtonLink>
+      <DownloadPictureLink url={url} label={texts.download} />
     </>
   );
 }
