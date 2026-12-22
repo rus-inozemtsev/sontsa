@@ -24,6 +24,10 @@ The documentation is built with [Fumadocs](https://www.fumadocs.dev) and opens a
 
 Its pages are MDX files in `content/docs/`. The language is a part of the file name: `page.mdx` is Belarusian, `page.en.mdx` is English and `page.ru.mdx` is Russian. The texts of the interface are in `lib/i18n.ts`.
 
+## Legal Pages
+
+The Terms of Use and the Privacy Policy are MDX files in `content/legal/` and open at `/legal/terms` and `/legal/privacy`. The languages work in the same way as in the documentation. Update these pages and their dates when the products start to handle data in another way.
+
 ## Code Checks
 
 The linter, the formatter and the type checker are built into [Bun](https://bun.sh/blog/bun-v1.5), so there is nothing else to install. They need Bun 1.5 or later: run `bun upgrade` to update it.
@@ -66,3 +70,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## License
+
+The code is available under the [Apache License 2.0](LICENSE). You may read, change and distribute it if you keep the license and the [NOTICE](NOTICE) file with the link to the original source.
