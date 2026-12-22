@@ -8,10 +8,12 @@
   "dependencies": {
     "@elysia/cors": "^1.4.3",
     "@elysia/openapi": "^1.4.17",
+    "drizzle-orm": "0.45.4",
     "elysia": "latest"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "bun-types": "latest",
+    "drizzle-kit": "0.31.11"
   },
   "module": "src/index.js"
 }

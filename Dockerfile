@@ -12,5 +12,6 @@ FROM gcr.io/distroless/base-debian12:nonroot
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/server ./server
+COPY drizzle ./drizzle
 EXPOSE 3000
 CMD ["./server"]

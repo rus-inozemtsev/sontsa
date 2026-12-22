@@ -13,3 +13,33 @@ bun run dev
 ```
 
 Open http://localhost:3000/ with your browser to see the result.
+
+## Environment Variables
+
+| Variable               | Purpose                              |
+| ---------------------- | ------------------------------------ |
+| `DATABASE_URL`         | Address of the Postgres database     |
+| `S3_ENDPOINT`          | Address of the S3 storage            |
+| `S3_BUCKET`            | Bucket that stores the uploaded files |
+| `S3_REGION`            | Region of the S3 storage             |
+| `S3_ACCESS_KEY_ID`     | Access key of the S3 storage         |
+| `S3_SECRET_ACCESS_KEY` | Secret key of the S3 storage         |
+
+## Database
+
+The tables are described with [Drizzle](https://orm.drizzle.team), one table per file in `src/db/schema/`. `drizzle.config.ts` finds these files by a pattern, so a new table needs only a new file.
+
+After a change in the tables, create a migration and commit it:
+
+```bash
+bunx drizzle-kit generate
+```
+
+The server applies new migrations when it starts.
+
+## Files
+
+- `POST /files` uploads a PNG picture from the `file` field of a form and returns its `id`
+- `GET /files/<id>` returns the picture, `GET /files/<id>?download=true` returns it as an attachment
+
+The full description of the API is at `/openapi`.
