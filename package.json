@@ -6,6 +6,8 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
+    "@elysia/cors": "^1.4.3",
+    "@elysia/openapi": "^1.4.17",
     "elysia": "latest"
   },
   "devDependencies": {
