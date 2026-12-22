@@ -14,6 +14,13 @@ export type DrawingLabels = {
   layer: string;
 };
 
+/** Texts of the page with a shared picture. */
+type PictureTexts = {
+  title: string;
+  download: string;
+  missing: string;
+};
+
 /** Texts of the page in one language. */
 export type Content = {
   locale: Locale;
@@ -32,4 +39,5 @@ export type Content = {
     lightness: Feature;
   };
   drawing: DrawingLabels;
+  picture: PictureTexts;
 };

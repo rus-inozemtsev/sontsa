@@ -55,4 +55,9 @@ export const be: Content = {
     save: "Захаваць у PNG",
     layer: "Малюнак паверх старонкі",
   },
+  picture: {
+    title: "Малюнак",
+    download: "Спампаваць малюнак",
+    missing: "Такога малюнка няма",
+  },
 };

@@ -48,6 +48,10 @@ The rules and the ignored files are set in `bunfig.toml`.
 
 Set the `SITE_URL` environment variable to the public address of the site when you build it. The canonical link, the Open Graph image, `robots.txt` and `sitemap.xml` use this address.
 
+## Shared Pictures
+
+`/view/<id>`, `/en/view/<id>` and `/ru/view/<id>` show a picture that is uploaded from the desktop app. The pictures come from the API. Set the `API_URL` environment variable to use another API, for example a local one.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

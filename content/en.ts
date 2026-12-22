@@ -55,4 +55,9 @@ export const en: Content = {
     save: "Save as PNG",
     layer: "Drawing over the page",
   },
+  picture: {
+    title: "Picture",
+    download: "Download the picture",
+    missing: "There is no such picture",
+  },
 };

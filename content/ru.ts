@@ -55,4 +55,9 @@ export const ru: Content = {
     save: "Сохранить в PNG",
     layer: "Рисунок поверх страницы",
   },
+  picture: {
+    title: "Картинка",
+    download: "Скачать картинку",
+    missing: "Такой картинки нет",
+  },
 };
