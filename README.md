@@ -43,3 +43,7 @@ The server applies new migrations when it starts.
 - `GET /files/<id>` returns the picture, `GET /files/<id>?download=true` returns it as an attachment
 
 The full description of the API is at `/openapi`.
+
+## License
+
+The code is available under the [Apache License 2.0](LICENSE). You may read, change and distribute it if you keep the license and the [NOTICE](NOTICE) file with the link to the original source.
