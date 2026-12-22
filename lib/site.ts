@@ -1,8 +1,8 @@
 /** Name of the product. */
 export const NAME = "sontsa";
 
-/** Years of the product. */
-export const YEARS = "2025–2027";
+/** Year when the product appeared. */
+export const START_YEAR = 2025;
 
 /** GitHub account with the source code of all products. */
 export const GITHUB_URL = "https://github.com/rus-inozemtsev";

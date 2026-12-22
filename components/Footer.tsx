@@ -5,8 +5,10 @@
 import Link from "next/link";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
-import { GITHUB_URL, NAME, YEARS } from "@/lib/site";
+import { getProductTitle } from "@/lib/metadata";
+import { GITHUB_URL, START_YEAR } from "@/lib/site";
 import { legal } from "@/lib/source";
+import { getCurrentYear } from "@/lib/year";
 
 /** Styles of a footer link. */
 const LINK_CLASS =
@@ -15,20 +17,20 @@ const LINK_CLASS =
 /**
  * Renders the footer of the site in one language.
  *
- * - shows the name of the product with a link to the main page, its tagline and the years
+ * - shows the title of the product with a link to the main page
  * - shows links to the legal pages and to the GitHub account
+ * - shows the years of the product
  */
-export function Footer({ content }: { content: Content }) {
-  const { locale, tagline } = content;
+export async function Footer({ content }: { content: Content }) {
+  const { locale } = content;
   return (
-    <footer className="flex flex-col gap-4 text-base text-neutral-600 lg:flex-row lg:items-baseline lg:justify-between">
+    <footer className="flex flex-col gap-4 text-base text-neutral-600 lg:flex-row lg:items-baseline lg:gap-5">
       <p>
         <Link href={LOCALES[locale].path} className={LINK_CLASS}>
-          {NAME}
+          {await getProductTitle(content)}
         </Link>
-        , {tagline}, <span className="whitespace-nowrap">{YEARS}</span>
       </p>
-      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5">
+      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5 lg:ml-auto">
         {legal.getPages(locale).map(({ url, data }) => (
           <Link key={url} href={url} className={LINK_CLASS}>
             {data.title}
@@ -38,6 +40,9 @@ export function Footer({ content }: { content: Content }) {
           GitHub
         </a>
       </nav>
+      <p>
+        {START_YEAR}–{await getCurrentYear()}
+      </p>
     </footer>
   );
 }

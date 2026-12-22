@@ -32,7 +32,6 @@ type CookieTexts = {
 /** Texts of the page in one language. */
 export type Content = {
   locale: Locale;
-  title: string;
   description: string;
   tagline: string;
   headline: string;

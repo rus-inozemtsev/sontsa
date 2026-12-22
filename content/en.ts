@@ -2,10 +2,9 @@ import type { Content } from "@/lib/content";
 
 export const en: Content = {
   locale: "en",
-  title: "sontsa — a screenshot app with annotations",
   description:
-    "Capture a screen, a window or an area, then add an arrow, some text or circle what matters by hand.",
-  tagline: "a screenshot app",
+    "sontsa is a free, open-source screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link.",
+  tagline: "screenshot app",
   headline: "The screenshot app we always wished we\u00a0had",
   download: "Download for Mac",
   iosVersion: "Version for iOS",

@@ -11,8 +11,9 @@ import {
   LOCALES,
 } from "@/lib/locales";
 import { NAME, SITE_URL } from "@/lib/site";
+import { getCurrentYear } from "@/lib/year";
 
-type PageTexts = Pick<Content, "locale" | "title" | "description">;
+type PageTexts = Pick<Content, "locale" | "description"> & { title: string };
 
 export const viewport: Viewport = { themeColor: "#fff7ed" };
 
@@ -50,4 +51,14 @@ export function getMetadata(
     },
     twitter: { card: "summary_large_image", title, description },
   };
+}
+
+/** Returns the name of the product with its tagline and the current year. */
+export async function getProductTitle({ tagline }: Content) {
+  return `${NAME}, ${tagline} ${await getCurrentYear()}`;
+}
+
+/** Builds the metadata of the main page in one language. */
+export async function getHomeMetadata(content: Content) {
+  return getMetadata({ ...content, title: await getProductTitle(content) });
 }

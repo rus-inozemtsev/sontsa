@@ -18,11 +18,15 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `components/Landing.tsx`, and its texts in `content/`. The page auto-updates as you edit the file.
 
+## Languages
+
+The main language is English, its pages have no prefix. Belarusian pages start with `/be` and Russian pages start with `/ru`. Old addresses that start with `/en` redirect to the pages without the prefix.
+
 ## Documentation
 
-The documentation is built with [Fumadocs](https://www.fumadocs.dev) and opens at `/docs`, `/en/docs` and `/ru/docs`.
+The documentation is built with [Fumadocs](https://www.fumadocs.dev) and opens at `/docs`, `/be/docs` and `/ru/docs`.
 
-Its pages are MDX files in `content/docs/`. The language is a part of the file name: `page.mdx` is Belarusian, `page.en.mdx` is English and `page.ru.mdx` is Russian. The texts of the interface are in `lib/i18n.ts`.
+Its pages are MDX files in `content/docs/`. The language is a part of the file name: `page.mdx` is English, `page.be.mdx` is Belarusian and `page.ru.mdx` is Russian. The texts of the interface are in `lib/i18n.ts`.
 
 ## Legal Pages
 
@@ -54,7 +58,7 @@ Set the `SITE_URL` environment variable to the public address of the site when y
 
 ## Shared Pictures
 
-`/view/<id>`, `/en/view/<id>` and `/ru/view/<id>` show a picture that is uploaded from the desktop app. The pictures come from the API. Set the `API_URL` environment variable to use another API, for example a local one.
+`/view/<id>`, `/be/view/<id>` and `/ru/view/<id>` show a picture that is uploaded from the desktop app. The pictures come from the API. Set the `API_URL` environment variable to use another API, for example a local one.
 
 ## Learn More
 
