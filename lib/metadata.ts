@@ -4,8 +4,15 @@
  */
 import type { Metadata, Viewport } from "next";
 import type { Content } from "@/lib/content";
-import { DEFAULT_LOCALE, LANGUAGE_PATHS, LOCALES } from "@/lib/locales";
+import {
+  DEFAULT_LOCALE,
+  LANGUAGE_PATHS,
+  type LanguagePaths,
+  LOCALES,
+} from "@/lib/locales";
 import { NAME, SITE_URL } from "@/lib/site";
+
+type PageTexts = Pick<Content, "locale" | "title" | "description">;
 
 export const viewport: Viewport = { themeColor: "#fff7ed" };
 
@@ -16,8 +23,11 @@ export const viewport: Viewport = { themeColor: "#fff7ed" };
  * - links the page to its versions in other languages
  * - sets the data for link previews
  */
-export function getMetadata({ locale, title, description }: Content): Metadata {
-  const { path, openGraph } = LOCALES[locale];
+export function getMetadata(
+  { locale, title, description }: PageTexts,
+  paths: LanguagePaths = LANGUAGE_PATHS,
+): Metadata {
+  const path = paths[locale];
   return {
     metadataBase: new URL(SITE_URL),
     title,
@@ -26,15 +36,15 @@ export function getMetadata({ locale, title, description }: Content): Metadata {
     alternates: {
       canonical: path,
       languages: {
-        ...LANGUAGE_PATHS,
-        "x-default": LOCALES[DEFAULT_LOCALE].path,
+        ...paths,
+        "x-default": paths[DEFAULT_LOCALE],
       },
     },
     openGraph: {
       type: "website",
       url: path,
       siteName: NAME,
-      locale: openGraph,
+      locale: LOCALES[locale].openGraph,
       title,
       description,
     },

@@ -1,3 +1,7 @@
+/**
+ * @see https://www.fumadocs.dev/docs/mdx/next
+ */
+import { createMDX } from "fumadocs-mdx/next";
 import withRspack from "next-rspack";
 
 import type { NextConfig } from "next";
@@ -9,4 +13,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 };
 
-export default withRspack(nextConfig);
+const withMDX = createMDX();
+
+export default withRspack(withMDX(nextConfig));

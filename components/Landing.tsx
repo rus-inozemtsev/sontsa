@@ -2,14 +2,17 @@
  * @see https://nextjs.org/docs/app/guides/json-ld
  * @see https://schema.org/SoftwareApplication
  */
+import Link from "next/link";
 import { DownloadButton } from "@/components/DownloadButton";
 import { DrawingLayer } from "@/components/DrawingLayer";
 import { Feature } from "@/components/Feature";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Logo } from "@/components/Logo";
 import { Ornament } from "@/components/Ornament";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
 import { NAME, SITE_URL } from "@/lib/site";
+import { getDocsPaths } from "@/lib/source";
 
 /** Corners of the selection frame around the ornament. */
 const FRAME_CORNERS = [
@@ -52,12 +55,7 @@ export function Landing({ content }: { content: Content }) {
       />
 
       <header className="flex flex-wrap items-center justify-between gap-y-2">
-        <span className="flex items-center gap-2.5 font-heading text-xl font-medium tracking-tight">
-          <svg viewBox="-3.5 -3.5 7 7" className="size-8" aria-hidden="true">
-            <Ornament />
-          </svg>
-          {NAME}
-        </span>
+        <Logo />
         <DrawingLayer labels={drawing} />
         <LanguageSwitcher current={locale} label={content.languages} />
       </header>
@@ -68,7 +66,15 @@ export function Landing({ content }: { content: Content }) {
             <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
               {headline}
             </h1>
-            <DownloadButton label={content.download} />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <DownloadButton label={content.download} />
+              <Link
+                href={getDocsPaths()[locale] ?? "/docs"}
+                className="border-b border-neutral-950/25 hover:border-neutral-950"
+              >
+                {content.firstLaunch}
+              </Link>
+            </div>
           </div>
           <svg
             viewBox="-4.4 -4.4 8.8 10.4"

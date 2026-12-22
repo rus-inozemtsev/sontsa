@@ -7,6 +7,7 @@ export const en: Content = {
     "Capture a screen, a window or an area, then add an arrow, some text or circle what matters by hand.",
   headline: "The screenshot app we always wished we\u00a0had",
   download: "Download for Mac",
+  firstLaunch: "How to open it the first time",
   ornament:
     "An ornament of red cross-stitches in a frame, with an arrow and the caption “сонца”",
   languages: "Language",

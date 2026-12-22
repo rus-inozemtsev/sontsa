@@ -18,6 +18,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `components/Landing.tsx`, and its texts in `content/`. The page auto-updates as you edit the file.
 
+## Documentation
+
+The documentation is built with [Fumadocs](https://www.fumadocs.dev) and opens at `/docs`, `/en/docs` and `/ru/docs`.
+
+Its pages are MDX files in `content/docs/`. The language is a part of the file name: `page.mdx` is Belarusian, `page.en.mdx` is English and `page.ru.mdx` is Russian. The texts of the interface are in `lib/i18n.ts`.
+
 ## Code Checks
 
 The linter, the formatter and the type checker are built into [Bun](https://bun.sh/blog/bun-v1.5), so there is nothing else to install. They need Bun 1.5 or later: run `bun upgrade` to update it.

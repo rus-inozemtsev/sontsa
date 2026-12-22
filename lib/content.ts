@@ -21,6 +21,7 @@ export type Content = {
   description: string;
   headline: string;
   download: string;
+  firstLaunch: string;
   ornament: string;
   languages: string;
   features: {

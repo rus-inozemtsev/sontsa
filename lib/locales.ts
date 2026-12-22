@@ -10,7 +10,10 @@ export type Locale = keyof typeof LOCALES;
 /** Language of the main page. */
 export const DEFAULT_LOCALE: Locale = "be";
 
-/** Addresses of the page in each language. */
-export const LANGUAGE_PATHS = Object.fromEntries(
+/** Addresses of one page in each language. */
+export type LanguagePaths = Partial<Record<Locale, string>>;
+
+/** Addresses of the main page in each language. */
+export const LANGUAGE_PATHS: LanguagePaths = Object.fromEntries(
   Object.entries(LOCALES).map(([locale, { path }]) => [locale, path]),
 );
