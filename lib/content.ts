@@ -20,6 +20,7 @@ export type Content = {
   title: string;
   description: string;
   headline: string;
+  download: string;
   ornament: string;
   languages: string;
   features: {

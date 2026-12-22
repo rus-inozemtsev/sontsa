@@ -2,6 +2,7 @@
  * @see https://nextjs.org/docs/app/guides/json-ld
  * @see https://schema.org/SoftwareApplication
  */
+import { DownloadButton } from "@/components/DownloadButton";
 import { DrawingLayer } from "@/components/DrawingLayer";
 import { Feature } from "@/components/Feature";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -22,7 +23,7 @@ const FRAME_CORNERS = [
  * Renders the landing page in one language.
  *
  * - shows the drawing tools and the language switcher
- * - shows the headline with the ornament
+ * - shows the headline with the download button and the ornament
  * - shows the product features
  */
 export function Landing({ content }: { content: Content }) {
@@ -63,9 +64,12 @@ export function Landing({ content }: { content: Content }) {
 
       <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-4 py-2 sm:gap-6 lg:gap-8">
         <div className="relative z-1 grid items-center gap-3 lg:grid-cols-3 lg:gap-5">
-          <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:col-span-2 lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
-            {headline}
-          </h1>
+          <div className="flex flex-col items-start gap-4 lg:col-span-2 lg:gap-6">
+            <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
+              {headline}
+            </h1>
+            <DownloadButton label={content.download} />
+          </div>
           <svg
             viewBox="-4.4 -4.4 8.8 10.4"
             role="img"
