@@ -5,12 +5,12 @@
 import type { ResolvingMetadata } from "next";
 import { DocsArticle } from "@/components/DocsArticle";
 import { be } from "@/content/be";
-import { getDocsMetadata, getDocsParams } from "@/lib/source";
+import { getPageMetadata, getPageParams, source } from "@/lib/source";
 
 type PageProps = { params: Promise<{ slug?: string[] }> };
 
 export function generateStaticParams() {
-  return getDocsParams(be.locale);
+  return getPageParams(source, be.locale);
 }
 
 export async function generateMetadata(
@@ -18,7 +18,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ) {
   const { slug } = await params;
-  return getDocsMetadata(be.locale, slug, parent);
+  return getPageMetadata(source, be.locale, slug, parent);
 }
 
 export default async function Page({ params }: PageProps) {

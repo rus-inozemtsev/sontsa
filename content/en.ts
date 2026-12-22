@@ -5,8 +5,11 @@ export const en: Content = {
   title: "sontsa — a screenshot app with annotations",
   description:
     "Capture a screen, a window or an area, then add an arrow, some text or circle what matters by hand.",
+  tagline: "a screenshot app",
   headline: "The screenshot app we always wished we\u00a0had",
   download: "Download for Mac",
+  iosVersion: "Version for iOS",
+  androidVersion: "Version for Android",
   firstLaunch: "How to open it the first time",
   ornament:
     "An ornament of red cross-stitches in a frame, with an arrow and the caption “сонца”",
@@ -59,5 +62,11 @@ export const en: Content = {
     title: "Picture",
     download: "Download the picture",
     missing: "There is no such picture",
+  },
+  cookies: {
+    title: "Cookie notice",
+    text: "We do not set cookies for ads or analytics. Your browser will only remember that you closed this message.",
+    more: "Learn more",
+    close: "Got it",
   },
 };

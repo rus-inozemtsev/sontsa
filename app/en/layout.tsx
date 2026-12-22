@@ -10,5 +10,5 @@ export { viewport } from "@/lib/metadata";
 export const metadata = getMetadata(en);
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <Document locale={en.locale}>{children}</Document>;
+  return <Document content={en}>{children}</Document>;
 }

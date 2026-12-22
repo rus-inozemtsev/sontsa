@@ -21,13 +21,24 @@ type PictureTexts = {
   missing: string;
 };
 
+/** Texts of the message about cookies. */
+type CookieTexts = {
+  title: string;
+  text: string;
+  more: string;
+  close: string;
+};
+
 /** Texts of the page in one language. */
 export type Content = {
   locale: Locale;
   title: string;
   description: string;
+  tagline: string;
   headline: string;
   download: string;
+  iosVersion: string;
+  androidVersion: string;
   firstLaunch: string;
   ornament: string;
   languages: string;
@@ -40,4 +51,5 @@ export type Content = {
   };
   drawing: DrawingLabels;
   picture: PictureTexts;
+  cookies: CookieTexts;
 };

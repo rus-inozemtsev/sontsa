@@ -1,10 +1,16 @@
 /**
  * @see https://tailwindcss.com/docs/theme
+ * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
  * @see https://www.fumadocs.dev/docs/ui/theme
  */
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+
+@custom-variant ios (&:where([data-os="ios"] *));
+@custom-variant android (&:where([data-os="android"] *));
+@custom-variant phone (&:where([data-os] *));
+@custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
 
 @theme inline {
   --font-sans: var(--font-kurale), serif;

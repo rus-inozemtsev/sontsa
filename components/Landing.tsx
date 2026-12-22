@@ -3,16 +3,18 @@
  * @see https://schema.org/SoftwareApplication
  */
 import Link from "next/link";
+import { ComingSoon } from "@/components/ComingSoon";
 import { DownloadButton } from "@/components/DownloadButton";
 import { DrawingLayer } from "@/components/DrawingLayer";
 import { Feature } from "@/components/Feature";
+import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { Ornament } from "@/components/Ornament";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
 import { NAME, SITE_URL } from "@/lib/site";
-import { getDocsPaths } from "@/lib/source";
+import { getPagePaths, source } from "@/lib/source";
 
 /** Corners of the selection frame around the ornament. */
 const FRAME_CORNERS = [
@@ -26,8 +28,9 @@ const FRAME_CORNERS = [
  * Renders the landing page in one language.
  *
  * - shows the drawing tools and the language switcher
- * - shows the headline with the download button and the ornament
- * - shows the product features
+ * - shows the headline with the ornament
+ * - shows the download button, or the name of the future version on a phone
+ * - shows the product features and the footer
  */
 export function Landing({ content }: { content: Content }) {
   const { locale, description, headline, features, drawing } = content;
@@ -60,27 +63,35 @@ export function Landing({ content }: { content: Content }) {
         <LanguageSwitcher current={locale} label={content.languages} />
       </header>
 
-      <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-4 py-2 sm:gap-6 lg:gap-8">
-        <div className="relative z-1 grid items-center gap-3 lg:grid-cols-3 lg:gap-5">
-          <div className="flex flex-col items-start gap-4 lg:col-span-2 lg:gap-6">
+      <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-8 py-8 lg:py-2">
+        <div className="relative z-1 grid items-center gap-8 lg:grid-cols-3 lg:gap-5">
+          <div className="flex flex-col items-start gap-5 lg:col-span-2 lg:gap-6">
             <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
               {headline}
             </h1>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 phone:hidden">
               <DownloadButton label={content.download} />
               <Link
-                href={getDocsPaths()[locale] ?? "/docs"}
+                href={getPagePaths(source)[locale] ?? "/docs"}
                 className="border-b border-neutral-950/25 hover:border-neutral-950"
               >
                 {content.firstLaunch}
               </Link>
             </div>
+            <ComingSoon
+              label={content.iosVersion}
+              className="hidden ios:inline-flex"
+            />
+            <ComingSoon
+              label={content.androidVersion}
+              className="hidden android:inline-flex"
+            />
           </div>
           <svg
             viewBox="-4.4 -4.4 8.8 10.4"
             role="img"
             aria-label={content.ornament}
-            className="justify-self-center h-20 sm:h-56 lg:h-72"
+            className="order-first h-56 justify-self-center lg:order-none lg:h-72"
           >
             <Ornament isAnimated />
             <g
@@ -117,7 +128,7 @@ export function Landing({ content }: { content: Content }) {
           </svg>
         </div>
 
-        <ul className="relative isolate grid grid-cols-2 lg:grid-cols-4">
+        <ul className="relative isolate grid sm:grid-cols-2 lg:grid-cols-4">
           <Feature
             title={features.ai.title}
             className="lg:col-span-2"
@@ -134,7 +145,7 @@ export function Landing({ content }: { content: Content }) {
           </Feature>
           <Feature
             title={features.keyboard.title}
-            className="col-span-2 lg:col-span-1 lg:row-span-2"
+            className="sm:col-span-2 lg:col-span-1 lg:row-span-2"
             glow="bg-linear-to-br from-sky-700/15 to-sky-600/30"
           >
             <kbd className="font-heading">⌃ ⌥ ⌘</kbd> {features.keyboard.text}
@@ -163,6 +174,8 @@ export function Landing({ content }: { content: Content }) {
           </Feature>
         </ul>
       </main>
+
+      <Footer content={content} />
     </div>
   );
 }
