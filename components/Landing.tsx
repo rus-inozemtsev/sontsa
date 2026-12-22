@@ -65,11 +65,11 @@ export function Landing({ content }: { content: Content }) {
 
       <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-8 py-8 lg:py-2">
         <div className="relative z-1 grid items-center gap-8 lg:grid-cols-3 lg:gap-5">
-          <div className="flex flex-col items-start gap-5 lg:col-span-2 lg:gap-6">
+          <div className="flex flex-col items-center gap-5 text-center lg:col-span-2 lg:items-start lg:gap-6 lg:text-left">
             <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
               {headline}
             </h1>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 phone:hidden">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
               <DownloadButton label={content.download} />
               <Link
                 href={getPagePaths(source)[locale] ?? "/docs"}

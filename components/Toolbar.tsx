@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * @see https://tailwindcss.com/docs/scrollbar-width
+ * @see https://tailwindcss.com/docs/flex-wrap
  * @see https://react.dev/reference/react/useSyncExternalStore
  * @see https://react.dev/reference/react-dom/flushSync
  * @see https://lucide.dev/guide/packages/lucide-react
@@ -152,7 +152,7 @@ export function Toolbar({
       role="toolbar"
       aria-label={labels.toolbar}
       onPointerDown={(event) => event.stopPropagation()}
-      className="relative z-20 order-last flex w-full items-start gap-1 scrollbar-none overflow-x-auto p-1 sm:justify-center lg:order-none lg:min-h-14 lg:w-auto"
+      className="relative z-20 order-last flex w-full flex-wrap items-start justify-center gap-1 p-1 lg:order-none lg:min-h-14 lg:w-auto lg:flex-nowrap"
     >
       <div className="mr-3">
         <WithCaption caption={isMac && "⌃S"}>
@@ -182,7 +182,11 @@ export function Toolbar({
           </button>
         </WithCaption>
       ))}
-      <div role="group" aria-label={labels.color} className="ml-3 flex gap-1">
+      <div
+        role="group"
+        aria-label={labels.color}
+        className="flex gap-1 sm:ml-3"
+      >
         {COLORS.map(({ value, name }, index) => (
           <WithCaption key={value} caption={isMac && `⌥${index + 1}`}>
             <button
