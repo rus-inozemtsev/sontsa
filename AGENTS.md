@@ -19,7 +19,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Project rules
 
 - Use only colors from the default Tailwind CSS palette.
-- Use only sizes from the default Tailwind CSS scale: no pixel values and no arbitrary values.
+- Use only sizes from the default Tailwind CSS scale: no pixel values, no rem values and no arbitrary values.
 - Keep the spacing inside an element smaller than or equal to the spacing around it.
 - The site is SSR/SSG first: take this into account in every extension of its functionality.
 - Render on the server by default, at build time where possible.
