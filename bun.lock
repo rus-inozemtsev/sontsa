@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ert3-web",
+      "name": "sontsa-website",
       "dependencies": {
         "lucide-react": "^1.95.0",
         "modern-screenshot": "4.7.0",
