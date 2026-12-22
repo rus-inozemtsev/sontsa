@@ -1,8 +1,10 @@
 /**
  * @see https://www.fumadocs.dev/docs/manual-installation/next
+ * @see https://www.fumadocs.dev/docs/ui/components/callout
  * @see https://www.fumadocs.dev/docs/ui/components/steps
  * @see https://nextjs.org/docs/app/api-reference/functions/not-found
  */
+import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import {
   DocsBody,
@@ -33,9 +35,18 @@ export async function DocsArticle({ locale, slug }: DocsArticleProps) {
   return (
     <DocsPage toc={toc}>
       <DocsTitle className="font-heading">{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
-      <DocsBody className="prose-headings:font-heading">
-        <Text components={{ ...defaultMdxComponents, Step, Steps }} />
+      <DocsDescription className="text-xl">
+        {page.data.description}
+      </DocsDescription>
+      <DocsBody className="text-lg prose-headings:font-heading prose-img:border">
+        <Text
+          components={{
+            ...defaultMdxComponents,
+            Callout: (props) => <Callout {...props} className="text-base" />,
+            Step,
+            Steps,
+          }}
+        />
       </DocsBody>
     </DocsPage>
   );

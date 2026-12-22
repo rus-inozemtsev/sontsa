@@ -23,7 +23,7 @@ type DocumentProps = { locale: Locale; children: ReactNode };
 export function Document({ locale, children }: DocumentProps) {
   return (
     <html lang={locale} className={`${manrope.variable} ${kurale.variable}`}>
-      <body className="bg-orange-50 font-sans text-neutral-950 antialiased">
+      <body className="bg-orange-50 font-sans text-lg text-neutral-950 antialiased">
         {children}
       </body>
     </html>
