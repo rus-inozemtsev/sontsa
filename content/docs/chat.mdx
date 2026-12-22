@@ -3,7 +3,7 @@ title: Chat with Claude and MCP
 description: What the chat next to the canvas can do, what it needs and which commands Claude can use.
 ---
 
-The chat is to the right of the canvas. Ask Claude about a screenshot, or ask it to correct the texts that you added to the canvas. The chat is available in Sontsa 0.1.5 and later.
+The chat is to the right of the canvas. Ask Claude about a screenshot, or ask it to correct the texts and move the arrows that you added to the canvas. The chat is available in Sontsa 0.1.5 and later.
 
 ## What you need
 
@@ -19,7 +19,7 @@ If you are not signed in, press **Sign in** in the chat and finish the sign-in i
 3. To start again, press **New chat** at the top of the panel. Chats are not saved.
 
 <Callout title="Claude sees the canvas">
-  A picture of the whole canvas and the list of its texts are sent to Claude
+  A picture of the whole canvas and the list of its objects are sent to Claude
   together with your message, if the canvas has changed since the last one. The
   chat does not show this picture. Before you send a message, remove from the
   canvas everything that you do not want to send.
@@ -29,16 +29,19 @@ If you are not signed in, press **Sign in** in the chat and finish the sign-in i
 
 Claude chooses the command itself: describe what you need in your own words.
 
-| Command     | What it does                               | Parameters                                          | Example request                  |
-| ----------- | ------------------------------------------ | --------------------------------------------------- | -------------------------------- |
-| `edit_text` | Replaces the text of a label on the canvas | `id`: number of the label<br />`text`: its new text | “Correct the typos in my labels” |
+| Command       | What it does                                    | Parameters                                                                                                                         | Example request                          |
+| ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `edit_text`   | Replaces the text of a label on the canvas      | `id`: number of the label<br />`text`: its new text                                                                                | “Correct the typos in my labels”         |
+| `move_object` | Changes the position of an object on the canvas | `id`: number of the object<br />`start`: its new start or top left corner<br />`end`: its new end or bottom right corner, optional | “Place the arrows closer to the buttons” |
 
-The position, the color and the font size of the label stay the same. To undo a change, ask Claude to put the previous text back.
+`edit_text` keeps the position, the color and the font size of the label. To undo a change, ask Claude to put the previous text back.
+
+`move_object` works with arrows, lines, frames, ovals, pen drawings, labels and screenshots. It can move both ends of an arrow or a line and stretch a frame or an oval; other objects keep their size. The color, the line width and the text stay the same. To undo a move, ask Claude to put everything back as it was: it returns the objects to their position before the last request that moved them. You cannot go back several requests.
 
 ## What the chat cannot do
 
 - Change text inside a screenshot: it is a part of the picture. Claude can suggest the correct text.
-- Move, draw or delete anything on the canvas.
+- Add new objects to the canvas, delete them or change their color.
 - Read files or run programs on your computer.
 
 ## How MCP works here
