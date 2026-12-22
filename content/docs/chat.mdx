@@ -34,9 +34,15 @@ Claude chooses the command itself: describe what you need in your own words.
 | `edit_text`   | Replaces the text of a label on the canvas      | `id`: number of the label<br />`text`: its new text                                                                                | “Correct the typos in my labels”         |
 | `move_object` | Changes the position of an object on the canvas | `id`: number of the object<br />`start`: its new start or top left corner<br />`end`: its new end or bottom right corner, optional | “Place the arrows closer to the buttons” |
 
-`edit_text` keeps the position, the color and the font size of the label. To undo a change, ask Claude to put the previous text back.
+`edit_text` keeps the position, the color and the font size of the label.
 
-`move_object` works with arrows, lines, frames, ovals, pen drawings, labels and screenshots. It can move both ends of an arrow or a line and stretch a frame or an oval; other objects keep their size. The color, the line width and the text stay the same. To undo a move, ask Claude to put everything back as it was: it returns the objects to their position before the last request that moved them. You cannot go back several requests.
+`move_object` works with arrows, lines, frames, ovals, pen drawings, labels and screenshots. It can move both ends of an arrow or a line and stretch a frame or an oval; other objects keep their size. The color, the line width and the text stay the same.
+
+### How to undo a change
+
+Click the canvas and press `Cmd+Z` (`Ctrl+Z` on Windows). Press it again to go back several steps.
+
+You can also ask Claude to put everything back as it was. This way it undoes only the last request that moved the objects.
 
 ## What the chat cannot do
 
