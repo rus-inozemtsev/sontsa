@@ -37,11 +37,13 @@ The linter, the formatter and the type checker are built into [Bun](https://bun.
 | `bun fmt --check` | Lists files that are not formatted and does not change them |
 | `bun check`       | Checks the types                                            |
 
-Run all checks before a commit:
+Run all checks:
 
 ```bash
 bun lint && bun fmt --check && bun check
 ```
+
+[Husky](https://typicode.github.io/husky/) runs the same checks before each commit and stops the commit if one of them fails. `bun install` turns the hook on, and the checks themselves are in `.husky/pre-commit`.
 
 The rules and the ignored files are set in `bunfig.toml`.
 
