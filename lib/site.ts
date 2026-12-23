@@ -11,8 +11,8 @@ export const GITHUB_URL = "https://github.com/rus-inozemtsev";
 
 /** Addresses of the main page of the studio in each language. */
 export const STUDIO_URLS: Record<Locale, string> = {
-  en: "https://plotno.by/en",
-  be: "https://plotno.by",
+  en: "https://plotno.by",
+  be: "https://plotno.by/be",
   ru: "https://plotno.by/ru",
 };
 
