@@ -3,7 +3,7 @@ import type { Content } from "@/lib/content";
 export const en: Content = {
   locale: "en",
   description:
-    "sontsa is a free, open-source screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link. Every essential has a keyboard shortcut.",
+    "Sontsa is a free, open-source screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link. Every essential has a keyboard shortcut.",
   tagline: "screenshot app",
   headline: "The screenshot app we always wished we\u00a0had",
   download: "Download for Mac",
@@ -11,7 +11,7 @@ export const en: Content = {
   androidVersion: "Version for Android",
   firstLaunch: "How to open it the first time",
   ornament:
-    "An ornament of red cross-stitches in a frame, with an arrow and the caption “сонца”",
+    "An ornament of red cross-stitches in a frame, with an arrow and the caption “Сонца”",
   languages: "Language",
   features: {
     ai: {

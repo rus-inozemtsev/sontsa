@@ -132,7 +132,7 @@ export function Landing({ content }: { content: Content }) {
               fontSize={1.05}
               className="animate-note fill-neutral-950 font-heading font-semibold tracking-tight"
             >
-              сонца
+              Сонца
             </text>
           </svg>
         </div>

@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/locales";
 
 /** Name of the product. */
-export const NAME = "sontsa";
+export const NAME = "Sontsa";
 
 /** Year when the product appeared. */
 export const START_YEAR = 2025;
