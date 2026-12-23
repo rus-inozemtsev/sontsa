@@ -1,7 +1,6 @@
 "use client";
 
 /**
- * @see https://tailwindcss.com/docs/scrollbar-width
  * @see https://react.dev/reference/react/useSyncExternalStore
  * @see https://react.dev/reference/react-dom/flushSync
  * @see https://lucide.dev/guide/packages/lucide-react
@@ -152,7 +151,7 @@ export function Toolbar({
       role="toolbar"
       aria-label={labels.toolbar}
       onPointerDown={(event) => event.stopPropagation()}
-      className="relative z-20 order-last flex w-full items-start gap-1 scrollbar-none overflow-x-auto p-1 sm:justify-center lg:order-none lg:min-h-14 lg:w-auto"
+      className="relative z-20 -mb-8 flex min-h-14 items-start gap-1 self-start"
     >
       <div className="mr-3">
         <WithCaption caption={isMac && "⌃S"}>

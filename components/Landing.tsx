@@ -27,7 +27,8 @@ const FRAME_CORNERS = [
 /**
  * Renders the landing page in one language.
  *
- * - shows the drawing tools and the language switcher
+ * - shows the logo and the language switcher
+ * - on a desktop — shows the drawing tools above the headline
  * - shows the headline with the ornament
  * - shows the download button, or the name of the future version on a phone
  * - shows the product features and the footer
@@ -59,11 +60,13 @@ export function Landing({ content }: { content: Content }) {
 
       <header className="flex flex-wrap items-center justify-between gap-y-2">
         <Logo />
-        <DrawingLayer labels={drawing} />
         <LanguageSwitcher current={locale} label={content.languages} />
       </header>
 
-      <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-8 py-8 lg:py-2">
+      <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-8 py-8 lg:pt-8 lg:pb-2">
+        <div className="hidden lg:contents phone:hidden">
+          <DrawingLayer labels={drawing} />
+        </div>
         <div className="relative z-1 grid items-center gap-8 lg:grid-cols-3 lg:gap-5">
           <div className="flex flex-col items-center gap-5 text-center lg:col-span-2 lg:items-start lg:gap-6 lg:text-left">
             <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">

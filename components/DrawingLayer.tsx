@@ -268,7 +268,7 @@ export function DrawingLayer({ labels }: { labels: DrawingLabels }) {
   /** Clears the selection and downloads the page with the drawing. */
   async function handleSave() {
     flushSync(() => setSelectedId(null));
-    await downloadPage(svgRef.current!.closest("header")!.parentElement!);
+    await downloadPage(svgRef.current!.closest("main")!.parentElement!);
   }
 
   return (
