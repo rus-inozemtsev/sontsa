@@ -28,7 +28,7 @@ const FRAME_CORNERS = [
 /**
  * Renders the landing page in one language.
  *
- * - shows the link to the studio, the logo and the language switcher
+ * - shows the logo, the link to the studio and the language switcher
  * - on a desktop — shows the drawing tools above the headline
  * - shows the headline with the ornament
  * - shows the download button, or the name of the future version on a phone
@@ -60,9 +60,9 @@ export function Landing({ content }: { content: Content }) {
       />
 
       <header className="flex flex-wrap items-center justify-between gap-y-2">
-        <div className="flex items-center gap-4 sm:gap-6">
-          <StudioLink locale={locale} />
+        <div className="flex items-center gap-2">
           <Logo />
+          <StudioLink locale={locale} />
         </div>
         <LanguageSwitcher current={locale} label={content.languages} />
       </header>

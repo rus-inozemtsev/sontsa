@@ -1,19 +1,17 @@
-/**
- * @see https://lucide.dev/guide/packages/lucide-react
- */
-import { ArrowLeft } from "lucide-react";
 import type { Locale } from "@/lib/locales";
 import { STUDIO_URLS } from "@/lib/site";
 
-/** Renders a link back to the site of the studio in the same language. */
+/** Renders a caption with a link to the site of the studio in the same language. */
 export function StudioLink({ locale }: { locale: Locale }) {
   return (
     <a
       href={STUDIO_URLS[locale]}
-      className="flex items-center gap-1 text-neutral-600 hover:text-neutral-950"
+      className="group -mx-3 -mt-2 -mb-3.5 px-3 py-4 text-xs leading-none text-neutral-600 hover:text-neutral-950"
     >
-      <ArrowLeft className="size-4" aria-hidden="true" />
-      plotno
+      by{" "}
+      <span className="border-b border-neutral-950/25 group-hover:border-neutral-950">
+        plotno
+      </span>
     </a>
   );
 }
