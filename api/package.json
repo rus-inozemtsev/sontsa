@@ -1,0 +1,21 @@
+{
+  "name": "sontsa-api",
+  "version": "1.0.50",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "prepare": "bun --bun husky"
+  },
+  "dependencies": {
+    "@elysia/cors": "^1.4.3",
+    "@elysia/openapi": "^1.4.17",
+    "drizzle-orm": "0.45.4",
+    "elysia": "1.4.34"
+  },
+  "devDependencies": {
+    "bun-types": "1.5.0",
+    "drizzle-kit": "0.31.11",
+    "husky": "9.1.7"
+  },
+  "module": "src/index.js"
+}

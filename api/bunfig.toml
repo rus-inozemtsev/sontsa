@@ -1,0 +1,8 @@
+# @see https://bun.sh/docs/lint
+# @see https://bun.sh/docs/format
+
+[lint.rules]
+curly = "error"
+
+[fmt]
+ignorePatterns = ["drizzle/"]
