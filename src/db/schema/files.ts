@@ -7,5 +7,7 @@ import { pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 export const files = pgTable("files", {
   id: uuid().primaryKey(),
   type: text().notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });

@@ -13,12 +13,8 @@ import { files } from "./modules/files";
 
 await migrate(db, { migrationsFolder: "drizzle" });
 
-const app = new Elysia()
-  .use(cors())
-  .use(openapi())
-  .use(files)
-  .listen(3000);
+const app = new Elysia().use(cors()).use(openapi()).use(files).listen(3000);
 
 console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
+  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,
 );
