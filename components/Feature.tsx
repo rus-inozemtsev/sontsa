@@ -18,7 +18,9 @@ type FeatureProps = {
  */
 export function Feature({ title, glow, className, children }: FeatureProps) {
   return (
-    <li className={`relative py-3 pr-4 sm:py-5 sm:pr-6 ${className ?? ""}`}>
+    <li
+      className={`relative py-3 pr-4 sm:py-5 sm:pr-6 lg:py-6 ${className ?? ""}`}
+    >
       <div
         aria-hidden="true"
         className={`absolute -inset-4 -z-10 blur-2xl ${glow}`}

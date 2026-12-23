@@ -63,38 +63,40 @@ export function Landing({ content }: { content: Content }) {
         <LanguageSwitcher current={locale} label={content.languages} />
       </header>
 
-      <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-8 py-8 lg:pt-8 lg:pb-2">
-        <div className="hidden lg:contents phone:hidden">
-          <DrawingLayer labels={drawing} />
-        </div>
-        <div className="relative z-1 grid items-center gap-8 lg:grid-cols-3 lg:gap-5">
-          <div className="flex flex-col items-center gap-5 text-center lg:col-span-2 lg:items-start lg:gap-6 lg:text-left">
-            <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
-              {headline}
-            </h1>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
-              <DownloadButton label={content.download} />
-              <Link
-                href={getPagePaths(source)[locale] ?? "/docs"}
-                className="border-b border-neutral-950/25 hover:border-neutral-950"
-              >
-                {content.firstLaunch}
-              </Link>
+      <main className="flex w-full max-w-6xl flex-1 self-center flex-col justify-center gap-8 py-8 lg:justify-evenly lg:gap-12 lg:pt-8 lg:pb-2">
+        <div className="grid items-center gap-8 lg:grid-cols-3 lg:gap-5">
+          <div className="flex flex-col gap-10 lg:col-span-2">
+            <div className="hidden lg:contents phone:hidden">
+              <DrawingLayer labels={drawing} />
             </div>
-            <ComingSoon
-              label={content.iosVersion}
-              className="hidden ios:inline-flex"
-            />
-            <ComingSoon
-              label={content.androidVersion}
-              className="hidden android:inline-flex"
-            />
+            <div className="relative z-1 flex flex-col items-center gap-5 text-center lg:items-start lg:gap-8 lg:text-left">
+              <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
+                {headline}
+              </h1>
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
+                <DownloadButton label={content.download} />
+                <Link
+                  href={getPagePaths(source)[locale] ?? "/docs"}
+                  className="border-b border-neutral-950/25 hover:border-neutral-950"
+                >
+                  {content.firstLaunch}
+                </Link>
+              </div>
+              <ComingSoon
+                label={content.iosVersion}
+                className="hidden ios:inline-flex"
+              />
+              <ComingSoon
+                label={content.androidVersion}
+                className="hidden android:inline-flex"
+              />
+            </div>
           </div>
           <svg
             viewBox="-4.4 -4.4 8.8 10.4"
             role="img"
             aria-label={content.ornament}
-            className="order-first h-56 justify-self-center lg:order-none lg:h-72"
+            className="relative z-1 order-first h-56 justify-self-center lg:order-none lg:h-72 xl:h-80"
           >
             <Ornament isAnimated />
             <g

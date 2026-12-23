@@ -151,7 +151,7 @@ export function Toolbar({
       role="toolbar"
       aria-label={labels.toolbar}
       onPointerDown={(event) => event.stopPropagation()}
-      className="relative z-20 -mb-8 flex min-h-14 items-start gap-1 self-start"
+      className="relative z-20 -ml-2 flex min-h-14 items-start gap-1 self-start"
     >
       <div className="mr-3">
         <WithCaption caption={isMac && "⌃S"}>
