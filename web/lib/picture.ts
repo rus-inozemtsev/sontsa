@@ -5,16 +5,17 @@ import type { Metadata } from "next";
 import type { Content } from "@/lib/content";
 import { LANGUAGE_PATHS, type LanguagePaths } from "@/lib/locales";
 import { getMetadata } from "@/lib/metadata";
-import { API_URL, NAME } from "@/lib/site";
+import { apiUrl } from "@/lib/env";
+import { NAME } from "@/lib/site";
 
-/** Returns the address of a shared picture. */
+/** Returns the path of a shared picture on the site. */
 export function getPictureUrl(id: string) {
-  return `${API_URL}/files/${id}`;
+  return `/api/files/${id}`;
 }
 
 /** Tells whether a shared picture exists. */
 export async function hasPicture(id: string) {
-  const response = await fetch(getPictureUrl(id), { method: "HEAD" });
+  const response = await fetch(apiUrl(getPictureUrl(id)), { method: "HEAD" });
   return response.ok;
 }
 

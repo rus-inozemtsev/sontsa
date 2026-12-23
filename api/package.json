@@ -4,18 +4,20 @@
   "license": "Apache-2.0",
   "scripts": {
     "dev": "bun run --watch src/index.ts",
-    "prepare": "bun --bun husky"
+    "check": "bun lint && bun fmt --check && bun check"
   },
   "dependencies": {
     "@elysia/cors": "^1.4.3",
     "@elysia/openapi": "^1.4.17",
     "drizzle-orm": "0.45.4",
-    "elysia": "1.4.34"
+    "elysia": "1.4.34",
+    "aws4fetch": "1.0.20"
   },
   "devDependencies": {
     "bun-types": "1.5.0",
-    "drizzle-kit": "0.31.11",
-    "husky": "9.1.7"
+    "drizzle-kit": "0.31.11"
   },
-  "module": "src/index.js"
+  "module": "src/index.js",
+  "private": true,
+  "packageManager": "bun@1.5.0"
 }

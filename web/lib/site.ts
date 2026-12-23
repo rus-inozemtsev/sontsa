@@ -17,7 +17,4 @@ export const STUDIO_URLS: Record<Locale, string> = {
 };
 
 /** Public address of the site. */
-export const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
-
-/** Public address of the API. */
-export const API_URL = process.env.API_URL ?? "https://sontsa-api.plotno.by";
+export const SITE_URL = process.env.PUBLIC_URL ?? "http://localhost:3000";

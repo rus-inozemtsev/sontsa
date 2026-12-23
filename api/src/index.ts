@@ -9,12 +9,18 @@ import { openapi } from "@elysia/openapi";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { Elysia } from "elysia";
 import { db } from "./db/client";
+import { env } from "./env";
 import { files } from "./modules/files";
+import { createBucket } from "./storage";
 
 await migrate(db, { migrationsFolder: "drizzle" });
 
-const app = new Elysia().use(cors()).use(openapi()).use(files).listen(3000);
+await createBucket();
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,
-);
+new Elysia({ prefix: "/api" })
+  .use(cors())
+  .use(openapi())
+  .use(files)
+  .listen(env.port);
+
+console.log(`Sontsa API is listening on port ${env.port}`);

@@ -1,0 +1,13 @@
+{
+  "name": "sontsa",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "check": "bun run --cwd api check && bun run --cwd web check",
+    "prepare": "husky"
+  },
+  "packageManager": "bun@1.5.0",
+  "devDependencies": {
+    "husky": "9.1.7"
+  }
+}

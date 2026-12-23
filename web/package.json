@@ -1,5 +1,5 @@
 {
-  "name": "sontsa-website",
+  "name": "sontsa-web",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "private": true,
@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prepare": "bun --bun husky"
+    "check": "bun lint && bun fmt --check && bun check"
   },
   "dependencies": {
     "fumadocs-core": "^17.0.4",
@@ -27,7 +27,6 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "husky": "9.1.7",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
