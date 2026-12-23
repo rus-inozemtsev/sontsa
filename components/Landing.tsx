@@ -157,12 +157,12 @@ export function Landing({ content }: { content: Content }) {
             className="sm:col-span-2 lg:col-span-1 lg:row-span-2"
             glow="bg-linear-to-br from-sky-700/15 to-sky-600/30"
           >
-            <kbd className="font-heading">⌃ ⌥ ⌘</kbd> {features.keyboard.text}
+            {features.keyboard.text}
             <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2 lg:flex-col">
               {shortcuts.map(({ key, target }) => (
                 <span key={key} className="flex items-center gap-1.5">
-                  <kbd className="grid size-7 place-items-center rounded-md bg-orange-50/70 font-heading text-sm font-semibold">
-                    {key}
+                  <kbd className="rounded-md px-2 py-1 bg-orange-50/70 font-heading text-sm font-semibold">
+                    ⌃⌥⌘{key}
                   </kbd>
                   {target}
                 </span>
