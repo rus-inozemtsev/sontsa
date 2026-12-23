@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { Ornament } from "@/components/Ornament";
+import { StudioLink } from "@/components/StudioLink";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
 import { NAME, SITE_URL } from "@/lib/site";
@@ -27,7 +28,7 @@ const FRAME_CORNERS = [
 /**
  * Renders the landing page in one language.
  *
- * - shows the logo and the language switcher
+ * - shows the link to the studio, the logo and the language switcher
  * - on a desktop — shows the drawing tools above the headline
  * - shows the headline with the ornament
  * - shows the download button, or the name of the future version on a phone
@@ -59,7 +60,10 @@ export function Landing({ content }: { content: Content }) {
       />
 
       <header className="flex flex-wrap items-center justify-between gap-y-2">
-        <Logo />
+        <div className="flex items-center gap-4 sm:gap-6">
+          <StudioLink locale={locale} />
+          <Logo />
+        </div>
         <LanguageSwitcher current={locale} label={content.languages} />
       </header>
 

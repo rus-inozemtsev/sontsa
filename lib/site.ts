@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/locales";
+
 /** Name of the product. */
 export const NAME = "sontsa";
 
@@ -6,6 +8,13 @@ export const START_YEAR = 2025;
 
 /** GitHub account with the source code of all products. */
 export const GITHUB_URL = "https://github.com/rus-inozemtsev";
+
+/** Addresses of the main page of the studio in each language. */
+export const STUDIO_URLS: Record<Locale, string> = {
+  en: "https://plotno.by/en",
+  be: "https://plotno.by",
+  ru: "https://plotno.by/ru",
+};
 
 /** Public address of the site. */
 export const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
