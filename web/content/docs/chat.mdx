@@ -1,0 +1,64 @@
+---
+title: Chat with Claude and MCP
+description: What the chat next to the canvas can do, what it needs and which commands Claude can use.
+---
+
+The chat is to the right of the canvas. Ask Claude about a screenshot, or ask it to correct the texts and move the arrows that you added to the canvas. The chat is available in Sontsa 0.1.5 and later.
+
+## What you need
+
+- **Claude Code** installed on your computer. Follow the [installation guide](https://code.claude.com/docs/en/setup), then restart Sontsa: it looks for Claude Code only when it starts. The Claude desktop app alone is not enough.
+- **An account with access to Claude Code**: a paid Claude plan or a Claude Console account. The free Claude plan does not include Claude Code.
+
+If you are not signed in, press **Sign in** in the chat and finish the sign-in in the browser. Sontsa does not read or store your account data.
+
+## How to use the chat
+
+1. Open a screenshot and add arrows, frames or texts if you need them.
+2. Write a message and press `Enter`. `Shift+Enter` starts a new line.
+3. To start again, press **New chat** at the top of the panel. Chats are not saved.
+
+<Callout title="Claude sees the canvas">
+  A picture of the whole canvas and the list of its objects are sent to Claude
+  together with your message, if the canvas has changed since the last one. The
+  chat does not show this picture. Before you send a message, remove from the
+  canvas everything that you do not want to send.
+</Callout>
+
+## Available commands
+
+Claude chooses the command itself: describe what you need in your own words.
+
+| Command       | What it does                                    | Parameters                                                                                                                         | Example request                          |
+| ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `edit_text`   | Replaces the text of a label on the canvas      | `id`: number of the label<br />`text`: its new text                                                                                | “Correct the typos in my labels”         |
+| `move_object` | Changes the position of an object on the canvas | `id`: number of the object<br />`start`: its new start or top left corner<br />`end`: its new end or bottom right corner, optional | “Place the arrows closer to the buttons” |
+
+`edit_text` keeps the position, the color and the font size of the label.
+
+`move_object` works with arrows, lines, frames, ovals, pen drawings, labels and screenshots. It can move both ends of an arrow or a line and stretch a frame or an oval; other objects keep their size. The color, the line width and the text stay the same.
+
+### How to undo a change
+
+Press `Cmd+Z`. All changes of one answer are undone in one step, and you can press it again to go further back. `Shift+Cmd+Z` returns the undone change.
+
+If the message field contains text, `Cmd+Z` undoes the typing: clear the field first. The history is kept until you close Sontsa.
+
+You can also ask Claude to put everything back as it was. This way it returns moved objects only to their position before the last request that moved them.
+
+## What the chat cannot do
+
+- Change text inside a screenshot: it is a part of the picture. Claude can suggest the correct text.
+- Add new objects to the canvas, delete them or change their color.
+- Read files or run programs on your computer.
+
+## How MCP works here
+
+[MCP](https://modelcontextprotocol.io) is a protocol that gives Claude commands from other programs. Sontsa uses it to give the commands from the table to its own chat.
+
+- The chat needs no MCP setup and does not open a network port.
+- The chat does not use your own MCP servers, plugins, hooks or `CLAUDE.md` files.
+
+## There is no chat
+
+Check that Claude Code is installed and restart Sontsa. If the chat is still missing, check the version of Sontsa: it must be 0.1.5 or later.

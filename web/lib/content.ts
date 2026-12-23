@@ -1,0 +1,54 @@
+import type { ColorName } from "@/lib/colors";
+import type { Locale } from "@/lib/locales";
+import type { Tool } from "@/lib/shapes";
+
+type Feature = { title: string; text: string };
+
+/** Texts of the drawing tools. */
+export type DrawingLabels = {
+  toolbar: string;
+  tools: Record<Tool, string>;
+  color: string;
+  colors: Record<ColorName, string>;
+  save: string;
+  layer: string;
+};
+
+/** Texts of the page with a shared picture. */
+type PictureTexts = {
+  title: string;
+  download: string;
+  missing: string;
+};
+
+/** Texts of the message about cookies. */
+type CookieTexts = {
+  title: string;
+  text: string;
+  more: string;
+  close: string;
+};
+
+/** Texts of the page in one language. */
+export type Content = {
+  locale: Locale;
+  description: string;
+  tagline: string;
+  headline: string;
+  download: string;
+  iosVersion: string;
+  androidVersion: string;
+  firstLaunch: string;
+  ornament: string;
+  languages: string;
+  features: {
+    ai: Feature;
+    platforms: Feature;
+    keyboard: Feature & { screen: string; window: string; area: string };
+    sharing: Feature;
+    lightness: Feature;
+  };
+  drawing: DrawingLabels;
+  picture: PictureTexts;
+  cookies: CookieTexts;
+};
