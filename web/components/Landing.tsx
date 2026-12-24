@@ -2,7 +2,6 @@
  * @see https://nextjs.org/docs/app/guides/json-ld
  * @see https://schema.org/SoftwareApplication
  */
-import Link from "next/link";
 import { LINK_CLASS } from "@/components/ButtonLink";
 import { ComingSoon } from "@/components/ComingSoon";
 import { DownloadButton } from "@/components/DownloadButton";
@@ -12,8 +11,7 @@ import { Ornament } from "@/components/Ornament";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
-import { NAME, SITE_URL } from "@/lib/site";
-import { getPagePaths, source } from "@/lib/source";
+import { DOCS_URLS, NAME, SITE_URL } from "@/lib/site";
 
 /**
  * Renders the landing page in one language.
@@ -50,13 +48,13 @@ export function Landing({ content }: { content: Content }) {
 
       <PageFrame content={content}>
         <main className="flex flex-1 flex-col justify-center gap-16 py-16">
-          <div className="flex flex-col items-center gap-10 lg:flex-row lg:justify-between lg:gap-16">
+          <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
             <div className="flex flex-col gap-10">
               <div className="hidden lg:contents phone:hidden">
                 <DrawingLayer labels={drawing} />
               </div>
-              <div className="relative z-1 flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
-                <div className="flex flex-col items-center gap-4 lg:items-start">
+              <div className="relative z-1 flex flex-col items-start gap-8">
+                <div className="flex flex-col gap-4">
                   <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance lg:text-5xl lg:leading-tight">
                     {headline}
                   </h1>
@@ -64,16 +62,14 @@ export function Landing({ content }: { content: Content }) {
                     {content.lead}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 phone:hidden">
                   <DownloadButton label={content.download} />
-                  <Link
-                    href={
-                      getPagePaths(source, ["chat"])[locale] ?? "/docs/chat"
-                    }
+                  <a
+                    href={`${DOCS_URLS[locale]}/chat`}
                     className={`text-base ${LINK_CLASS}`}
                   >
                     {content.chatGuide}
-                  </Link>
+                  </a>
                 </div>
                 <ComingSoon
                   label={content.iosVersion}
@@ -96,8 +92,8 @@ export function Landing({ content }: { content: Content }) {
             </div>
           </div>
 
-          <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-            <Feature title={features.keyboard.title}>
+          <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <Feature illustration="keyboard" title={features.keyboard.title}>
               {features.keyboard.text}
               <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-base">
                 {shortcuts.map(({ key, target }) => (
@@ -110,17 +106,19 @@ export function Landing({ content }: { content: Content }) {
                 ))}
               </span>
             </Feature>
-            <Feature title={features.ai.title}>{features.ai.text}</Feature>
-            <Feature title={features.sharing.title}>
+            <Feature illustration="ai" title={features.ai.title}>
+              {features.ai.text}
+            </Feature>
+            <Feature illustration="sharing" title={features.sharing.title}>
               {features.sharing.text}
             </Feature>
-            <Feature title={features.platforms.title}>
+            <Feature illustration="devices" title={features.platforms.title}>
               {features.platforms.text}
             </Feature>
-            <Feature title={features.openSource.title}>
+            <Feature illustration="code" title={features.openSource.title}>
               {features.openSource.text}
             </Feature>
-            <Feature title={features.lightness.title}>
+            <Feature illustration="lightness" title={features.lightness.title}>
               {features.lightness.text}
             </Feature>
           </ul>
