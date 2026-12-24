@@ -61,6 +61,7 @@ import { Toolbar } from "@/editor/Toolbar";
 import { Button } from "@/editor/components/ui/button";
 import { useHistory } from "@/editor/useHistory";
 import { useImageInput } from "@/editor/useImageInput";
+import { useOtherWindows } from "@/editor/useOtherWindows";
 import { type ArrowPress, useObjectKeys } from "@/editor/useObjectKeys";
 import { useSidebar } from "@/editor/useSidebar";
 import type { PointerPosition } from "@/editor/useSnapshotDrag";
@@ -346,6 +347,8 @@ export function Editor() {
   useEffect(() => {
     restoreCanvas();
   }, []);
+
+  useOtherWindows(currentRef, isChanging, (loaded) => showScene(loaded, view));
 
   /**
    * Handles the shortcuts of the saved pictures.

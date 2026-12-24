@@ -35,7 +35,10 @@ export const fileStorage: SnapshotStorage = {
     return (await invoke<NativeSnapshot[]>("list_snapshots")).map(toSnapshot);
   },
   create: () => invoke<string>("create_snapshot"),
-  readShapes: (id) => invoke<StoredShape[]>("read_snapshot", { id }),
+  async readShapes(id) {
+    const shapes = await invoke<StoredShape[]>("read_snapshot", { id });
+    return { shapes, revision: null };
+  },
   async readImage(id, name) {
     const image = await invoke<ArrayBuffer>("read_snapshot_image", {
       id,
@@ -51,7 +54,10 @@ export const fileStorage: SnapshotStorage = {
       },
     });
   },
-  saveShapes: (id, shapes) => change("save_snapshot", { id, shapes }),
+  async saveShapes(id, { shapes }) {
+    const snapshot = await change("save_snapshot", { id, shapes });
+    return { snapshot, revision: null };
+  },
   async saveThumbnail(id, picture) {
     return toSnapshot(
       await invoke<NativeSnapshot>("save_snapshot_thumbnail", picture, {
@@ -68,4 +74,5 @@ export const fileStorage: SnapshotStorage = {
   clean: (openId) => invoke("clean_snapshots", { openId }),
   getRetention: () => invoke<number | null>("get_snapshot_retention"),
   setRetention: (days) => invoke("set_snapshot_retention", { days }),
+  watchChanges: () => () => {},
 };

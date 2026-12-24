@@ -18,16 +18,26 @@ export type Snapshot = {
 /** Address of the page with a shared picture and the time when it stops working, or null if it has no time limit. */
 export type SharedLink = { link: string; expiresAt: string | null };
 
+/** Shapes of a saved picture and the mark of their version, which changes with each save, or null if only one window saves the pictures. */
+export type SavedShapes = { shapes: StoredShape[]; revision: string | null };
+
+/** Receives the id of a picture that another window has changed, or null if any picture could change. */
+export type ChangeListener = (id: string | null) => void;
+
 /** Place where the pictures are kept. */
 export type SnapshotStorage = {
   list: () => Promise<Snapshot[]>;
   /** Creates an empty picture and returns its id. */
   create: () => Promise<string>;
-  readShapes: (id: string) => Promise<StoredShape[]>;
+  readShapes: (id: string) => Promise<SavedShapes>;
   readImage: (id: string, name: string) => Promise<Blob>;
   /** Saves a source image and returns its name. */
   saveImage: (id: string, image: Blob) => Promise<string>;
-  saveShapes: (id: string, shapes: StoredShape[]) => Promise<Snapshot>;
+  /** Saves the shapes over the version with the given mark and returns the new mark, or null if another window has changed or deleted the picture. */
+  saveShapes: (
+    id: string,
+    saved: SavedShapes,
+  ) => Promise<{ snapshot: Snapshot; revision: string | null } | null>;
   saveThumbnail: (id: string, picture: ArrayBuffer) => Promise<Snapshot>;
   setLink: (id: string, shared: SharedLink) => Promise<Snapshot>;
   setPinned: (id: string, isPinned: boolean) => Promise<Snapshot>;
@@ -41,6 +51,8 @@ export type SnapshotStorage = {
   /** Returns the retention period in days, or null if there is no time limit. */
   getRetention: () => Promise<number | null>;
   setRetention: (days: number | null) => Promise<void>;
+  /** Reports the changes of the other windows and returns the function that stops it. */
+  watchChanges: (listener: ChangeListener) => () => void;
 };
 
 /** App that receives a picture: its name and the action that passes the picture to it and returns the link if there is one. */

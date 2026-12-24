@@ -5,7 +5,7 @@
 import { watchAppearance } from "@/editor/appearance";
 import { loadCanvasFont } from "@/editor/canvasFont";
 import { setHost } from "@/editor/host";
-import { flushSnapshots, loadSnapshots } from "@/editor/snapshots";
+import { flushSnapshots } from "@/editor/snapshots";
 import { THEME_COLORS } from "@/editor/theme";
 import { webHost } from "@/editor/web/host";
 import { watchInstall } from "@/editor/web/install";
@@ -17,16 +17,14 @@ function applyThemeColor(isDark: boolean) {
     ?.setAttribute("content", isDark ? THEME_COLORS.dark : THEME_COLORS.light);
 }
 
-/** When the page is hidden — finishes its writing, when it is shown again — loads the changes of the other tabs. */
+/** Finishes the writing when the page is hidden. */
 function watchVisibility() {
   document.addEventListener("visibilitychange", () => {
-    const task =
-      document.visibilityState === "visible"
-        ? loadSnapshots()
-        : flushSnapshots();
-    task.catch((error) =>
-      console.error("Failed to synchronize the pictures:", error),
-    );
+    if (document.visibilityState === "hidden") {
+      flushSnapshots().catch((error) =>
+        console.error("Failed to save the pictures:", error),
+      );
+    }
   });
 }
 

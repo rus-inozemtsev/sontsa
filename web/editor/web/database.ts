@@ -9,7 +9,7 @@ const DATABASE_NAME = "sontsa";
 /** Version of the structure of the database. */
 const DATABASE_VERSION = 1;
 
-/** Saved picture. A picture without shapes has not been saved completely. Times are in milliseconds. */
+/** Saved picture. A picture without shapes has not been saved completely. The revision changes with each save of the shapes. Times are in milliseconds. */
 export type PictureRecord = {
   id: string;
   createdAt: number;
@@ -19,6 +19,7 @@ export type PictureRecord = {
   linkExpiresAt?: string | null;
   isPinned: boolean;
   shapes: StoredShape[] | null;
+  revision?: string | null;
 };
 
 /** Thumbnail of a picture. The version changes with its content. */

@@ -3,7 +3,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist
  * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
  */
-import type { Snapshot, SnapshotStorage } from "@/editor/host";
+import type { SavedShapes, Snapshot, SnapshotStorage } from "@/editor/host";
 import { getExtension } from "@/editor/storedShapes";
 import {
   getResult,
@@ -12,6 +12,7 @@ import {
   runTransaction,
   type ThumbnailRecord,
 } from "@/editor/web/database";
+import { announceChange, watchChanges } from "@/editor/web/changes";
 import { isExpired } from "@/editor/web/expiration";
 
 /** Key of the stored retention period. */
@@ -89,9 +90,9 @@ async function readPicture(transaction: IDBTransaction, id: string) {
   return picture;
 }
 
-/** Changes the fields of a picture and returns its description. */
-function changePicture(id: string, changes: Partial<PictureRecord>) {
-  return runTransaction(
+/** Changes the fields of a picture, tells the other tabs about it and returns its description. */
+async function changePicture(id: string, changes: Partial<PictureRecord>) {
+  const snapshot = await runTransaction(
     ["pictures", "thumbnails"],
     "readwrite",
     async (transaction) => {
@@ -106,6 +107,52 @@ function changePicture(id: string, changes: Partial<PictureRecord>) {
       return toSnapshot(picture, thumbnail);
     },
   );
+  announceChange(id);
+  return snapshot;
+}
+
+/**
+ * Saves the shapes of a picture.
+ *
+ * - another tab has erased, deleted or changed the picture — returns null
+ * - writes the shapes with a new revision
+ * - tells the other tabs about it
+ */
+async function saveShapes(id: string, { shapes, revision }: SavedShapes) {
+  const nextRevision = crypto.randomUUID();
+  const snapshot = await runTransaction(
+    ["pictures", "thumbnails"],
+    "readwrite",
+    async (transaction) => {
+      const pictures = transaction.objectStore("pictures");
+      const picture: PictureRecord | undefined = await getResult(
+        pictures.get(id),
+      );
+      if (
+        !picture ||
+        picture.deletedAt !== null ||
+        (picture.revision ?? null) !== revision
+      ) {
+        return null;
+      }
+      const next = {
+        ...picture,
+        shapes,
+        revision: nextRevision,
+        changedAt: Date.now(),
+      };
+      pictures.put(next);
+      const thumbnail = await getResult<ThumbnailRecord | undefined>(
+        transaction.objectStore("thumbnails").get(id),
+      );
+      return toSnapshot(next, thumbnail);
+    },
+  );
+  if (!snapshot) {
+    return null;
+  }
+  announceChange(id);
+  return { snapshot, revision: nextRevision };
 }
 
 /** Erases the pictures that match a condition together with their images. */
@@ -129,6 +176,9 @@ async function erase(isErased: (picture: PictureRecord) => boolean) {
     },
   );
   erased.forEach(releaseThumbnail);
+  if (erased.length > 0) {
+    announceChange(null);
+  }
 }
 
 /** Keeps the pictures in the database of the browser. */
@@ -175,11 +225,10 @@ export const browserStorage: SnapshotStorage = {
     return id;
   },
   readShapes: (id) =>
-    runTransaction(
-      ["pictures"],
-      "readonly",
-      async (transaction) => (await readPicture(transaction, id)).shapes ?? [],
-    ),
+    runTransaction(["pictures"], "readonly", async (transaction) => {
+      const { shapes, revision } = await readPicture(transaction, id);
+      return { shapes: shapes ?? [], revision: revision ?? null };
+    }),
   async readImage(id, name) {
     const record = await runTransaction(["images"], "readonly", (transaction) =>
       getResult<ImageRecord | undefined>(
@@ -199,10 +248,9 @@ export const browserStorage: SnapshotStorage = {
     );
     return name;
   },
-  saveShapes: (id, shapes) =>
-    changePicture(id, { shapes, changedAt: Date.now() }),
-  saveThumbnail: (id, picture) =>
-    runTransaction(
+  saveShapes,
+  async saveThumbnail(id, picture) {
+    const snapshot = await runTransaction(
       ["pictures", "thumbnails"],
       "readwrite",
       async (transaction) => {
@@ -215,7 +263,10 @@ export const browserStorage: SnapshotStorage = {
         transaction.objectStore("thumbnails").put(record);
         return toSnapshot(owner, record);
       },
-    ),
+    );
+    announceChange(id);
+    return snapshot;
+  },
   setLink: (id, { link, expiresAt }) =>
     changePicture(id, { link, linkExpiresAt: expiresAt }),
   setPinned: (id, isPinned) => changePicture(id, { isPinned }),
@@ -242,4 +293,5 @@ export const browserStorage: SnapshotStorage = {
   async setRetention(days) {
     localStorage.setItem(RETENTION_KEY, days === null ? FOREVER : String(days));
   },
+  watchChanges,
 };

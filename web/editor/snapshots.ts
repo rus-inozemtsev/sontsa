@@ -4,15 +4,21 @@
  */
 import { useSyncExternalStore } from "react";
 import { showError } from "@/editor/error";
-import { getHost, type SharedLink, type Snapshot } from "@/editor/host";
+import {
+  getHost,
+  type SavedShapes,
+  type SharedLink,
+  type Snapshot,
+} from "@/editor/host";
 import type { Shape } from "@/editor/shapes";
 import { sortSnapshots } from "@/editor/snapshotGroups";
 import { fromStored, type StoredShape, toStored } from "@/editor/storedShapes";
 import { renderThumbnail } from "@/editor/thumbnail";
 
-/** Content of the canvas: the id of its picture after the first save, the names of the image files by their addresses and the shapes that were saved last. */
+/** Content of the canvas: the id of its picture after the first save, the mark of the version that it is based on, the names of the image files by their addresses and the shapes that were saved last. */
 export type Scene = {
   id: string | null;
+  revision: string | null;
   files: Map<string, string>;
   savedShapes: Shape[];
 };
@@ -98,7 +104,7 @@ function updateOpenId() {
 
 /** Creates an empty scene. */
 export function createScene(): Scene {
-  return { id: null, files: new Map(), savedShapes: [] };
+  return { id: null, revision: null, files: new Map(), savedShapes: [] };
 }
 
 /** Sets the scene that the canvas shows. */
@@ -157,15 +163,31 @@ function scheduleThumbnail(loaded: LoadedScene) {
  *
  * - first save — creates the picture
  * - writes the new images and the shapes
+ * - another window has changed or deleted the picture — writes the scene as a new picture and shows a message
  * - updates the list
  */
 async function storeScene(scene: Scene, shapes: Shape[]) {
-  const id = scene.id ?? (await getHost().storage.create());
+  const { storage } = getHost();
+  const id = scene.id ?? (await storage.create());
   scene.id = id;
   await storeImages(id, scene.files, shapes);
-  updateSnapshot(
-    await getHost().storage.saveShapes(id, toStored(shapes, scene.files)),
-  );
+  const saved = await storage.saveShapes(id, {
+    shapes: toStored(shapes, scene.files),
+    revision: scene.revision,
+  });
+  if (!saved) {
+    scene.id = null;
+    scene.revision = null;
+    scene.files.clear();
+    await storeScene(scene, shapes);
+    showError(
+      "Your changes are saved as a new picture",
+      "This picture was changed or deleted in another tab",
+    );
+    return;
+  }
+  scene.revision = saved.revision;
+  updateSnapshot(saved.snapshot);
   if (scene === openScene) {
     updateOpenId();
   }
@@ -222,15 +244,35 @@ async function loadImages(id: string, shapes: StoredShape[]) {
   return urls;
 }
 
+/** Creates the scene of a saved picture from its content. */
+async function readScene(
+  id: string,
+  { shapes: stored, revision }: SavedShapes,
+): Promise<LoadedScene> {
+  const urls = await loadImages(id, stored);
+  const files = new Map(Array.from(urls, ([name, url]) => [url, name]));
+  const shapes = fromStored(stored, urls);
+  return { scene: { id, revision, files, savedShapes: shapes }, shapes };
+}
+
 /** Loads a saved picture. */
 export function loadScene(id: string): Promise<LoadedScene> {
   flushThumbnail();
+  return enqueue(async () =>
+    readScene(id, await getHost().storage.readShapes(id)),
+  );
+}
+
+/** Loads the picture of a scene again if another window has changed it, otherwise returns null. */
+export function loadChangedScene(scene: Scene): Promise<LoadedScene | null> {
   return enqueue(async () => {
-    const stored = await getHost().storage.readShapes(id);
-    const urls = await loadImages(id, stored);
-    const files = new Map(Array.from(urls, ([name, url]) => [url, name]));
-    const shapes = fromStored(stored, urls);
-    return { scene: { id, files, savedShapes: shapes }, shapes };
+    if (scene.id === null) {
+      return null;
+    }
+    const saved = await getHost().storage.readShapes(scene.id);
+    return saved.revision === scene.revision
+      ? null
+      : readScene(scene.id, saved);
   });
 }
 
