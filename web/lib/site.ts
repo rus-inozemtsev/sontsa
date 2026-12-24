@@ -23,5 +23,9 @@ export const DOCS_URLS: Record<Locale, string> = {
   ru: `${STUDIO_URLS.ru}/docs/sontsa`,
 };
 
+/** Address of the latest version of the extension for Chrome. */
+export const EXTENSION_URL =
+  "https://github.com/rus-inozemtsev/sontsa-extension/releases/latest/download/sontsa-extension-chrome.zip";
+
 /** Public address of the site. */
 export const SITE_URL = process.env.PUBLIC_URL ?? "http://localhost:3000";

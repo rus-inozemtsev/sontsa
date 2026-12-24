@@ -10,6 +10,8 @@ export const be: Content = {
   headline: "Праграма для скрыншотаў, якой не\u00a0хапала нам самім",
   lead: "Здыміце экран, адзначце важнае і адпраўце спасылку. Бясплатна і без рэгістрацыі.",
   download: "Спампаваць для Mac",
+  downloadExtension: "Спампаваць пашырэнне для Chrome",
+  extensionGuide: "Як яго ўсталяваць",
   iosVersion: "Версія для iOS",
   androidVersion: "Версія для Android",
   chatGuide: "Як працуе чат з Claude",

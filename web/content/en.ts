@@ -10,6 +10,8 @@ export const en: Content = {
   headline: "The screenshot app we always wished we\u00a0had",
   lead: "Capture the screen, point out what matters and send a link. Free, no account needed.",
   download: "Download for Mac",
+  downloadExtension: "Download the extension for Chrome",
+  extensionGuide: "How to install it",
   iosVersion: "Version for iOS",
   androidVersion: "Version for Android",
   chatGuide: "How the chat with Claude works",

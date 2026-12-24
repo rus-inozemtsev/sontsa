@@ -10,6 +10,8 @@ export const ru: Content = {
   headline: "Приложение для скриншотов, которого не\u00a0хватало нам самим",
   lead: "Снимите экран, отметьте важное и отправьте ссылку. Бесплатно и без регистрации.",
   download: "Скачать для Mac",
+  downloadExtension: "Скачать расширение для Chrome",
+  extensionGuide: "Как его установить",
   iosVersion: "Версия для iOS",
   androidVersion: "Версия для Android",
   chatGuide: "Как работает чат с Claude",

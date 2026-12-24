@@ -41,6 +41,8 @@ export type Content = {
   chatGuide: string;
   lead: string;
   download: string;
+  downloadExtension: string;
+  extensionGuide: string;
   iosVersion: string;
   androidVersion: string;
   ornament: string;

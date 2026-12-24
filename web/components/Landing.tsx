@@ -11,7 +11,7 @@ import { Ornament } from "@/components/Ornament";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
-import { DOCS_URLS, NAME, SITE_URL } from "@/lib/site";
+import { DOCS_URLS, EXTENSION_URL, NAME, SITE_URL } from "@/lib/site";
 
 /** Styles of the name of a key. */
 const KEY_CLASS =
@@ -23,6 +23,7 @@ const KEY_CLASS =
  * - on a desktop — shows the drawing tools above the headline
  * - shows the headline and the introduction with the ornament on a tile
  * - shows the download button, or the name of the future version on a phone
+ * - on a desktop — shows the links to the extension for Chrome and to its guide
  * - shows the product features
  */
 export function Landing({ content }: { content: Content }) {
@@ -73,6 +74,17 @@ export function Landing({ content }: { content: Content }) {
                     className={`text-base ${LINK_CLASS}`}
                   >
                     {content.chatGuide}
+                  </a>
+                </div>
+                <div className="-mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-base phone:hidden">
+                  <a href={EXTENSION_URL} className={LINK_CLASS}>
+                    {content.downloadExtension}
+                  </a>
+                  <a
+                    href={`${DOCS_URLS[locale]}/browser-extension#chrome`}
+                    className={LINK_CLASS}
+                  >
+                    {content.extensionGuide}
                   </a>
                 </div>
                 <ComingSoon
