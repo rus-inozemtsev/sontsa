@@ -329,7 +329,7 @@ export function SnapshotPanel({
           onKeyDown={handleKeyDown}
         >
           <header
-            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "gap-1 pointer-coarse:flex-col handheld:flex-row"}`}
+            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col handheld:flex-row handheld:gap-1"}`}
           >
             <Button
               variant="quiet"

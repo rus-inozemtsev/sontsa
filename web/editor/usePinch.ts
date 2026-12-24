@@ -18,18 +18,19 @@ type PinchOptions = {
  * Moves and scales the scene with two fingers on a touch screen.
  *
  * - remembers the view and the fingers when the second finger touches the canvas
- * - changes the view while both fingers move
- * - stops when the number of the fingers changes
+ * - changes the view while the fingers move
+ * - starts again when a finger is added or lifted, and stops when fewer than two are left
  * - returns the function that tells whether two fingers move the scene
  */
 export function usePinch({ canvasRef, view, setView, toCanvas }: PinchOptions) {
   const startRef = useRef<{ view: View; fingers: Pinch } | null>(null);
 
-  /** Returns the positions of two fingers, or null if their number is different. */
-  function getFingers({ targetTouches }: TouchEvent): Pinch | null {
-    return targetTouches.length === 2
-      ? [toCanvas(targetTouches[0]), toCanvas(targetTouches[1])]
-      : null;
+  /** Returns the positions of the first two fingers on the canvas, or null if there are fewer. */
+  function getFingers({ touches }: TouchEvent): Pinch | null {
+    const [first, second] = Array.from(touches).filter(({ target }) =>
+      canvasRef.current!.contains(target as Node),
+    );
+    return second ? [toCanvas(first), toCanvas(second)] : null;
   }
 
   const handleChange = useEffectEvent((event: TouchEvent) => {
