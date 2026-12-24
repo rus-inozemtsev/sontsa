@@ -37,7 +37,7 @@ export const en: Content = {
     sharing: { title: "Easy to share", text: "Snap, mark up, send" },
     lightness: {
       title: "Lightweight",
-      text: "4\u00a0MB to\u00a0download, 8\u00a0MB on\u00a0the\u00a0disk",
+      text: "6\u00a0MB to\u00a0download, 12\u00a0MB on\u00a0the\u00a0disk",
     },
     speed: {
       title: "Blazing fast",
