@@ -9,6 +9,7 @@ import { getHost } from "@/editor/host";
 import { copyPicture, savePicture, shareScene } from "@/editor/output";
 import { SnapshotPanel } from "@/editor/SnapshotPanel";
 import { Toolbar } from "@/editor/Toolbar";
+import { TouchActions } from "@/editor/TouchActions";
 import { useTranslator } from "@/editor/translator";
 import { useEditor } from "@/editor/useEditor";
 import { useSidebar } from "@/editor/useSidebar";
@@ -32,7 +33,7 @@ export function Editor() {
     copyButtonRef,
     onChoose: sidebar.closeOverlay,
   });
-  const { shapes, scene, view, crop, pictures, chat } = editor;
+  const { shapes, scene, view, crop, pictures, chat, history } = editor;
   const { cropDraft } = crop;
 
   return (
@@ -80,12 +81,26 @@ export function Editor() {
             >
               <Button
                 variant="secondary"
-                title={t("Show the actual size")}
+                title={t(
+                  view.zoom === 1
+                    ? "Show the whole picture"
+                    : "Show the actual size",
+                )}
                 className="tabular-nums"
-                onClick={editor.canvas.showActualSize}
+                onClick={editor.canvas.toggleSize}
               >
                 {Math.round(view.zoom * 100)}%
               </Button>
+              <TouchActions
+                canUndo={history.canUndo && !editor.isChanging}
+                canRedo={history.canRedo && !editor.isChanging}
+                canDelete={
+                  editor.selected !== undefined && !editor.text.textDraft
+                }
+                onUndo={history.undoChange}
+                onRedo={history.redoChange}
+                onDelete={editor.removeSelected}
+              />
             </div>
           </EditorCanvas>
           {Chat && (

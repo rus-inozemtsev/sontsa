@@ -3,6 +3,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist
  * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
  */
+import { createId } from "@/editor/web/id";
 import type { SavedShapes, Snapshot, SnapshotStorage } from "@/editor/host";
 import { getExtension } from "@/editor/storedShapes";
 import {
@@ -120,7 +121,7 @@ async function changePicture(id: string, changes: Partial<PictureRecord>) {
  * - tells the other tabs about it
  */
 async function saveShapes(id: string, { shapes, revision }: SavedShapes) {
-  const nextRevision = crypto.randomUUID();
+  const nextRevision = createId();
   const snapshot = await runTransaction(
     ["pictures", "thumbnails"],
     "readwrite",
@@ -213,7 +214,7 @@ export const browserStorage: SnapshotStorage = {
       },
     ),
   async create() {
-    const id = crypto.randomUUID();
+    const id = createId();
     const now = Date.now();
     const picture: PictureRecord = {
       id,
@@ -253,7 +254,7 @@ export const browserStorage: SnapshotStorage = {
     return record.image;
   },
   async saveImage(id, image) {
-    const name = `${crypto.randomUUID()}.${getExtension(image.type)}`;
+    const name = `${createId()}.${getExtension(image.type)}`;
     const record: ImageRecord = { id, name, image };
     return runTransaction(
       ["pictures", "images"],
@@ -278,7 +279,7 @@ export const browserStorage: SnapshotStorage = {
       async (transaction) => {
         const record: ThumbnailRecord = {
           id,
-          version: crypto.randomUUID(),
+          version: createId(),
           image: new Blob([picture], { type: "image/png" }),
         };
         const owner: PictureRecord | undefined = await getResult(

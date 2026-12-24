@@ -5,6 +5,7 @@
 import { showError } from "@/editor/error";
 import type { PictureListener } from "@/editor/host";
 import { getTranslator } from "@/editor/translator";
+import { getClipboard } from "@/editor/web/clipboard";
 
 /** Function that receives new pictures. */
 let listener: PictureListener | null = null;
@@ -46,7 +47,7 @@ export function chooseFiles() {
 
 /** Reads the images of the clipboard. The browser can ask the user for a permission. */
 async function readClipboard() {
-  const items = await navigator.clipboard.read();
+  const items = await getClipboard().read();
   const images = items.flatMap((item) => {
     const type = item.types.find((name) => name.startsWith("image/"));
     return type ? [item.getType(type)] : [];

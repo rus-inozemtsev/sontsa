@@ -6,6 +6,7 @@
 import type { Host } from "@/editor/host";
 import { IS_MAC } from "@/editor/platform";
 import { AppMenu } from "@/editor/web/AppMenu";
+import { getClipboard } from "@/editor/web/clipboard";
 import { DownloadLink } from "@/editor/web/DownloadLink";
 import { EmptyCanvas } from "@/editor/web/EmptyCanvas";
 import { noticeStore } from "@/editor/web/notice";
@@ -19,8 +20,9 @@ const RELEASE_DELAY = 60 * 1000;
 
 /** Copies the content that is still being prepared, so that the browser accepts the copy as an action of the user. */
 async function copy(type: string, content: Promise<BlobPart>) {
+  const clipboard = getClipboard();
   const data = content.then((part) => new Blob([part], { type }));
-  await navigator.clipboard.write([new ClipboardItem({ [type]: data })]);
+  await clipboard.write([new ClipboardItem({ [type]: data })]);
 }
 
 /** Builds the name of a saved file from the local date and time. */

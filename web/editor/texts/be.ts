@@ -160,5 +160,7 @@ export const be: Record<Text, string> = {
   "Failed to paste the image": "Не ўдалося ўставіць малюнак",
   "Allow access to the clipboard in the browser":
     "Дазвольце доступ да буфера абмену ў браўзеры",
+  "The clipboard works only over a secure connection":
+    "Буфер абмену працуе толькі праз абароненае злучэнне",
   "Widen the browser window": "Пашырце акно браўзера",
 };

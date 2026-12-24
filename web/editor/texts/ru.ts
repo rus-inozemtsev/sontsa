@@ -157,5 +157,7 @@ export const ru = {
   "Failed to paste the image": "Не удалось вставить картинку",
   "Allow access to the clipboard in the browser":
     "Разрешите доступ к буферу обмена в браузере",
+  "The clipboard works only over a secure connection":
+    "Буфер обмена работает только по защищённому соединению",
   "Widen the browser window": "Расширьте окно браузера",
 };

@@ -190,7 +190,6 @@ export function useView(
     isSpaceHeld,
     toCanvas,
     getCenter,
-    showActualSize,
     toggleSize,
   };
 }
