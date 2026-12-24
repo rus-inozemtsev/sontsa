@@ -3,7 +3,7 @@
  */
 import type { MetadataRoute } from "next";
 import { DEFAULT_LOCALE, LANGUAGE_PATHS } from "@/lib/locales";
-import { SITE_URL } from "@/lib/site";
+import { EDITOR_PATH, SITE_URL } from "@/lib/site";
 import { getPagePaths, legal } from "@/lib/source";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .getPages(DEFAULT_LOCALE)
       .map(({ slugs }) => getPagePaths(legal, slugs)),
   ];
-  return pages.flatMap((paths) => {
+  const translated = pages.flatMap((paths) => {
     const languages = Object.fromEntries(
       Object.entries(paths).map(([locale, path]) => [
         locale,
@@ -25,4 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
+  return [...translated, { url: new URL(EDITOR_PATH, SITE_URL).href }];
 }

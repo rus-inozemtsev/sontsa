@@ -29,3 +29,10 @@ export const EXTENSION_URL =
 
 /** Public address of the site. */
 export const SITE_URL = process.env.PUBLIC_URL ?? "http://localhost:3000";
+
+/** Path of the editor. */
+export const EDITOR_PATH = "/app";
+
+/** Description of the editor. */
+export const EDITOR_DESCRIPTION =
+  "Mark up screenshots in the browser: add arrows, text and shapes, then copy the picture, save it as PNG or share a link.";

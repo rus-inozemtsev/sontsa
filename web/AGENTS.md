@@ -26,3 +26,15 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Add `"use client"` only where it is really necessary: for state, effects, event handlers or browser APIs.
 - Put `"use client"` on the smallest component that needs it, not on its parent.
 - Prefer many small client components to one large one: do not merge components under one `"use client"`.
+
+## Editor
+
+`editor/` is the interface of Sontsa. The site shows it at `/app`, and `sontsa-desktop` puts its static export into the app.
+
+- Code that depends on the environment lives behind the `Host` type in `editor/host.ts`: `editor/desktop/` for the app, `editor/web/` for the browser. Shared files import neither of the two folders and no Tauri package.
+- The editor is rendered only in the browser, after its environment is set. Its modules must also load on the server, so they do not read `window` or `document` at the top level.
+- Every feature must work on both macOS and Windows.
+- Give every keyboard shortcut a variant for each platform.
+- Make every pointer action available with a mouse, not only with a trackpad.
+- Take fractional display scales into account wherever pixels are converted to screen points.
+- After a change here, check both targets: `bun run build` and `bun run build:desktop`.

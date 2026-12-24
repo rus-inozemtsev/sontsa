@@ -1,0 +1,62 @@
+/**
+ * @see https://tailwindcss.com/docs/theme
+ * @see https://tailwindcss.com/docs/detecting-classes-in-source-files#setting-your-base-path
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/env
+ */
+@import "tailwindcss" source(".");
+@import "../app/plotno.css";
+
+@custom-variant dark (&:where([data-theme="app-dark"] *));
+
+@theme inline {
+  --font-canvas: "Manrope Variable", sans-serif;
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-selected: var(--selected);
+  --color-faint: var(--faint);
+  --animate-added: var(--added-animation, blink 0.5s ease-in-out 2);
+}
+
+/** Fades an element out and in. */
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/** Outlines an element without motion. */
+@keyframes outline {
+  from,
+  to {
+    outline: 2px solid var(--field);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --added-animation: outline 1s;
+  }
+}
+
+:root {
+  --canvas: var(--color-neutral-100);
+}
+
+:root[data-theme="app-dark"] {
+  --canvas: var(--color-neutral-800);
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply h-dvh bg-background text-sm text-foreground;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}

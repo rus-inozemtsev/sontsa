@@ -38,11 +38,10 @@ export type Content = {
   footerTitle: string;
   docs: string;
   headline: string;
-  chatGuide: string;
   lead: string;
   download: string;
+  openEditor: string;
   downloadExtension: string;
-  extensionGuide: string;
   iosVersion: string;
   androidVersion: string;
   ornament: string;
