@@ -4,7 +4,7 @@
 import { DOWNLOAD_URL } from "@/editor/web/links";
 import { useTranslator } from "@/editor/translator";
 
-/** Renders the link to the Mac app. It is hidden in a narrow window, where the menu has the same link. */
+/** Renders the link to the Mac app. It is hidden on a touch screen and in a narrow window, where the menu has the same link. */
 export function DownloadLink() {
   const { t } = useTranslator();
   return (
@@ -12,7 +12,7 @@ export function DownloadLink() {
       href={DOWNLOAD_URL}
       target="_blank"
       rel="noreferrer"
-      className="mr-3 border-b border-foreground/25 whitespace-nowrap outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 @max-xl:hidden"
+      className="mr-3 border-b border-foreground/25 whitespace-nowrap outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 @max-xl:hidden pointer-coarse:hidden"
     >
       {t("Download for Mac")}
     </a>

@@ -12,6 +12,7 @@ import { SnapshotPanel } from "@/editor/SnapshotPanel";
 import { getBounds, type Tool } from "@/editor/shapes";
 import { TextField } from "@/editor/TextField";
 import { Toolbar } from "@/editor/Toolbar";
+import { TouchActions } from "@/editor/TouchActions";
 import { useCanvasChat } from "@/editor/useCanvasChat";
 import { useCanvasKeys } from "@/editor/useCanvasKeys";
 import { useCrop } from "@/editor/useCrop";
@@ -132,7 +133,13 @@ export function Editor() {
   }
 
   usePictureKeys({ canCreate, onCreate: createPicture, onOpen: openSnapshot });
-  useHistory(scene, shapes, isChanging, chat.takeTurn, store.setShapes);
+  const history = useHistory(
+    scene,
+    shapes,
+    isChanging,
+    chat.takeTurn,
+    store.setShapes,
+  );
   useLayerKeys(textDraft ? undefined : selected?.id, store);
 
   /** Activates a tool, clears the selection and cancels the crop. */
@@ -152,7 +159,7 @@ export function Editor() {
   }
 
   return (
-    <div className="relative flex h-full">
+    <div className="group/editor relative flex h-full handheld:flex-col-reverse">
       <SnapshotPanel
         isWide={sidebar.isWide}
         canCreate={canCreate}
@@ -162,7 +169,7 @@ export function Editor() {
         onAdd={pictures.addSnapshot}
         onDelete={pictures.closeDeleted}
       />
-      <main className="@container my-2 mr-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-panel border bg-panel">
+      <main className="@container my-2 mr-2 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-panel border bg-panel handheld:mb-0 handheld:ml-2">
         <Toolbar
           copyButtonRef={copyButtonRef}
           tool={tool}
@@ -217,12 +224,24 @@ export function Editor() {
             >
               <Button
                 variant="secondary"
-                title={t("Show the actual size")}
+                title={t(
+                  view.zoom === 1
+                    ? "Show the whole picture"
+                    : "Show the actual size",
+                )}
                 className="tabular-nums"
-                onClick={canvas.showActualSize}
+                onClick={canvas.toggleSize}
               >
                 {Math.round(view.zoom * 100)}%
               </Button>
+              <TouchActions
+                canUndo={history.canUndo && !isChanging}
+                canRedo={history.canRedo && !isChanging}
+                canDelete={selected !== undefined && !textDraft}
+                onUndo={history.undoChange}
+                onRedo={history.redoChange}
+                onDelete={() => selected && store.removeShape(selected.id)}
+              />
             </div>
           </div>
           {Chat && (

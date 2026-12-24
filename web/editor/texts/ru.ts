@@ -115,7 +115,7 @@ export const ru = {
   "Capture the screen": "Снять экран",
   "Open an image": "Открыть картинку",
   "Copy an area of the screen": "Скопировать область экрана",
-  "A new version is ready": "Готова новая версия",
+  "A new version is ready": "Есть новая версия",
   Update: "Обновить",
   "Failed to save the picture": "Не удалось сохранить картинку",
   "Failed to save the picture in the list":

@@ -96,6 +96,7 @@ export function ActionButton({
     <Button
       ref={ref}
       variant="quiet"
+      className="pointer-coarse:min-w-touch"
       title={menu.length > 0 ? undefined : label}
       aria-label={label}
       disabled={disabled || isRunning}

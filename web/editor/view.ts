@@ -3,6 +3,9 @@ import type { Box, Point, Size } from "@/editor/shapes";
 /** Position of the scene origin in the canvas and the scale of the scene. */
 export type View = { x: number; y: number; zoom: number };
 
+/** Positions of two fingers in the canvas. */
+export type Pinch = [Point, Point];
+
 /** View that shows the scene at its actual size. */
 export const DEFAULT_VIEW: View = { x: 0, y: 0, zoom: 1 };
 
@@ -42,6 +45,34 @@ export function zoomAt(view: View, point: Point, zoom: number): View {
     x: point.x - x * limited,
     y: point.y - y * limited,
     zoom: limited,
+  };
+}
+
+/** Returns the distance between two points. */
+const getDistance = ([first, second]: Pinch) =>
+  Math.hypot(second.x - first.x, second.y - first.y);
+
+/** Returns the middle between two points. */
+const getMiddle = ([first, second]: Pinch): Point => ({
+  x: (first.x + second.x) / 2,
+  y: (first.y + second.y) / 2,
+});
+
+/**
+ * Moves and scales the scene with two fingers.
+ *
+ * - changes the scale in proportion to the distance between the fingers
+ * - moves the scene point that was between the fingers to their new middle
+ */
+export function pinchView(view: View, from: Pinch, to: Pinch): View {
+  const start = getMiddle(from);
+  const middle = getMiddle(to);
+  const factor = getDistance(to) / Math.max(1, getDistance(from));
+  const scaled = zoomAt(view, start, view.zoom * factor);
+  return {
+    ...scaled,
+    x: scaled.x + middle.x - start.x,
+    y: scaled.y + middle.y - start.y,
   };
 }
 

@@ -58,7 +58,7 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
           ref={triggerRef}
           title={isWide ? undefined : t("Menu")}
           aria-label={t("Menu")}
-          className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center"}`}
+          className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center handheld:w-11"}`}
         >
           <Settings className="size-4 shrink-0" />
           {isWide && (

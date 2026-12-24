@@ -75,7 +75,7 @@ export function PictureActions({ isWide }: { isWide: boolean }) {
 
   return (
     <div
-      className={`flex shrink-0 gap-1 px-1 pb-1 ${isWide ? "" : "flex-col items-center"}`}
+      className={`flex shrink-0 gap-1 px-1 pb-1 ${isWide ? "" : "flex-col items-center handheld:flex-row handheld:pb-0"}`}
     >
       {actions.map(({ label, title, Icon, run }) => (
         <Button

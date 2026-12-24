@@ -2,7 +2,7 @@
  * @see https://react.dev/reference/react/useEffectEvent
  * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
  */
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { type History, record, redo, undo } from "@/editor/history";
 import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import type { Shape } from "@/editor/shapes";
@@ -34,12 +34,13 @@ export function isFilledField(target: EventTarget | null) {
 }
 
 /**
- * Lets the user undo and redo the changes of the shapes with the keyboard.
+ * Lets the user undo and redo the changes of the shapes.
  *
  * - starts an empty history for each scene
  * - records the shapes after each finished change
  * - joins the consecutive changes that have the same group
  * - restores the shapes when a shortcut is pressed outside a filled text field
+ * - returns the functions that undo and redo, and whether there is anything to undo and redo
  */
 export function useHistory(
   scene: object,
@@ -51,12 +52,36 @@ export function useHistory(
   const historyRef = useRef<History>({ past: [], present: shapes, future: [] });
   const groupRef = useRef<number | null>(null);
   const sceneRef = useRef(scene);
+  const [{ canUndo, canRedo }, setAvailable] = useState({
+    canUndo: false,
+    canRedo: false,
+  });
+
+  /** Replaces the history. */
+  function setHistory(history: History) {
+    historyRef.current = history;
+    setAvailable({
+      canUndo: history.past.length > 0,
+      canRedo: history.future.length > 0,
+    });
+  }
+
+  /** Restores the state that a history action returns, unless a change is in progress. */
+  function restore(action: typeof undo) {
+    if (isChanging) {
+      return;
+    }
+    const history = action(historyRef.current);
+    setHistory(history);
+    groupRef.current = null;
+    onRestore(history.present);
+  }
 
   const recordShapes = useEffectEvent(() => {
     if (scene !== sceneRef.current) {
       sceneRef.current = scene;
       groupRef.current = null;
-      historyRef.current = { past: [], present: shapes, future: [] };
+      setHistory({ past: [], present: shapes, future: [] });
       return;
     }
     const { present } = historyRef.current;
@@ -64,10 +89,12 @@ export function useHistory(
       return;
     }
     const group = getGroup();
-    historyRef.current = record(
-      historyRef.current,
-      shapes,
-      group !== null && group === groupRef.current,
+    setHistory(
+      record(
+        historyRef.current,
+        shapes,
+        group !== null && group === groupRef.current,
+      ),
     );
     groupRef.current = group;
   });
@@ -82,12 +109,7 @@ export function useHistory(
       return;
     }
     event.preventDefault();
-    if (isChanging) {
-      return;
-    }
-    historyRef.current = action(historyRef.current);
-    groupRef.current = null;
-    onRestore(historyRef.current.present);
+    restore(action);
   });
 
   useEffect(() => {
@@ -95,4 +117,11 @@ export function useHistory(
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  return {
+    canUndo,
+    canRedo,
+    undoChange: () => restore(undo),
+    redoChange: () => restore(redo),
+  };
 }

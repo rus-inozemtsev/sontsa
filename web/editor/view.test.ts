@@ -2,7 +2,7 @@
  * @see https://bun.sh/docs/test/writing-tests
  */
 import { describe, expect, test } from "bun:test";
-import { fitView, isFitting, toScene, zoomAt } from "@/editor/view";
+import { fitView, isFitting, pinchView, toScene, zoomAt } from "@/editor/view";
 
 const canvas = { width: 1048, height: 596 };
 
@@ -19,6 +19,27 @@ describe("zoomAt", () => {
     const view = { x: 0, y: 0, zoom: 1 };
     const { zoom } = zoomAt(view, { x: 0, y: 0 }, 1000);
     expect(zoomAt(view, { x: 0, y: 0 }, 2000).zoom).toBe(zoom);
+  });
+});
+
+describe("pinchView", () => {
+  test("scales the scene and keeps the same scene point between the fingers", () => {
+    const view = { x: 40, y: 20, zoom: 1 };
+    const next = pinchView(
+      view,
+      [
+        { x: 100, y: 100 },
+        { x: 200, y: 100 },
+      ],
+      [
+        { x: 100, y: 160 },
+        { x: 300, y: 160 },
+      ],
+    );
+    expect(next.zoom).toBe(2);
+    expect(toScene(next, { x: 200, y: 160 })).toEqual(
+      toScene(view, { x: 150, y: 100 }),
+    );
   });
 });
 

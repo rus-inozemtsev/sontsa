@@ -9,6 +9,9 @@
 
 @custom-variant dark (&:where([data-theme="app-dark"] *));
 
+/** Narrow touch screen: a phone in the vertical position. */
+@custom-variant handheld (@media (pointer: coarse) and (width < 48rem));
+
 @theme inline {
   --font-canvas: "Manrope Variable", sans-serif;
   --color-canvas: var(--canvas);

@@ -20,7 +20,7 @@ export function LanguageItems() {
           key={language}
           value={language}
           lang={language}
-          className="ui-menu-item w-auto text-muted outline-none select-none data-checked:text-foreground data-checked:underline data-checked:underline-offset-4 data-highlighted:bg-hover"
+          className="ui-menu-item w-auto justify-center text-muted outline-none pointer-coarse:min-w-touch data-highlighted:ring-3 data-highlighted:ring-foreground/30 select-none data-checked:text-foreground data-checked:underline data-checked:underline-offset-4 data-highlighted:bg-hover"
         >
           {language}
         </Menu.RadioItem>

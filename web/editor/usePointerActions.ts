@@ -90,6 +90,33 @@ export function usePointerActions({
     setIsDragging(false);
   }
 
+  /**
+   * Cancels the pointer action in progress and restores what it changed.
+   *
+   * - new shape — removes it
+   * - moved or resized shape, and the crop frame — returns the state at the start
+   */
+  function revertDrag() {
+    const drag = dragRef.current;
+    cancelDrag();
+    if (!drag || drag.type === "pan") {
+      return;
+    }
+    if (drag.type === "crop" || drag.type === "crop-move") {
+      if (cropDraft) {
+        const frame = drag.type === "crop" ? drag.previous : drag.shape;
+        setCropDraft({ ...cropDraft, frame });
+      }
+    } else if (
+      drag.type === "stroke" ||
+      (drag.type === "resize" && drag.isNew)
+    ) {
+      removeShape(drag.shape.id);
+    } else {
+      updateShape(drag.shape);
+    }
+  }
+
   /** Tells whether a pointer action is in progress. With an id, tells whether it changes this shape. */
   function isDragged(id?: number) {
     const drag = dragRef.current;
@@ -103,11 +130,17 @@ export function usePointerActions({
    * Handles a press on the canvas before its shapes do.
    *
    * - clears the text selection of the page
+   * - second finger — cancels the action of the first one
    * - Space key is held — starts to move the scene
    * - otherwise — ends the selection of the whole scene
    */
   function handlePointerDownCapture(event: PointerEvent) {
     getSelection()?.removeAllRanges();
+    if (!event.isPrimary) {
+      event.stopPropagation();
+      revertDrag();
+      return;
+    }
     if (event.button !== 0) {
       return;
     }

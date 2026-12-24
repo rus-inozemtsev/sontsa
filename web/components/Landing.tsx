@@ -21,7 +21,8 @@ import { EDITOR_PATH, EXTENSION_URL, NAME, SITE_URL } from "@/lib/site";
  *
  * - on a desktop — shows the drawing tools above the headline
  * - shows the headline and the introduction with the ornament on a tile
- * - on a desktop — shows the buttons that open the editor in the browser, download the app and the extension for Chrome
+ * - shows the button that opens the editor in the browser
+ * - on a desktop — shows the buttons that download the app and the extension for Chrome
  * - on a phone — shows the name of the future version
  * - shows the product features
  */
@@ -66,7 +67,7 @@ export function Landing({ content }: { content: Content }) {
                     {content.lead}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 phone:hidden">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`${EDITOR_PATH}?lang=${content.locale}`}
                     className={BRAND_BUTTON_CLASS}
@@ -75,9 +76,12 @@ export function Landing({ content }: { content: Content }) {
                   </a>
                   <DownloadLink
                     label={content.download}
-                    className={SECONDARY_BUTTON_CLASS}
+                    className={`${SECONDARY_BUTTON_CLASS} phone:hidden`}
                   />
-                  <a href={EXTENSION_URL} className={SECONDARY_BUTTON_CLASS}>
+                  <a
+                    href={EXTENSION_URL}
+                    className={`${SECONDARY_BUTTON_CLASS} phone:hidden`}
+                  >
                     {content.downloadExtension}
                   </a>
                 </div>

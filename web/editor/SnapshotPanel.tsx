@@ -317,19 +317,19 @@ export function SnapshotPanel({
 
   return (
     <div
-      className={isWide ? "w-sidebar shrink-0 max-lg:w-22" : "w-22 shrink-0"}
+      className={`shrink-0 handheld:h-14 handheld:w-full handheld:group-has-[textarea:focus]/editor:hidden ${isWide ? "w-sidebar max-lg:w-22" : "w-22"}`}
     >
       <aside
-        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? "w-sidebar max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg" : ""} ${WindowHeader && IS_MAC ? "" : "pt-2"}`}
+        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? "w-sidebar max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg" : "handheld:flex-row handheld:items-center handheld:py-0"} ${WindowHeader && IS_MAC ? "" : "pt-2"}`}
       >
         {WindowHeader && <WindowHeader hasName={isWide} />}
         <section
           aria-label={t("Recent pictures")}
-          className="flex min-h-0 flex-1 flex-col gap-1"
+          className={`flex min-h-0 flex-1 flex-col gap-1 ${isWide ? "" : "handheld:flex-row handheld:items-center"}`}
           onKeyDown={handleKeyDown}
         >
           <header
-            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col"}`}
+            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "gap-1 pointer-coarse:flex-col handheld:flex-row"}`}
           >
             <Button
               variant="quiet"
@@ -359,7 +359,7 @@ export function SnapshotPanel({
           {PictureActions && <PictureActions isWide={isWide} />}
           <div
             ref={listRef}
-            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "gap-3 pt-1"}`}
+            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "gap-3 pt-1 handheld:hidden"}`}
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">
@@ -397,7 +397,7 @@ export function SnapshotPanel({
               ),
             )}
           </div>
-          <div role="status" className={isWide ? "" : "mx-auto"}>
+          <div role="status" className={isWide ? "" : "mx-auto handheld:mr-0"}>
             {deleted.length > 0 &&
               (isWide ? (
                 <div className="ui-notice w-full max-w-full justify-between">

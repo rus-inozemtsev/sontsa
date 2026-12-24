@@ -13,6 +13,7 @@ import {
 } from "react";
 import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import type { Box, Point } from "@/editor/shapes";
+import { usePinch } from "@/editor/usePinch";
 import { DEFAULT_VIEW, fitView, zoomAt } from "@/editor/view";
 
 /** Change of the zoom exponent per pixel of wheel movement. */
@@ -41,6 +42,7 @@ type GestureEvent = UIEvent & {
  *
  * - wheel — moves the scene
  * - wheel with the Command or the Control key, and pinch — change the scale at the pointer
+ * - two fingers — move the scene and change the scale
  * - keyboard shortcuts — change the scale at the center, show the whole content or its actual size
  * - tracks whether the Space key is held
  */
@@ -57,6 +59,8 @@ export function useView(
     const { left, top } = canvasRef.current!.getBoundingClientRect();
     return { x: event.clientX - left, y: event.clientY - top };
   }
+
+  const isPinching = usePinch({ canvasRef, view, setView, toCanvas });
 
   /** Shows the whole content. */
   function showAll() {
@@ -78,6 +82,15 @@ export function useView(
   function showActualSize() {
     const center = getCenter();
     setView((current) => zoomAt(current, center, 1));
+  }
+
+  /** Shows the actual size, or the whole content if the size is already actual. */
+  function toggleSize() {
+    if (view.zoom === 1) {
+      showAll();
+    } else {
+      showActualSize();
+    }
   }
 
   const handleWheel = useEffectEvent((event: WheelEvent) => {
@@ -103,6 +116,9 @@ export function useView(
 
   const handleGestureChange = useEffectEvent((event: Event) => {
     event.preventDefault();
+    if (isPinching()) {
+      return;
+    }
     const gesture = event as GestureEvent;
     const point = toCanvas(gesture);
     const zoom = gestureZoomRef.current * gesture.scale;
@@ -168,5 +184,5 @@ export function useView(
     };
   }, [canvasRef]);
 
-  return { view, setView, isSpaceHeld, toCanvas, getCenter, showActualSize };
+  return { view, setView, isSpaceHeld, toCanvas, getCenter, toggleSize };
 }

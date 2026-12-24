@@ -50,15 +50,15 @@ export function CropBar({ onReset, onCancel, onApply }: CropBarProps) {
       ref={barRef}
       role="group"
       aria-label={t("Crop")}
-      className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-panel border bg-window p-2 shadow-lg"
+      className="absolute inset-x-1 bottom-4 mx-auto flex w-fit gap-2 rounded-panel border bg-window p-2 shadow-lg handheld:gap-0 handheld:p-1"
     >
-      <Button variant="quiet" onClick={onReset}>
+      <Button variant="quiet" className="handheld:px-3" onClick={onReset}>
         {t("Reset")}
       </Button>
-      <Button variant="quiet" onClick={onCancel}>
+      <Button variant="quiet" className="handheld:px-3" onClick={onCancel}>
         {t("Cancel")} <Key isHint>Esc</Key>
       </Button>
-      <Button variant="primary" onClick={onApply}>
+      <Button variant="primary" className="handheld:px-3" onClick={onApply}>
         {t("Crop")} <Key isHint>Enter</Key>
       </Button>
     </div>
