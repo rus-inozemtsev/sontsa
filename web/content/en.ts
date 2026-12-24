@@ -3,7 +3,7 @@ import type { Content } from "@/lib/content";
 export const en: Content = {
   locale: "en",
   description:
-    "Sontsa is a free, open-source screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link. Every essential has a keyboard shortcut.",
+    "Sontsa is a free, source-available screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link. Every essential has a keyboard shortcut.",
   tagline: "screenshot app",
   footerTitle: "Sontsa — screenshots",
   docs: "Docs",
@@ -42,7 +42,7 @@ export const en: Content = {
       text: "The app waits in\u00a0the\u00a0menu bar: press the keys and select the\u00a0area",
     },
     openSource: {
-      title: "Open source",
+      title: "Source available",
       text: "The code is available under PolyForm Strict\u00a01.0.0 with additional permissions",
     },
   },
