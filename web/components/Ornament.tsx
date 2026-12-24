@@ -22,12 +22,12 @@ const CROSSES = OFFSETS.flatMap((y) =>
 /** Delay between the appearance of adjacent rings of crosses, in milliseconds. */
 const RING_DELAY = 110;
 
-/** Renders one cross of the ornament with the center at the origin and the size of one unit. */
+/** Renders one cross of the ornament in the current text color with the center at the origin and the size of one unit. */
 function Cross(props: SVGProps<SVGPathElement>) {
   return (
     <path
       d="M-.32-.32 .32 .32M.32-.32-.32 .32"
-      stroke="var(--color-red-700)"
+      stroke="currentColor"
       strokeWidth={0.27}
       strokeLinecap="round"
       {...props}

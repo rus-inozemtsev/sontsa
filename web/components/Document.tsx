@@ -29,6 +29,7 @@ export function Document({ content, children }: DocumentProps) {
   return (
     <html
       lang={content.locale}
+      data-product="sontsa"
       className={commissioner.variable}
       suppressHydrationWarning
     >

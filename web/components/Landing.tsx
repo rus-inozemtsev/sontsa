@@ -15,19 +15,11 @@ import { LOCALES } from "@/lib/locales";
 import { NAME, SITE_URL } from "@/lib/site";
 import { getPagePaths, source } from "@/lib/source";
 
-/** Corners of the selection frame around the ornament. */
-const FRAME_CORNERS = [
-  [-4, -4],
-  [4, -4],
-  [-4, 4],
-  [4, 4],
-];
-
 /**
  * Renders the landing page in one language.
  *
  * - on a desktop — shows the drawing tools above the headline
- * - shows the headline and the introduction with the ornament
+ * - shows the headline and the introduction with the ornament on a tile
  * - shows the download button, or the name of the future version on a phone
  * - shows the product features
  */
@@ -57,17 +49,21 @@ export function Landing({ content }: { content: Content }) {
       />
 
       <PageFrame content={content}>
-        <main className="flex flex-1 flex-col justify-center gap-10 py-4 lg:gap-16 lg:py-8">
-          <div className="grid items-center gap-8 lg:grid-cols-3 lg:gap-5">
-            <div className="flex flex-col gap-10 lg:col-span-2">
+        <main className="flex flex-1 flex-col justify-center gap-16 py-16">
+          <div className="flex flex-col items-center gap-10 lg:flex-row lg:justify-between lg:gap-16">
+            <div className="flex flex-col gap-10">
               <div className="hidden lg:contents phone:hidden">
                 <DrawingLayer labels={drawing} />
               </div>
-              <div className="relative z-1 flex flex-col items-center gap-5 text-center lg:items-start lg:gap-6 lg:text-left">
-                <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance lg:text-5xl lg:leading-tight">
-                  {headline}
-                </h1>
-                <p className="max-w-lg text-xl text-balance">{content.lead}</p>
+              <div className="relative z-1 flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
+                <div className="flex flex-col items-center gap-4 lg:items-start">
+                  <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance lg:text-5xl lg:leading-tight">
+                    {headline}
+                  </h1>
+                  <p className="max-w-lg text-xl text-balance">
+                    {content.lead}
+                  </p>
+                </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
                   <DownloadButton label={content.download} />
                   <Link
@@ -89,52 +85,19 @@ export function Landing({ content }: { content: Content }) {
                 />
               </div>
             </div>
-            <svg
-              viewBox="-4.4 -4.4 8.8 10.4"
-              role="img"
-              aria-label={content.ornament}
-              className="relative z-1 order-first h-56 justify-self-center lg:order-none lg:h-72"
-            >
-              <Ornament isAnimated />
-              <g
-                className="animate-note stroke-foreground"
-                fill="none"
-                strokeWidth={0.05}
+            <div className="relative z-1 order-first size-40 shrink-0 rounded-4xl bg-brand-tile p-4 text-brand-stitch lg:order-none lg:size-72 lg:rounded-tile lg:p-7">
+              <svg
+                viewBox="-3.5 -3.5 7 7"
+                role="img"
+                aria-label={content.ornament}
               >
-                <rect x={-4} y={-4} width={8} height={8} />
-                {FRAME_CORNERS.map(([x, y]) => (
-                  <circle
-                    key={`${x} ${y}`}
-                    cx={x}
-                    cy={y}
-                    r={0.17}
-                    className="fill-background"
-                  />
-                ))}
-                <path
-                  d="M-.5 5.35C.9 5.5 2.5 4.6 2.75 2.95M2.25 3.4 2.77 2.9 3.12 3.52"
-                  strokeWidth={0.11}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </g>
-              <text
-                x={-0.85}
-                y={5.6}
-                textAnchor="end"
-                fontSize={1.05}
-                className="animate-note fill-foreground font-semibold tracking-tight"
-              >
-                Сонца
-              </text>
-            </svg>
+                <Ornament isAnimated />
+              </svg>
+            </div>
           </div>
 
-          <ul className="relative isolate grid sm:grid-cols-2">
-            <Feature
-              title={features.keyboard.title}
-              glow="bg-linear-to-r from-green-700/30 to-lime-700/30"
-            >
+          <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+            <Feature title={features.keyboard.title}>
               {features.keyboard.text}
               <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-base">
                 {shortcuts.map(({ key, target }) => (
@@ -147,34 +110,17 @@ export function Landing({ content }: { content: Content }) {
                 ))}
               </span>
             </Feature>
-            <Feature
-              title={features.ai.title}
-              glow="bg-linear-to-r from-lime-700/25 to-yellow-500/25"
-            >
-              {features.ai.text}
-            </Feature>
-            <Feature
-              title={features.sharing.title}
-              glow="bg-linear-to-br from-lime-700/25 to-yellow-500/20"
-            >
+            <Feature title={features.ai.title}>{features.ai.text}</Feature>
+            <Feature title={features.sharing.title}>
               {features.sharing.text}
             </Feature>
-            <Feature
-              title={features.platforms.title}
-              glow="bg-linear-to-br from-yellow-500/25 to-yellow-600/30"
-            >
+            <Feature title={features.platforms.title}>
               {features.platforms.text}
             </Feature>
-            <Feature
-              title={features.openSource.title}
-              glow="bg-linear-to-r from-yellow-500/20 to-sky-600/15"
-            >
+            <Feature title={features.openSource.title}>
               {features.openSource.text}
             </Feature>
-            <Feature
-              title={features.lightness.title}
-              glow="bg-linear-to-br from-sky-700/15 to-sky-600/30"
-            >
+            <Feature title={features.lightness.title}>
               {features.lightness.text}
             </Feature>
           </ul>

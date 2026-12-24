@@ -20,7 +20,7 @@ type PageFrameProps = {
 export function PageFrame({ content, languages, children }: PageFrameProps) {
   const { locale } = content;
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col gap-6 px-gutter py-6">
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
       <Header
         locale={locale}
         languages={

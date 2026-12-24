@@ -69,7 +69,7 @@ export function PicturePage({ content, params }: PicturePageProps) {
         </Suspense>
       }
     >
-      <main className="flex flex-1 flex-col gap-4">
+      <main className="flex flex-1 flex-col gap-6 py-10">
         <Suspense>
           {params.then(({ id }) => (
             <Picture id={id} texts={picture} />

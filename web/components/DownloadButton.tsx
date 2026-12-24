@@ -1,7 +1,7 @@
 /**
  * @see https://nextjs.org/docs/app/getting-started/server-and-client-components
  */
-import { ButtonLink } from "@/components/ButtonLink";
+import { BRAND_BUTTON_CLASS } from "@/components/ButtonLink";
 import { getLatestRelease } from "@/lib/release";
 
 /**
@@ -13,13 +13,9 @@ import { getLatestRelease } from "@/lib/release";
 export async function DownloadButton({ label }: { label: string }) {
   const { url, version } = await getLatestRelease();
   return (
-    <ButtonLink href={url}>
+    <a href={url} className={BRAND_BUTTON_CLASS}>
       {label}
-      {version && (
-        <span className="text-sm font-normal text-background/70">
-          {version}
-        </span>
-      )}
-    </ButtonLink>
+      {version && <span className="text-sm font-normal">{version}</span>}
+    </a>
   );
 }

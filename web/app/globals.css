@@ -33,19 +33,13 @@
 }
 
 @theme {
+  --radius-tile: calc(var(--radius-4xl) * 1.5);
   --animate-stitch: stitch 350ms ease-out backwards;
-  --animate-note: note 500ms ease-out 700ms backwards;
 
   @keyframes stitch {
     from {
       opacity: 0;
       transform: scale(0.3);
-    }
-  }
-
-  @keyframes note {
-    from {
-      opacity: 0;
     }
   }
 }
