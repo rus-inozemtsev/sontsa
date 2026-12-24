@@ -21,6 +21,12 @@ function required(name: string): string {
 export const env = {
   /** Connection string of the Postgres database. */
   databaseUrl: required("DATABASE_URL"),
+  /** Address of the auth API. */
+  authApiUrl: required("AUTH_API_URL"),
+  /** Issuer of the access tokens. */
+  authIssuer: required("AUTH_ISSUER"),
+  /** Origin of the website. It is also the audience of the access tokens. */
+  publicUrl: new URL(required("PUBLIC_URL")).origin,
   /** Object storage with the shared pictures. */
   s3: {
     /** Address of the storage. */

@@ -1,26 +1,34 @@
 /**
- * @see https://elysiajs.com/quick-start.html
- * @see https://elysiajs.com/plugins/cors.html
- * @see https://elysiajs.com/plugins/openapi.html
  * @see https://orm.drizzle.team/docs/migrations
+ * @see https://elysiajs.com/patterns/deploy.html
+ * @see https://bun.sh/docs/runtime/cron
  */
-import { cors } from "@elysia/cors";
-import { openapi } from "@elysia/openapi";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
-import { Elysia } from "elysia";
+import { app } from "./app";
 import { db } from "./db/client";
 import { env } from "./env";
-import { files } from "./modules/files";
+import { Files } from "./modules/files/service";
+import { forgetSenders } from "./sender-limits";
 import { createBucket } from "./storage";
+
+/** Cron expression on which Bun.cron invokes the cleanup. */
+const CLEANUP_SCHEDULE = "*/10 * * * *";
 
 await migrate(db, { migrationsFolder: "drizzle" });
 
 await createBucket();
 
-new Elysia({ prefix: "/api" })
-  .use(cors())
-  .use(openapi())
-  .use(files)
-  .listen(env.port);
+Bun.cron(CLEANUP_SCHEDULE, async () => {
+  forgetSenders();
+  try {
+    await Files.deleteExpired();
+  } catch (error) {
+    console.error(error);
+  }
+});
+
+app.listen(env.port);
 
 console.log(`Sontsa API is listening on port ${env.port}`);
+
+await Files.measure().catch(console.error);
