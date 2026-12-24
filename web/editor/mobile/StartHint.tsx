@@ -12,7 +12,7 @@ export function StartHint() {
   const { t } = useTranslator();
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-6 p-6 select-none">
-      <Mark className="size-20 text-mark" />
+      <Mark className="size-20 shrink-0 text-mark landscape:hidden" />
       <h1 className="text-xl font-semibold tracking-tight">
         {t("Add an image")}
       </h1>

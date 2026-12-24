@@ -16,7 +16,7 @@ import { useSnapshotActions } from "@/editor/useSnapshotActions";
 /**
  * Renders the editor for phones.
  *
- * - empty canvas — shows the buttons that add an image
+ * - empty canvas — shows the buttons that add an image and keeps the place of the tools
  * - picture on the canvas — shows the actions at the top and the tools at the bottom
  * - crop in progress — shows its actions instead of the tools
  * - text input — hides the tools
@@ -53,27 +53,31 @@ export function MobileEditor() {
           isEmpty={isEmpty}
           onListOpen={list.open}
         />
-        <main className="flex min-h-0 flex-1 flex-col">
+        <main className="flex min-h-0 flex-1 flex-col bg-canvas">
           <EditorCanvas
             canvasRef={canvasRef}
             svgRef={svgRef}
             editor={editor}
             hint={<StartHint />}
           />
-          {!isEmpty && !cropDraft && <ControlRow editor={editor} />}
+          {!cropDraft && (
+            <div className={isEmpty ? "invisible" : "bg-background"}>
+              <ControlRow editor={editor} />
+              {!text.textDraft && (
+                <ToolBar
+                  tool={editor.tool}
+                  canCrop={crop.canCrop}
+                  onToolChange={editor.changeTool}
+                  onCrop={crop.toggleCrop}
+                />
+              )}
+            </div>
+          )}
           {cropDraft && (
             <CropActions
               onReset={() => crop.resetCrop(cropDraft)}
               onCancel={() => crop.setCropDraft(null)}
               onApply={() => crop.applyCrop(cropDraft)}
-            />
-          )}
-          {!isEmpty && !cropDraft && !text.textDraft && (
-            <ToolBar
-              tool={editor.tool}
-              canCrop={crop.canCrop}
-              onToolChange={editor.changeTool}
-              onCrop={crop.toggleCrop}
             />
           )}
         </main>

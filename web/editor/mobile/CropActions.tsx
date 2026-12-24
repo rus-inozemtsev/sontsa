@@ -19,7 +19,7 @@ export function CropActions({ onReset, onCancel, onApply }: CropActionsProps) {
     <div
       role="group"
       aria-label={t("Crop")}
-      className="flex h-14 shrink-0 items-center gap-1 border-t px-2"
+      className="flex h-14 shrink-0 items-center gap-1 border-t bg-background px-2"
     >
       {actions.map(({ label, variant, run }) => (
         <Button
