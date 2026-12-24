@@ -59,7 +59,7 @@ export function Landing({ content }: { content: Content }) {
               </div>
               <div className="relative z-1 flex flex-col items-start gap-8">
                 <div className="flex flex-col gap-4">
-                  <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance lg:text-5xl lg:leading-tight">
+                  <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl sm:leading-tight">
                     {headline}
                   </h1>
                   <p className="max-w-lg text-xl text-balance">
@@ -85,7 +85,7 @@ export function Landing({ content }: { content: Content }) {
                 />
               </div>
             </div>
-            <div className="relative z-1 order-first size-40 shrink-0 rounded-4xl bg-brand-tile p-4 text-brand-stitch lg:order-none lg:size-72 lg:rounded-tile lg:p-7">
+            <div className="relative z-1 order-first size-28 shrink-0 rounded-3xl bg-brand-tile p-3 text-brand-stitch sm:size-40 sm:rounded-4xl sm:p-4 lg:order-none lg:size-72 lg:rounded-tile lg:p-7">
               <svg
                 viewBox="-3.5 -3.5 7 7"
                 role="img"
