@@ -11,6 +11,7 @@ export const ru: Content = {
   lead: "Снимите экран, отметьте важное и отправьте ссылку. Бесплатно и без регистрации.",
   download: "Скачать для Mac",
   openEditor: "Открыть в браузере",
+  openEditorShort: "Открыть",
   downloadExtension: "Скачать расширение для Chrome",
   iosVersion: "Версия для iOS",
   androidVersion: "Версия для Android",

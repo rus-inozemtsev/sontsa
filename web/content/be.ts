@@ -11,6 +11,7 @@ export const be: Content = {
   lead: "Здыміце экран, адзначце важнае і адпраўце спасылку. Бясплатна і без рэгістрацыі.",
   download: "Спампаваць для Mac",
   openEditor: "Адкрыць у браўзеры",
+  openEditorShort: "Адкрыць",
   downloadExtension: "Спампаваць пашырэнне для Chrome",
   iosVersion: "Версія для iOS",
   androidVersion: "Версія для Android",

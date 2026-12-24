@@ -41,6 +41,7 @@ export type Content = {
   lead: string;
   download: string;
   openEditor: string;
+  openEditorShort: string;
   downloadExtension: string;
   iosVersion: string;
   androidVersion: string;

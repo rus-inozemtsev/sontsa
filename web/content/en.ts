@@ -11,6 +11,7 @@ export const en: Content = {
   lead: "Capture the screen, point out what matters and send a link. Free, no account needed.",
   download: "Download for Mac",
   openEditor: "Open in the browser",
+  openEditorShort: "Open",
   downloadExtension: "Download the extension for Chrome",
   iosVersion: "Version for iOS",
   androidVersion: "Version for Android",
