@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { LINE_HEIGHT, measureText, type Point } from "@/editor/shapes";
 import type { View } from "@/editor/view";
+import { useTranslator } from "@/editor/translator";
 
 /** Text that is being typed: the id, the position and the font size of its shape, and the initial text. */
 export type TextDraft = {
@@ -28,13 +29,14 @@ type TextFieldProps = {
  * - on Escape or when the focus is lost — passes the text to the callback
  */
 export function TextField({ draft, view, color, onCommit }: TextFieldProps) {
+  const { t } = useTranslator();
   const [text, setText] = useState(draft.text);
   const { start, fontSize } = draft;
 
   return (
     <textarea
       autoFocus
-      aria-label="Text"
+      aria-label={t("Text")}
       value={text}
       rows={text.split("\n").length}
       onChange={(event) => setText(event.target.value)}

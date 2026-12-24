@@ -3,7 +3,7 @@
  */
 import { useState } from "react";
 import { Button } from "@/editor/components/ui/button";
-import { showError } from "@/editor/error";
+import { getHost } from "@/editor/host";
 import { RetentionField } from "@/editor/RetentionField";
 import {
   setLaunchAtLogin,
@@ -50,7 +50,7 @@ export function SettingsDialog({
     try {
       await checkForUpdates();
     } catch (cause) {
-      await showError(cause, "Failed to check for updates");
+      await getHost().showError(cause, "Failed to check for updates");
     }
   }
 

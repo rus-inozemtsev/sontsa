@@ -8,6 +8,7 @@ import { Button } from "@/editor/components/ui/button";
 import { isCommandHeld } from "@/editor/platform";
 import { canCapture, captureScreen, chooseFiles } from "@/editor/web/pictures";
 import { CAPTURE_KEYS, OPEN_KEYS } from "@/editor/web/shortcuts";
+import { useTranslator } from "@/editor/translator";
 
 /** Tells whether a pressed key belongs to a text field or to an open dialog. */
 function isBusy({ target }: KeyboardEvent) {
@@ -26,6 +27,7 @@ function isBusy({ target }: KeyboardEvent) {
  * - Command or Control with O — opens a file
  */
 export function PictureActions({ isWide }: { isWide: boolean }) {
+  const { t } = useTranslator();
   const hasCapture = canCapture();
 
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -56,16 +58,16 @@ export function PictureActions({ isWide }: { isWide: boolean }) {
     ...(hasCapture
       ? [
           {
-            label: "Capture",
-            title: `Capture the screen ${CAPTURE_KEYS}`,
+            label: t("Capture"),
+            title: `${t("Capture the screen")} ${CAPTURE_KEYS}`,
             Icon: Camera,
             run: captureScreen,
           },
         ]
       : []),
     {
-      label: "Open",
-      title: `Open an image ${OPEN_KEYS}`,
+      label: t("Open"),
+      title: `${t("Open an image")} ${OPEN_KEYS}`,
       Icon: FolderOpen,
       run: chooseFiles,
     },

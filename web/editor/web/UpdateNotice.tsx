@@ -8,9 +8,11 @@ import { flushSnapshots } from "@/editor/snapshots";
 import { finishTextInput } from "@/editor/textInput";
 import { NoticeBar } from "@/editor/NoticeBar";
 import { activate, watchServiceWorker } from "@/editor/web/serviceWorker";
+import { useTranslator } from "@/editor/translator";
 
 /** Runs the service worker and shows a button when its new version is ready. */
 export function UpdateNotice() {
+  const { t } = useTranslator();
   const [worker, setWorker] = useState<ServiceWorker | null>(null);
 
   useEffect(() => watchServiceWorker(setWorker), []);
@@ -30,9 +32,9 @@ export function UpdateNotice() {
     <div role="status">
       {worker && (
         <NoticeBar>
-          A new version is ready
+          {t("A new version is ready")}
           <Button variant="secondary" onClick={() => handleUpdate(worker)}>
-            Update
+            {t("Update")}
           </Button>
         </NoticeBar>
       )}

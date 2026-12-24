@@ -10,6 +10,7 @@ import { Menu } from "@base-ui/react/menu";
 import { Check, LoaderCircle, type LucideIcon } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
 import { showError } from "@/editor/error";
+import { type Text, useTranslator } from "@/editor/translator";
 
 /** Time during which the button shows the result, in milliseconds. */
 const DONE_DURATION = 2000;
@@ -18,7 +19,7 @@ const DONE_DURATION = 2000;
 const MENU_CLOSE_DELAY = 150;
 
 /** Asynchronous action and the caption that shows its result. */
-type Action = { doneCaption: string; run: () => Promise<void> };
+type Action = { doneCaption: Text; run: () => Promise<void> };
 
 type ActionButtonProps = {
   ref?: Ref<HTMLButtonElement>;
@@ -47,8 +48,9 @@ export function ActionButton({
   action,
   menu = [],
 }: ActionButtonProps) {
+  const { t } = useTranslator();
   const [isRunning, setIsRunning] = useState(false);
-  const [doneCaption, setDoneCaption] = useState<string | null>(null);
+  const [doneCaption, setDoneCaption] = useState<Text | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -100,7 +102,9 @@ export function ActionButton({
       onClick={handleClick}
     >
       {icon}
-      <span className="@max-5xl:hidden">{doneCaption ?? caption}</span>
+      <span className="@max-5xl:hidden">
+        {doneCaption === null ? caption : t(doneCaption)}
+      </span>
     </Button>
   );
 

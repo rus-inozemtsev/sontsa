@@ -12,6 +12,7 @@ import {
   getStrokePath,
   type Shape,
 } from "@/editor/shapes";
+import { getTranslator } from "@/editor/translator";
 
 /** Returns the outline of a drawn shape. */
 function getOutline(shape: Shape) {
@@ -117,7 +118,7 @@ export async function renderPng(
     canvas.toBlob(resolve, "image/png"),
   );
   if (!blob) {
-    throw new Error("The picture cannot be encoded");
+    throw new Error(getTranslator().t("The picture cannot be encoded"));
   }
   return blob.arrayBuffer();
 }

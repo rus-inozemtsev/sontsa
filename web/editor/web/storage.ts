@@ -14,6 +14,7 @@ import {
 } from "@/editor/web/database";
 import { announceChange, watchChanges } from "@/editor/web/changes";
 import { isExpired } from "@/editor/web/expiration";
+import { getTranslator } from "@/editor/translator";
 
 /** Key of the stored retention period. */
 const RETENTION_KEY = "retention";
@@ -85,7 +86,7 @@ async function readPicture(transaction: IDBTransaction, id: string) {
     transaction.objectStore("pictures").get(id),
   );
   if (!picture) {
-    throw new Error("The picture does not exist any more");
+    throw new Error(getTranslator().t("The picture does not exist any more"));
   }
   return picture;
 }
@@ -245,7 +246,9 @@ export const browserStorage: SnapshotStorage = {
       ),
     );
     if (!record) {
-      throw new Error("The image of the picture is not found");
+      throw new Error(
+        getTranslator().t("The image of the picture is not found"),
+      );
     }
     return record.image;
   },

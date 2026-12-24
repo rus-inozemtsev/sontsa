@@ -1,17 +1,19 @@
 import { EmptyHint } from "@/editor/EmptyHint";
-import { PASTE_SHORTCUT } from "@/editor/shortcuts";
+import { getPasteShortcut } from "@/editor/shortcuts";
 import { MainAction } from "@/editor/web/MainAction";
-import { getPictureShortcuts, SYSTEM_CAPTURE } from "@/editor/web/shortcuts";
+import { getPictureShortcuts, getSystemCapture } from "@/editor/web/shortcuts";
+import { useTranslator } from "@/editor/translator";
 
 /** Renders the hint of an empty canvas with the main button and the other ways to add an image in the browser. */
 export function EmptyCanvas() {
+  const translator = useTranslator();
   return (
     <EmptyHint
       action={<MainAction />}
       hints={[
-        ...SYSTEM_CAPTURE,
-        PASTE_SHORTCUT,
-        ...getPictureShortcuts().slice(1),
+        ...getSystemCapture(translator),
+        getPasteShortcut(translator),
+        ...getPictureShortcuts(translator).slice(1),
       ]}
     />
   );

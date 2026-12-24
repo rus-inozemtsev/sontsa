@@ -25,6 +25,7 @@ import { useShapes } from "@/editor/useShapes";
 import { useSidebar } from "@/editor/useSidebar";
 import { useTextTool } from "@/editor/useTextTool";
 import { useView } from "@/editor/useView";
+import { useTranslator } from "@/editor/translator";
 
 /**
  * Renders a full-window editor of shapes, texts and images.
@@ -34,6 +35,7 @@ import { useView } from "@/editor/useView";
  * - shows a hint while there are no shapes and no text is being typed
  */
 export function Editor() {
+  const { t } = useTranslator();
   const { Chat, EmptyCanvas } = getHost().components;
   const canvasRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -215,7 +217,7 @@ export function Editor() {
             >
               <Button
                 variant="secondary"
-                title="Show the actual size"
+                title={t("Show the actual size")}
                 className="tabular-nums"
                 onClick={canvas.showActualSize}
               >

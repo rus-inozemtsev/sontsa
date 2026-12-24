@@ -4,6 +4,7 @@
 import { expect, test } from "bun:test";
 import type { Snapshot } from "@/editor/host";
 import { groupByDay, sortSnapshots } from "@/editor/snapshotGroups";
+import { createTranslator } from "@/editor/translator";
 
 /** Creates the description of a picture. */
 function createSnapshot(id: string, date: Date): Snapshot {
@@ -26,10 +27,9 @@ test("groups pictures by day from the newest to the oldest", () => {
     createSnapshot("same-10", new Date(2027, 0, 1, 8)),
     createSnapshot("last", new Date(2027, 0, 1, 11)),
   ]);
-  const groups = groupByDay(snapshots, now).map(({ title, snapshots }) => [
-    title,
-    snapshots.map(({ id }) => id),
-  ]);
+  const groups = groupByDay(snapshots, now, createTranslator("en")).map(
+    ({ title, snapshots }) => [title, snapshots.map(({ id }) => id)],
+  );
   expect(groups).toEqual([
     ["Today", ["last", "same-10", "same-2"]],
     ["Yesterday", ["yesterday"]],

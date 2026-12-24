@@ -13,6 +13,7 @@ import {
   type PointerPosition,
   useSnapshotDrag,
 } from "@/editor/useSnapshotDrag";
+import { useTranslator } from "@/editor/translator";
 
 type SnapshotItemProps = {
   snapshot: Snapshot;
@@ -77,6 +78,7 @@ export function SnapshotItem({
   onPin,
   onDelete,
 }: SnapshotItemProps) {
+  const { t } = useTranslator();
   const { id, createdAt, isPinned, thumbnailUrl } = snapshot;
   const link = getActiveLink(snapshot);
   const { drag, handlers } = useSnapshotDrag(onDrop);
@@ -84,7 +86,7 @@ export function SnapshotItem({
     hour: "2-digit",
     minute: "2-digit",
   });
-  const states = [link && "shared", isPinned && "pinned"].filter(Boolean);
+  const states = [link && t("shared"), isPinned && t("pinned")].filter(Boolean);
   return (
     <li
       {...handlers}
@@ -94,7 +96,7 @@ export function SnapshotItem({
         type="button"
         data-snapshot={id}
         tabIndex={isReachable ? 0 : -1}
-        aria-label={["Picture", time, ...states].join(", ")}
+        aria-label={[t("Picture"), time, ...states].join(", ")}
         aria-current={isOpen}
         title={isWide ? undefined : time}
         onFocus={onFocus}
@@ -120,7 +122,7 @@ export function SnapshotItem({
             {time}
           </span>
           <div className="hidden group-focus-within:flex group-hover:flex pointer-coarse:flex">
-            <ItemButton title="Delete" onClick={onDelete}>
+            <ItemButton title={t("Delete")} onClick={onDelete}>
               <Trash2 />
             </ItemButton>
           </div>
@@ -132,7 +134,7 @@ export function SnapshotItem({
             }
           >
             <ItemButton
-              title={isPinned ? "Unpin" : "Pin: keep without a time limit"}
+              title={t(isPinned ? "Unpin" : "Pin: keep without a time limit")}
               isPressed={isPinned}
               onClick={onPin}
             >
@@ -140,7 +142,7 @@ export function SnapshotItem({
             </ItemButton>
           </div>
           {link && (
-            <ItemButton title="Copy the link" onClick={onCopyLink}>
+            <ItemButton title={t("Copy the link")} onClick={onCopyLink}>
               <Link />
             </ItemButton>
           )}

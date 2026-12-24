@@ -10,6 +10,7 @@ import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ChevronsUpDown } from "lucide-react";
 import { signIn, signOut, useAccount } from "@/editor/desktop/account";
+import { getHost } from "@/editor/host";
 import { useSettings } from "@/editor/desktop/settings";
 import {
   getGlobalHints,
@@ -17,7 +18,6 @@ import {
   WINDOW_SHORTCUTS,
 } from "@/editor/desktop/shortcuts";
 import { Avatar } from "@/editor/desktop/Avatar";
-import { showError } from "@/editor/error";
 import { MenuItem } from "@/editor/MenuItem";
 import { SettingsDialog } from "@/editor/desktop/SettingsDialog";
 import {
@@ -26,6 +26,7 @@ import {
   SETTINGS_KEYS,
 } from "@/editor/shortcuts";
 import { ShortcutsDialog } from "@/editor/ShortcutsDialog";
+import { useTranslator } from "@/editor/translator";
 
 /** Address of the documentation. */
 const DOCS_URL = "https://plotno.by/docs/sontsa";
@@ -49,6 +50,7 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
   const [areKeysOpen, setAreKeysOpen] = useState(false);
   const name = account && (account.name?.trim() || account.email);
+  const translator = useTranslator();
   const title = name ?? "Not signed in";
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
     try {
       await signIn();
     } catch (error) {
-      await showError(error, "Failed to sign in");
+      await getHost().showError(error, "Failed to sign in");
     } finally {
       setIsSigningIn(false);
     }
@@ -75,7 +77,7 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
     try {
       await signOut();
     } catch (error) {
-      await showError(error, "Failed to sign out");
+      await getHost().showError(error, "Failed to sign out");
     }
   }
 
@@ -131,7 +133,10 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
               <MenuItem
                 onClick={() =>
                   openUrl(DOCS_URL).catch((error) =>
-                    showError(error, "Failed to open the documentation"),
+                    getHost().showError(
+                      error,
+                      "Failed to open the documentation",
+                    ),
                   )
                 }
               >
@@ -158,7 +163,10 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
             title: "In any app",
             hints: getGlobalHints(shortcuts, GLOBAL_ACTIONS),
           },
-          ...getShortcutGroups({ picture: [], window: WINDOW_SHORTCUTS }),
+          ...getShortcutGroups(translator, {
+            picture: [],
+            window: WINDOW_SHORTCUTS,
+          }),
         ]}
         isOpen={areKeysOpen}
         onOpenChange={setAreKeysOpen}

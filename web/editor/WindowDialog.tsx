@@ -11,6 +11,7 @@ import {
 } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Button } from "@/editor/components/ui/button";
+import { useTranslator } from "@/editor/translator";
 
 /** State of a dialog and the element that receives the focus after the dialog closes. */
 export type DialogState = {
@@ -46,6 +47,7 @@ export function WindowDialog({
   buttons,
   children,
 }: WindowDialogProps) {
+  const { t } = useTranslator();
   const popupRef = useRef<HTMLDivElement>(null);
 
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -85,7 +87,9 @@ export function WindowDialog({
           {children}
           <div className="ui-dialog-buttons">
             {buttons ?? (
-              <Dialog.Close render={<Button variant="primary">Done</Button>} />
+              <Dialog.Close
+                render={<Button variant="primary">{t("Done")}</Button>}
+              />
             )}
           </div>
         </Dialog.Popup>

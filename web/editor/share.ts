@@ -4,6 +4,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static
  */
 import { getHost, type SharedLink } from "@/editor/host";
+import { getTranslator, type Text } from "@/editor/translator";
 
 /** Path of the API method that stores pictures. */
 const UPLOAD_PATH = "/api/files";
@@ -15,11 +16,11 @@ const VIEW_PATH = "/view";
 const UPLOAD_TIMEOUT = 60 * 1000;
 
 /** Text of the error that is shown when the API cannot be reached. */
-const OFFLINE_MESSAGE =
+const OFFLINE_MESSAGE: Text =
   "The link needs an internet connection. Check the connection and try again. You can copy or save the picture without it.";
 
 /** Texts of the errors by the status of the answer. */
-const REJECTION_MESSAGES: Record<number, string> = {
+const REJECTION_MESSAGES: Record<number, Text> = {
   401: "The server does not accept your sign-in. Sign in again and retry. You can copy or save the picture without a link.",
   429: "You have shared too many pictures today. Try again tomorrow. You can copy or save the picture without a link.",
   507: "The server has no space for new pictures. Try again later. You can copy or save the picture without a link.",
@@ -41,7 +42,7 @@ async function sendPicture(
       signal: AbortSignal.timeout(UPLOAD_TIMEOUT),
     });
   } catch (error) {
-    throw new Error(OFFLINE_MESSAGE, { cause: error });
+    throw new Error(getTranslator().t(OFFLINE_MESSAGE), { cause: error });
   }
 }
 
@@ -63,9 +64,13 @@ export async function uploadPicture(picture: ArrayBuffer): Promise<SharedLink> {
     response = await sendPicture(origin, picture, await getAccessToken(true));
   }
   if (!response.ok) {
+    const { t } = getTranslator();
     throw new Error(
-      REJECTION_MESSAGES[response.status] ??
-        `The picture cannot be uploaded: ${response.status}`,
+      t(
+        REJECTION_MESSAGES[response.status] ??
+          "The picture cannot be uploaded: {status}",
+        { status: response.status },
+      ),
     );
   }
   const { id, expiresAt }: { id: string; expiresAt: string | null } =

@@ -5,6 +5,7 @@
  */
 import type { ShareApp } from "@/editor/host";
 import { uploadPicture } from "@/editor/share";
+import { getTranslator } from "@/editor/translator";
 
 /**
  * Shares a picture through the page of an app.
@@ -20,7 +21,11 @@ async function shareLink(
 ) {
   const tab = window.open("", "_blank");
   if (!tab) {
-    throw new Error("The browser has blocked the new tab. Allow it and retry.");
+    throw new Error(
+      getTranslator().t(
+        "The browser has blocked the new tab. Allow it and retry.",
+      ),
+    );
   }
   tab.opener = null;
   try {

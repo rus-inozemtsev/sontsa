@@ -28,6 +28,7 @@ import {
   setPinned,
   useSnapshots,
 } from "@/editor/snapshots";
+import { useTranslator } from "@/editor/translator";
 
 /** Time during which a deleted picture can be restored, in milliseconds. */
 const RESTORE_DURATION = 10 * 1000;
@@ -80,7 +81,9 @@ export function SnapshotPanel({
   onAdd,
   onDelete,
 }: SnapshotPanelProps) {
-  const { components, newKeys, storageName } = getHost();
+  const { components, newKeys, getStorageHint } = getHost();
+  const translator = useTranslator();
+  const { t } = translator;
   const { WindowHeader, PictureActions, Menu } = components;
   const { snapshots, openId } = useSnapshots();
   const listRef = useRef<HTMLDivElement>(null);
@@ -308,7 +311,9 @@ export function SnapshotPanel({
     event.stopPropagation();
   }
 
-  const toggleTitle = isWide ? "Make the panel compact" : "Make the panel wide";
+  const toggleTitle = t(
+    isWide ? "Make the panel compact" : "Make the panel wide",
+  );
 
   return (
     <div
@@ -319,7 +324,7 @@ export function SnapshotPanel({
       >
         {WindowHeader && <WindowHeader hasName={isWide} />}
         <section
-          aria-label="Recent pictures"
+          aria-label={t("Recent pictures")}
           className="flex min-h-0 flex-1 flex-col gap-1"
           onKeyDown={handleKeyDown}
         >
@@ -338,13 +343,13 @@ export function SnapshotPanel({
               <PanelLeft />
             </Button>
             {isWide && (
-              <h2 className="mr-auto truncate font-medium">Pictures</h2>
+              <h2 className="mr-auto truncate font-medium">{t("Pictures")}</h2>
             )}
             <Button
               variant="quiet"
               size="icon"
-              title={`New canvas ${newKeys}`}
-              aria-label="New canvas"
+              title={`${t("New canvas")} ${newKeys}`}
+              aria-label={t("New canvas")}
               disabled={!canCreate}
               onClick={onCreate}
             >
@@ -358,53 +363,55 @@ export function SnapshotPanel({
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">
-                Your pictures are kept here, {storageName} only
+                {getStorageHint(translator)}
               </p>
             )}
-            {groupByDay(snapshots, new Date()).map(({ title, snapshots }) => (
-              <section key={title} aria-label={title}>
-                {isWide && (
-                  <h3 className="px-2 pt-1 pb-1.5 text-xs text-faint">
-                    {title}
-                  </h3>
-                )}
-                <ul className="flex flex-col gap-1">
-                  {snapshots.map((snapshot) => (
-                    <SnapshotItem
-                      key={snapshot.id}
-                      snapshot={snapshot}
-                      isWide={isWide}
-                      isOpen={snapshot.id === openId}
-                      isReachable={snapshot === reachable}
-                      onFocus={() => setFocusedId(snapshot.id)}
-                      isBlinking={snapshot.id === addedId}
-                      onOpen={() => onOpen(snapshot.id)}
-                      onDrop={(position) => handleAdd(snapshot.id, position)}
-                      onBlinkEnd={() => setAddedId(null)}
-                      onCopyLink={() => handleCopyLink(snapshot)}
-                      onPin={() => handlePin(snapshot)}
-                      onDelete={() => handleDelete(snapshot)}
-                    />
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {groupByDay(snapshots, new Date(), translator).map(
+              ({ title, snapshots }) => (
+                <section key={title} aria-label={title}>
+                  {isWide && (
+                    <h3 className="px-2 pt-1 pb-1.5 text-xs text-faint">
+                      {title}
+                    </h3>
+                  )}
+                  <ul className="flex flex-col gap-1">
+                    {snapshots.map((snapshot) => (
+                      <SnapshotItem
+                        key={snapshot.id}
+                        snapshot={snapshot}
+                        isWide={isWide}
+                        isOpen={snapshot.id === openId}
+                        isReachable={snapshot === reachable}
+                        onFocus={() => setFocusedId(snapshot.id)}
+                        isBlinking={snapshot.id === addedId}
+                        onOpen={() => onOpen(snapshot.id)}
+                        onDrop={(position) => handleAdd(snapshot.id, position)}
+                        onBlinkEnd={() => setAddedId(null)}
+                        onCopyLink={() => handleCopyLink(snapshot)}
+                        onPin={() => handlePin(snapshot)}
+                        onDelete={() => handleDelete(snapshot)}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              ),
+            )}
           </div>
           <div role="status" className={isWide ? "" : "mx-auto"}>
             {deleted.length > 0 &&
               (isWide ? (
                 <div className="ui-notice w-full max-w-full justify-between">
-                  Deleted
+                  {t("Deleted")}
                   <Button variant="quiet" onClick={handleRestore}>
-                    Undo
+                    {t("Undo")}
                   </Button>
                 </div>
               ) : (
                 <Button
                   variant="secondary"
                   size="icon"
-                  title="Restore the deleted picture"
-                  aria-label="Restore the deleted picture"
+                  title={t("Restore the deleted picture")}
+                  aria-label={t("Restore the deleted picture")}
                   onClick={handleRestore}
                 >
                   <Undo2 />
@@ -412,9 +419,9 @@ export function SnapshotPanel({
               ))}
             {isCopied &&
               (isWide ? (
-                <p className="px-2 py-1.5">Link copied</p>
+                <p className="px-2 py-1.5">{t("Link copied")}</p>
               ) : (
-                <Check aria-label="Link copied" className="my-2 size-4" />
+                <Check aria-label={t("Link copied")} className="my-2 size-4" />
               ))}
           </div>
         </section>

@@ -43,7 +43,8 @@ export const webHost: Host = {
   apiOrigin: "",
   getAccessToken: async () => null,
   permanentLinkHint: null,
-  storageName: "in this browser",
+  getStorageHint: ({ t }) =>
+    t("Your pictures are kept here, in this browser only"),
   newKeys: "N",
   isNewShortcut: ({ code, metaKey, shiftKey, ctrlKey, altKey, target }) =>
     code === "KeyN" &&

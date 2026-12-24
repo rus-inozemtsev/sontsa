@@ -6,6 +6,7 @@
 import { useEffect, useEffectEvent, useRef } from "react";
 import { Button } from "@/editor/components/ui/button";
 import { Key } from "@/editor/Key";
+import { useTranslator } from "@/editor/translator";
 
 type CropBarProps = {
   onReset: () => void;
@@ -22,6 +23,7 @@ type CropBarProps = {
  * - Enter on a focused button — presses this button
  */
 export function CropBar({ onReset, onCancel, onApply }: CropBarProps) {
+  const { t } = useTranslator();
   const barRef = useRef<HTMLDivElement>(null);
 
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -47,17 +49,17 @@ export function CropBar({ onReset, onCancel, onApply }: CropBarProps) {
     <div
       ref={barRef}
       role="group"
-      aria-label="Crop"
+      aria-label={t("Crop")}
       className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-panel border bg-window p-2 shadow-lg"
     >
       <Button variant="quiet" onClick={onReset}>
-        Reset
+        {t("Reset")}
       </Button>
       <Button variant="quiet" onClick={onCancel}>
-        Cancel <Key isHint>Esc</Key>
+        {t("Cancel")} <Key isHint>Esc</Key>
       </Button>
       <Button variant="primary" onClick={onApply}>
-        Crop <Key isHint>Enter</Key>
+        {t("Crop")} <Key isHint>Enter</Key>
       </Button>
     </div>
   );

@@ -9,11 +9,11 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { ArrowUp, LoaderCircle, SquarePen } from "lucide-react";
 import type { CanvasActions } from "@/editor/canvasTools";
+import { getHost } from "@/editor/host";
 import type { CanvasUpdate } from "@/editor/chat";
 import { ChatAnswer } from "@/editor/desktop/ChatAnswer";
 import { ChatInstallHint } from "@/editor/desktop/ChatInstallHint";
 import { Button } from "@/editor/components/ui/button";
-import { showError } from "@/editor/error";
 import { Key } from "@/editor/Key";
 import { isCommandHeld } from "@/editor/platform";
 import type { Shape } from "@/editor/shapes";
@@ -101,7 +101,7 @@ export function ChatPanel({ shapes, getCanvas, actions }: ChatPanelProps) {
         setSentShapes(shapes);
       } catch (error) {
         setText(text);
-        await showError(error, "Failed to send the canvas");
+        await getHost().showError(error, "Failed to send the canvas");
         return;
       } finally {
         setIsPreparing(false);
@@ -115,7 +115,7 @@ export function ChatPanel({ shapes, getCanvas, actions }: ChatPanelProps) {
     try {
       await chat.reset();
     } catch (error) {
-      await showError(error, "Failed to start a new chat");
+      await getHost().showError(error, "Failed to start a new chat");
     }
   }
 

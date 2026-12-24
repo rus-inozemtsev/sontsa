@@ -10,6 +10,7 @@ import { ShapeView } from "@/editor/ShapeView";
 import { getBounds, type Shape } from "@/editor/shapes";
 import type { PointerHandlers } from "@/editor/usePointerActions";
 import type { View } from "@/editor/view";
+import { useTranslator } from "@/editor/translator";
 
 type SceneViewProps = {
   svgRef: RefObject<SVGSVGElement | null>;
@@ -44,6 +45,7 @@ export function SceneView({
   isSpaceHeld,
   handlers,
 }: SceneViewProps) {
+  const { t } = useTranslator();
   const visibleShapes = shapes
     .filter((shape) => shape.id !== editedId)
     .map((shape) =>
@@ -58,7 +60,7 @@ export function SceneView({
   return (
     <svg
       ref={svgRef}
-      aria-label="Editor"
+      aria-label={t("Editor")}
       className={`size-full touch-none will-change-transform select-none ${cursor}`}
       onPointerDownCapture={handlers.onSceneCapture}
       onPointerDown={handlers.onSceneDown}

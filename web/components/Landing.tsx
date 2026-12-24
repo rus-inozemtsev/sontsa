@@ -67,7 +67,10 @@ export function Landing({ content }: { content: Content }) {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 phone:hidden">
-                  <a href={EDITOR_PATH} className={BRAND_BUTTON_CLASS}>
+                  <a
+                    href={`${EDITOR_PATH}?lang=${content.locale}`}
+                    className={BRAND_BUTTON_CLASS}
+                  >
                     {content.openEditor}
                   </a>
                   <DownloadLink

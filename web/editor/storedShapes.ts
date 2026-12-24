@@ -1,4 +1,5 @@
 import type { ImageShape, Shape } from "@/editor/shapes";
+import { getTranslator } from "@/editor/translator";
 
 /** Shape in a file: an image has the name of its file instead of the address. */
 export type StoredShape =
@@ -34,7 +35,7 @@ export function toStored(
     const { url, ...image } = shape;
     const file = files.get(url);
     if (!file) {
-      throw new Error("The image is not saved");
+      throw new Error(getTranslator().t("The image is not saved"));
     }
     return { ...image, file };
   });
@@ -52,7 +53,7 @@ export function fromStored(
     const { file, ...image } = shape;
     const url = urls.get(file);
     if (!url) {
-      throw new Error("The image is not loaded");
+      throw new Error(getTranslator().t("The image is not loaded"));
     }
     return { ...image, url };
   });

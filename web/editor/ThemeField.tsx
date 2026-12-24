@@ -1,14 +1,20 @@
 import { setTheme, useTheme } from "@/editor/appearance";
 import { Button } from "@/editor/components/ui/button";
 import { THEMES } from "@/editor/theme";
+import { useTranslator } from "@/editor/translator";
 
 /** Renders the setting of the color theme. */
 export function ThemeField() {
+  const { t } = useTranslator();
   const activeTheme = useTheme();
   return (
     <section>
-      <h3>Theme</h3>
-      <div role="group" aria-label="Theme" className="flex flex-wrap gap-1">
+      <h3>{t("Theme")}</h3>
+      <div
+        role="group"
+        aria-label={t("Theme")}
+        className="flex flex-wrap gap-1"
+      >
         {THEMES.map(({ theme, label }) => (
           <Button
             key={theme}
@@ -16,7 +22,7 @@ export function ThemeField() {
             aria-pressed={theme === activeTheme}
             onClick={() => setTheme(theme)}
           >
-            {label}
+            {t(label)}
           </Button>
         ))}
       </div>

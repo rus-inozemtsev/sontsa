@@ -6,6 +6,7 @@ import { RetentionField } from "@/editor/RetentionField";
 import { isSettingsShortcut } from "@/editor/shortcuts";
 import { ThemeField } from "@/editor/ThemeField";
 import { type DialogState, WindowDialog } from "@/editor/WindowDialog";
+import { useTranslator } from "@/editor/translator";
 
 /**
  * Renders the settings of the editor in the browser.
@@ -14,6 +15,7 @@ import { type DialogState, WindowDialog } from "@/editor/WindowDialog";
  * - changes the time during which the pictures are kept and shows its error
  */
 export function SettingsDialog(state: DialogState) {
+  const { t } = useTranslator();
   const [error, setError] = useState("");
 
   /** Applies a change and shows its error. */
@@ -30,7 +32,7 @@ export function SettingsDialog(state: DialogState) {
     <WindowDialog
       isWide
       {...state}
-      title="Settings"
+      title={t("Settings")}
       isShortcut={isSettingsShortcut}
     >
       <div className="ui-settings">

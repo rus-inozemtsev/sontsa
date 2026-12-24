@@ -3,6 +3,7 @@ import type { CanvasActions } from "@/editor/canvasTools";
 import type { CanvasUpdate } from "@/editor/chat";
 import type { Shape } from "@/editor/shapes";
 import type { StoredShape } from "@/editor/storedShapes";
+import type { Text, Translator } from "@/editor/translator";
 
 /** Description of a saved picture. The address of the thumbnail changes with its content. */
 export type Snapshot = {
@@ -59,7 +60,7 @@ export type SnapshotStorage = {
 /** App that receives a picture: its name and the action that passes the picture to it and returns the link if there is one. */
 export type ShareApp = {
   name: string;
-  doneCaption: string;
+  doneCaption: Text;
   share: (picture: Promise<ArrayBuffer>) => Promise<SharedLink | null>;
 };
 
@@ -98,8 +99,8 @@ export type Host = {
   getAccessToken: (isRenewed: boolean) => Promise<string | null>;
   /** Text that explains how to share a link without a time limit, or null if there is no sign-in. */
   permanentLinkHint: string | null;
-  /** Name of the place where the pictures are kept. */
-  storageName: string;
+  /** Returns the text that tells where the pictures are kept. */
+  getStorageHint: (translator: Translator) => string;
   /** Label of the shortcut that starts an empty canvas. */
   newKeys: string;
   isNewShortcut: (event: KeyboardEvent) => boolean;

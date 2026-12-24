@@ -2,6 +2,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB
  */
 import type { StoredShape } from "@/editor/storedShapes";
+import { getTranslator } from "@/editor/translator";
 
 /** Name of the database. */
 const DATABASE_NAME = "sontsa";
@@ -87,7 +88,10 @@ export async function runTransaction<Result>(
   const completion = new Promise<void>((resolve, reject) => {
     transaction.addEventListener("complete", () => resolve());
     transaction.addEventListener("abort", () =>
-      reject(transaction.error ?? new Error("The changes are cancelled")),
+      reject(
+        transaction.error ??
+          new Error(getTranslator().t("The changes are cancelled")),
+      ),
     );
   });
   completion.catch(() => {});

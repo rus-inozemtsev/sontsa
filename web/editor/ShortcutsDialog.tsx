@@ -1,6 +1,7 @@
 import { Key } from "@/editor/Key";
 import { isHelpShortcut, type ShortcutGroup } from "@/editor/shortcuts";
 import { type DialogState, WindowDialog } from "@/editor/WindowDialog";
+import { useTranslator } from "@/editor/translator";
 
 /**
  * Renders the list of keyboard shortcuts.
@@ -12,8 +13,14 @@ export function ShortcutsDialog({
   groups,
   ...state
 }: DialogState & { groups: ShortcutGroup[] }) {
+  const { t } = useTranslator();
   return (
-    <WindowDialog isWide {...state} title="Keys" isShortcut={isHelpShortcut}>
+    <WindowDialog
+      isWide
+      {...state}
+      title={t("Keys")}
+      isShortcut={isHelpShortcut}
+    >
       <div className="flex flex-col gap-8">
         {groups.map(({ title, hints }) => (
           <section key={title} className="flex flex-col gap-3">

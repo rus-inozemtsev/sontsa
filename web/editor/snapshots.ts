@@ -14,6 +14,7 @@ import type { Shape } from "@/editor/shapes";
 import { sortSnapshots } from "@/editor/snapshotGroups";
 import { fromStored, type StoredShape, toStored } from "@/editor/storedShapes";
 import { renderThumbnail } from "@/editor/thumbnail";
+import { getTranslator } from "@/editor/translator";
 
 /** Content of the canvas: the id of its picture after the first save, the mark of the version that it is based on, the names of the image files by their addresses, all addresses that the scene has created and the shapes that were saved last. */
 export type Scene = {
@@ -203,7 +204,7 @@ async function storeScene(scene: Scene, shapes: Shape[]) {
     scene.files.clear();
     await storeScene(scene, shapes);
     showError(
-      "Your changes are saved as a new picture",
+      getTranslator().t("Your changes are saved as a new picture"),
       "This picture was changed or deleted in another tab",
     );
     return;

@@ -19,12 +19,10 @@ import { InstallDialog } from "@/editor/web/InstallDialog";
 import { DOWNLOAD_URL, openPage } from "@/editor/web/links";
 import { SettingsDialog } from "@/editor/web/SettingsDialog";
 import { getPictureShortcuts } from "@/editor/web/shortcuts";
-
-/** Address of the documentation. */
-const DOCS_URL = "https://plotno.by/docs/sontsa";
-
-/** Path of the page about the product. */
-const ABOUT_PATH = "/";
+import { useTranslator } from "@/editor/translator";
+import { LanguageItems } from "@/editor/web/LanguageItems";
+import { LOCALES } from "@/lib/locales";
+import { DOCS_URLS } from "@/lib/site";
 
 /**
  * Renders the button that opens the menu of the editor in the browser.
@@ -32,9 +30,12 @@ const ABOUT_PATH = "/";
  * - opens the settings, the list of keys, the documentation and the page about the product
  * - offers to install the editor as an app if the browser can do it
  * - on macOS — offers to download the Mac app
+ * - changes the language
  * - keeps the keyboard events of the menu away from the editor
  */
 export function AppMenu({ isWide }: { isWide: boolean }) {
+  const translator = useTranslator();
+  const { t, locale } = translator;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const installWay = useInstallWay();
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
@@ -55,14 +56,14 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
       <Menu.Root modal={false}>
         <Menu.Trigger
           ref={triggerRef}
-          title={isWide ? undefined : "Menu"}
-          aria-label="Menu"
+          title={isWide ? undefined : t("Menu")}
+          aria-label={t("Menu")}
           className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center"}`}
         >
           <Settings className="size-4 shrink-0" />
           {isWide && (
             <>
-              Menu
+              {t("Menu")}
               <ChevronsUpDown className="ml-auto size-4 shrink-0 text-faint" />
             </>
           )}
@@ -82,28 +83,32 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
                 keys={SETTINGS_KEYS}
                 onClick={() => setAreSettingsOpen(true)}
               >
-                Settings
+                {t("Settings")}
               </MenuItem>
               <MenuItem
                 keys={HELP_KEYS}
                 isForKeyboard
                 onClick={() => setAreKeysOpen(true)}
               >
-                Keys
+                {t("Keys")}
               </MenuItem>
-              <MenuItem onClick={() => openPage(DOCS_URL)}>Docs</MenuItem>
+              <MenuItem onClick={() => openPage(DOCS_URLS[locale])}>
+                {t("Docs")}
+              </MenuItem>
               <Menu.Separator className="my-1.5 border-t" />
               {IS_MAC && (
                 <MenuItem onClick={() => openPage(DOWNLOAD_URL)}>
-                  Download for Mac
+                  {t("Download for Mac")}
                 </MenuItem>
               )}
               {installWay && (
-                <MenuItem onClick={handleInstall}>Install</MenuItem>
+                <MenuItem onClick={handleInstall}>{t("Install")}</MenuItem>
               )}
-              <MenuItem onClick={() => openPage(ABOUT_PATH)}>
-                About Sontsa
+              <MenuItem onClick={() => openPage(LOCALES[locale].path)}>
+                {t("About Sontsa")}
               </MenuItem>
+              <Menu.Separator className="my-1.5 border-t" />
+              <LanguageItems />
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
@@ -114,8 +119,8 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
         returnFocusRef={triggerRef}
       />
       <ShortcutsDialog
-        groups={getShortcutGroups({
-          picture: getPictureShortcuts(),
+        groups={getShortcutGroups(translator, {
+          picture: getPictureShortcuts(translator),
           window: [],
         })}
         isOpen={areKeysOpen}

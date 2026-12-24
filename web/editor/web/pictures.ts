@@ -6,6 +6,7 @@
  */
 import { showError } from "@/editor/error";
 import type { PictureListener } from "@/editor/host";
+import { getTranslator } from "@/editor/translator";
 
 /** Time after which the window that selects the source of the capture is closed, in milliseconds. */
 const PICKER_CLOSE_DELAY = 400;
@@ -93,7 +94,7 @@ async function readFrame(stream: MediaStream) {
     canvas.toBlob(resolve, "image/png"),
   );
   if (!picture) {
-    throw new Error("The picture cannot be encoded");
+    throw new Error(getTranslator().t("The picture cannot be encoded"));
   }
   return picture;
 }

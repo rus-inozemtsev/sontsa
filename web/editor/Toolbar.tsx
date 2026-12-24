@@ -28,6 +28,7 @@ import { SAVE_KEYS } from "@/editor/shortcuts";
 import { finishTextInput } from "@/editor/textInput";
 import { WithCaption } from "@/editor/WithCaption";
 import type { Tool } from "@/editor/shapes";
+import { useTranslator } from "@/editor/translator";
 
 const TOOLS = [
   { tool: "select", label: "Select", Icon: MousePointer2 },
@@ -95,6 +96,7 @@ export function Toolbar({
   onCopy,
   onShare,
 }: ToolbarProps) {
+  const { t } = useTranslator();
   const saveButtonRef = useRef<HTMLButtonElement>(null);
   const shareButtonRef = useRef<HTMLButtonElement>(null);
   const cropButtonRef = useRef<HTMLButtonElement>(null);
@@ -188,12 +190,12 @@ export function Toolbar({
       <div
         data-tauri-drag-region={IS_MAC || undefined}
         role="toolbar"
-        aria-label="Drawing tools"
+        aria-label={t("Drawing tools")}
         className="flex min-w-0 items-start flex-wrap gap-x-3 gap-y-2"
       >
         <div
           role="group"
-          aria-label="Tool"
+          aria-label={t("Tool")}
           className="flex gap-1 @max-lg:flex-wrap"
         >
           {TOOLS.map(({ tool, label, Icon }, index) => (
@@ -201,8 +203,8 @@ export function Toolbar({
               <Button
                 variant={isActive(tool) ? "selected" : "quiet"}
                 size="icon"
-                title={label}
-                aria-label={label}
+                title={t(label)}
+                aria-label={t(label)}
                 aria-pressed={isActive(tool)}
                 onClick={() => onToolChange(tool)}
               >
@@ -215,8 +217,8 @@ export function Toolbar({
               ref={cropButtonRef}
               variant={isCropping ? "selected" : "quiet"}
               size="icon"
-              title="Crop the image"
-              aria-label="Crop the image"
+              title={t("Crop the image")}
+              aria-label={t("Crop the image")}
               aria-pressed={isCropping}
               disabled={!canCrop}
               onClick={onCrop}
@@ -228,15 +230,15 @@ export function Toolbar({
         <Divider />
         <div
           role="group"
-          aria-label="Color"
+          aria-label={t("Color")}
           className="flex gap-1 @max-lg:flex-wrap"
         >
           {COLORS.map(({ value, label }, index) => (
             <WithCaption key={value} caption={`${COLOR_MODIFIER}${index + 1}`}>
               <button
                 type="button"
-                title={label}
-                aria-label={label}
+                title={t(label)}
+                aria-label={t(label)}
                 aria-pressed={value === color}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => onColorChange(value)}
@@ -256,18 +258,18 @@ export function Toolbar({
         <Button
           ref={saveButtonRef}
           variant="quiet"
-          title={`Save as PNG ${SAVE_KEYS}`}
-          aria-label="Save as PNG"
+          title={`${t("Save as PNG")} ${SAVE_KEYS}`}
+          aria-label={t("Save as PNG")}
           disabled={!canExport}
           onClick={onSave}
         >
           <Save />
-          <span className="@max-5xl:hidden">Save</span>
+          <span className="@max-5xl:hidden">{t("Save")}</span>
         </Button>
         <ActionButton
           ref={copyButtonRef}
-          caption="Copy"
-          label="Copy the picture"
+          caption={t("Copy")}
+          label={t("Copy the picture")}
           Icon={Copy}
           disabled={!canExport}
           action={{ doneCaption: "Copied", run: onCopy }}

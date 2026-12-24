@@ -4,9 +4,10 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/editor/components/ui/button";
 import { getHost } from "@/editor/host";
+import { type Text, useTranslator } from "@/editor/translator";
 
 /** Retention periods of the pictures in days. No value keeps them without a time limit. */
-const PERIODS = [
+const PERIODS: { days: number | null; label: Text }[] = [
   { days: 7, label: "7 days" },
   { days: 30, label: "30 days" },
   { days: 90, label: "90 days" },
@@ -24,6 +25,7 @@ export function RetentionField({
 }: {
   onChange: (run: () => Promise<void>) => Promise<void>;
 }) {
+  const { t } = useTranslator();
   const [active, setActive] = useState<number | null>();
 
   useEffect(() => {
@@ -42,10 +44,10 @@ export function RetentionField({
 
   return (
     <section>
-      <h3>Keep pictures</h3>
+      <h3>{t("Keep pictures")}</h3>
       <div
         role="group"
-        aria-label="Keep pictures"
+        aria-label={t("Keep pictures")}
         className="flex flex-wrap gap-1"
       >
         {PERIODS.map(({ days, label }) => (
@@ -55,12 +57,12 @@ export function RetentionField({
             aria-pressed={days === active}
             onClick={() => onChange(() => choose(days))}
           >
-            {label}
+            {t(label)}
           </Button>
         ))}
       </div>
       <p className="text-muted">
-        Counted from the last change. Pinned pictures are always kept.
+        {t("Counted from the last change. Pinned pictures are always kept.")}
       </p>
     </section>
   );

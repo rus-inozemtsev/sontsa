@@ -6,6 +6,7 @@ import { type Ref, useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 import { ActionButton } from "@/editor/ActionButton";
 import { getHost, type ShareApp } from "@/editor/host";
+import { useTranslator } from "@/editor/translator";
 
 type ShareButtonProps = {
   ref: Ref<HTMLButtonElement>;
@@ -21,6 +22,7 @@ type ShareButtonProps = {
  * - if there are apps — shows a menu that copies the link or passes the picture to an app
  */
 export function ShareButton({ ref, disabled, onShare }: ShareButtonProps) {
+  const { t } = useTranslator();
   const [apps, setApps] = useState<ShareApp[]>([]);
 
   useEffect(() => {
@@ -31,7 +33,10 @@ export function ShareButton({ ref, disabled, onShare }: ShareButtonProps) {
       );
   }, []);
 
-  const copyLink = { doneCaption: "Link copied", run: () => onShare() };
+  const copyLink = {
+    doneCaption: "Link copied" as const,
+    run: () => onShare(),
+  };
   const appItems = apps.map((app) => ({
     name: app.name,
     doneCaption: app.doneCaption,
@@ -40,14 +45,14 @@ export function ShareButton({ ref, disabled, onShare }: ShareButtonProps) {
   return (
     <ActionButton
       ref={ref}
-      caption="Share"
-      label="Upload the picture and copy the link"
+      caption={t("Share")}
+      label={t("Upload the picture and copy the link")}
       Icon={Share2}
       disabled={disabled}
       action={copyLink}
       menu={
         appItems.length > 0
-          ? [{ name: "Copy link", ...copyLink }, ...appItems]
+          ? [{ name: t("Copy link"), ...copyLink }, ...appItems]
           : []
       }
     />
