@@ -13,6 +13,10 @@ import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
 import { DOCS_URLS, NAME, SITE_URL } from "@/lib/site";
 
+/** Styles of the name of a key. */
+const KEY_CLASS =
+  "rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-xs font-medium";
+
 /**
  * Renders the landing page in one language.
  *
@@ -93,33 +97,34 @@ export function Landing({ content }: { content: Content }) {
           </div>
 
           <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <Feature illustration="code" title={features.openSource.title}>
+              {features.openSource.text}
+            </Feature>
             <Feature illustration="keyboard" title={features.keyboard.title}>
-              {features.keyboard.text}
+              {features.keyboard.text} <kbd className={KEY_CLASS}>?</kbd>
               <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-base">
                 {shortcuts.map(({ key, target }) => (
                   <span key={key} className="flex items-center gap-1.5">
-                    <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-xs font-medium">
-                      ⌃⌥⌘{key}
-                    </kbd>
+                    <kbd className={KEY_CLASS}>⌃⌥⌘{key}</kbd>
                     {target}
                   </span>
                 ))}
               </span>
             </Feature>
-            <Feature illustration="ai" title={features.ai.title}>
-              {features.ai.text}
+            <Feature illustration="light" title={features.lightness.title}>
+              {features.lightness.text}
+            </Feature>
+            <Feature illustration="fast" title={features.speed.title}>
+              {features.speed.text}
             </Feature>
             <Feature illustration="sharing" title={features.sharing.title}>
               {features.sharing.text}
             </Feature>
+            <Feature illustration="ai" title={features.ai.title}>
+              {features.ai.text}
+            </Feature>
             <Feature illustration="devices" title={features.platforms.title}>
               {features.platforms.text}
-            </Feature>
-            <Feature illustration="code" title={features.openSource.title}>
-              {features.openSource.text}
-            </Feature>
-            <Feature illustration="lightness" title={features.lightness.title}>
-              {features.lightness.text}
             </Feature>
           </ul>
         </main>

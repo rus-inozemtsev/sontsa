@@ -9,6 +9,22 @@ export const GRID = 13;
  * - a dot marks an empty cell
  */
 export const ILLUSTRATIONS = {
+  /** Brackets of a program. */
+  code: [
+    ".............",
+    ".............",
+    ".......X.....",
+    "..oo...X.oo..",
+    ".oo....X..oo.",
+    "oo....X....oo",
+    "o.....X.....o",
+    "oo....X....oo",
+    ".oo..X....oo.",
+    "..oo.X...oo..",
+    ".....X.......",
+    ".............",
+    ".............",
+  ],
   /** Command sign from the keyboard. */
   keyboard: [
     ".ooo.....ooo.",
@@ -25,21 +41,37 @@ export const ILLUSTRATIONS = {
     "o...o...o...o",
     ".ooo.....ooo.",
   ],
-  /** Speech bubble with a spark. */
-  ai: [
-    ".ooooooooooo.",
-    "o...........o",
-    "o.....X.....o",
-    "o.....X.....o",
-    "o....XXX....o",
-    "o..XXXXXXX..o",
-    "o....XXX....o",
-    "o.....X.....o",
-    "o.....X.....o",
-    "o...........o",
-    ".oo.oooooooo.",
-    ".o.o.........",
-    ".oo..........",
+  /** Feather. */
+  light: [
+    ".........ooo.",
+    ".......oo..oo",
+    "......o...o.o",
+    ".....o...o..o",
+    "....o...X..o.",
+    "...o...X...o.",
+    "...o..X..oo..",
+    "...o.X..o....",
+    "...oX.oo.....",
+    "...Xoo.......",
+    "..X..........",
+    ".X...........",
+    "X............",
+  ],
+  /** Lightning bolt with traces of speed. */
+  fast: [
+    ".......XXXX..",
+    "......XXXX...",
+    "oooo..XXX....",
+    ".....XXX.....",
+    "....XXXX.....",
+    "oo..XXXXXXX..",
+    "....XXXXXX...",
+    "......XXX....",
+    "ooo...XX.....",
+    ".....XX......",
+    ".....X.......",
+    "....X........",
+    ".............",
   ],
   /** Arrow that leaves a frame. */
   sharing: [
@@ -57,6 +89,22 @@ export const ILLUSTRATIONS = {
     "o...........o",
     "ooooooooooooo",
   ],
+  /** Speech bubble with a spark. */
+  ai: [
+    ".ooooooooooo.",
+    "o...........o",
+    "o.....X.....o",
+    "o.....X.....o",
+    "o....XXX....o",
+    "o..XXXXXXX..o",
+    "o....XXX....o",
+    "o.....X.....o",
+    "o.....X.....o",
+    "o...........o",
+    ".oo.oooooooo.",
+    ".o.o.........",
+    ".oo..........",
+  ],
   /** Computer and phone with the same content. */
   devices: [
     ".............",
@@ -72,38 +120,6 @@ export const ILLUSTRATIONS = {
     "........o...o",
     "ooooooo.ooooo",
     ".............",
-  ],
-  /** Brackets of a program. */
-  code: [
-    ".............",
-    ".............",
-    ".......X.....",
-    "..oo...X.oo..",
-    ".oo....X..oo.",
-    "oo....X....oo",
-    "o.....X.....o",
-    "oo....X....oo",
-    ".oo..X....oo.",
-    "..oo.X...oo..",
-    ".....X.......",
-    ".............",
-    ".............",
-  ],
-  /** Stopwatch. */
-  lightness: [
-    ".....ooo.....",
-    "......o......",
-    "....ooooo..o.",
-    "..oo.....oo..",
-    ".o.........o.",
-    ".o....X....o.",
-    "o.....X.....o",
-    "o.....X.....o",
-    "o.....XXX...o",
-    ".o.........o.",
-    ".o.........o.",
-    "..oo.....oo..",
-    "....ooooo....",
   ],
 };
 

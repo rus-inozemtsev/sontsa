@@ -51,6 +51,7 @@ export type Content = {
     keyboard: Feature & { screen: string; window: string; area: string };
     sharing: Feature;
     lightness: Feature;
+    speed: Feature;
     openSource: Feature;
   };
   drawing: DrawingLabels;

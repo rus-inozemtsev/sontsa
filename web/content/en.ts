@@ -26,14 +26,21 @@ export const en: Content = {
       text: "macOS, Windows and\u00a0Linux",
     },
     keyboard: {
-      title: "Keyboard-friendly",
-      text: "Shortcuts for all the\u00a0essentials",
+      title: "Keyboard friendly",
+      text: "Capture, mark up and share without a\u00a0mouse. All keys:",
       screen: "screen",
       window: "window",
       area: "area",
     },
     sharing: { title: "Easy to share", text: "Snap, mark up, send" },
-    lightness: { title: "Nothing extra", text: "Light and\u00a0fast" },
+    lightness: {
+      title: "Lightweight",
+      text: "4\u00a0MB to\u00a0download, 8\u00a0MB on\u00a0the\u00a0disk",
+    },
+    speed: {
+      title: "Blazing fast",
+      text: "The app waits in\u00a0the\u00a0menu bar: press the keys and select the\u00a0area",
+    },
     openSource: {
       title: "Open source",
       text: "The code is available under Apache\u00a02.0",

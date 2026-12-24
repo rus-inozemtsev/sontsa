@@ -19,7 +19,7 @@ type FeatureProps = {
  */
 export function Feature({ illustration, title, children }: FeatureProps) {
   return (
-    <li className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t-2 border-brand-line pt-4 sm:grid-rows-[auto_1fr] sm:gap-x-6">
+    <li className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t border-brand-line pt-4 sm:grid-rows-[auto_1fr] sm:gap-x-6">
       <Illustration
         name={illustration}
         className="size-16 sm:row-span-2 sm:size-26"

@@ -13,7 +13,7 @@ export function NotFoundPage({ content }: { content: Content }) {
   return (
     <PageFrame content={content}>
       <main className="flex flex-1 flex-col items-start justify-center gap-8 py-16">
-        <h1 className="text-4xl leading-tight font-semibold tracking-tight">
+        <h1 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
           {notFound.title}
         </h1>
         <Link href={LOCALES[locale].path} className={BRAND_BUTTON_CLASS}>
