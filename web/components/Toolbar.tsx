@@ -33,8 +33,7 @@ const TOOLS = [
 ] as const;
 
 /** Styles of a button with an icon. */
-const BUTTON_CLASS =
-  "grid size-8 place-items-center rounded-lg outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-foreground aria-pressed:bg-foreground aria-pressed:text-background";
+const BUTTON_CLASS = "ui-button ui-button-quiet ui-button-icon";
 
 /** Tells whether the page is opened on a Mac. */
 function useIsMac() {
@@ -60,9 +59,13 @@ function WithCaption({
 }) {
   return (
     <div className="flex min-w-8 flex-col items-center gap-0.5">
-      <div className="flex h-8 items-center">{children}</div>
+      <div className="flex h-9 items-center pointer-coarse:h-touch">
+        {children}
+      </div>
       {caption && (
-        <span className="text-xs leading-none text-muted">{caption}</span>
+        <span className="text-xs leading-none text-muted pointer-coarse:hidden">
+          {caption}
+        </span>
       )}
     </div>
   );
@@ -173,7 +176,7 @@ export function Toolbar({
             aria-label={labels.tools[tool]}
             aria-pressed={tool === activeTool}
             onClick={() => onToolChange(tool)}
-            className={BUTTON_CLASS}
+            className={`${BUTTON_CLASS} ${tool === activeTool ? "ui-selected" : ""}`}
           >
             <Icon className="size-4" />
           </button>
@@ -188,9 +191,13 @@ export function Toolbar({
               aria-label={labels.colors[name]}
               aria-pressed={value === color}
               onClick={() => onColorChange(value)}
-              className="size-6 rounded-full border border-foreground/25 ring-foreground ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 aria-pressed:ring-2"
-              style={{ backgroundColor: value }}
-            />
+              className="group flex size-8 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:size-touch"
+            >
+              <span
+                className="size-6 rounded-full border border-foreground/25 outline-offset-2 outline-foreground group-aria-pressed:outline-2"
+                style={{ backgroundColor: value }}
+              />
+            </button>
           </WithCaption>
         ))}
       </div>

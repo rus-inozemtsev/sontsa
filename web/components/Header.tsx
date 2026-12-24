@@ -16,7 +16,7 @@ type HeaderProps = { content: Content; languages: ReactNode };
  * Renders the header of a page.
  *
  * - shows links to the main page and to the studio
- * - on a wide screen — shows the link to the documentation
+ * - on a wide screen — shows the link to the documentation in lower case
  * - shows the language switcher
  */
 export function Header({ content, languages }: HeaderProps) {
@@ -33,7 +33,7 @@ export function Header({ content, languages }: HeaderProps) {
         href={DOCS_URLS[locale]}
         className={`hidden text-base sm:inline ${LINK_CLASS}`}
       >
-        {docs}
+        {docs.toLocaleLowerCase(locale)}
       </a>
       {languages}
     </header>

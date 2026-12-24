@@ -10,22 +10,21 @@ export const be: Content = {
   headline: "Праграма для скрыншотаў, якой не\u00a0хапала нам самім",
   lead: "Здыміце экран, адзначце важнае і адпраўце спасылку. Бясплатна і без рэгістрацыі.",
   download: "Спампаваць для Mac",
+  openEditor: "Адкрыць у браўзеры",
   downloadExtension: "Спампаваць пашырэнне для Chrome",
-  extensionGuide: "Як яго ўсталяваць",
   iosVersion: "Версія для iOS",
   androidVersion: "Версія для Android",
-  chatGuide: "Як працуе чат з Claude",
   ornament:
     "Арнамент з чырвоных крыжыкаў у рамцы, з подпісам «Сонца» і стрэлкай",
   languages: "Мова",
   features: {
     ai: {
       title: "Гатова да ШІ",
-      text: "Убудаваны MCP\u2011сервер і\u00a0інтэграцыя з\u00a0Linear",
+      text: "Чат з\u00a0Claude бачыць малюнак, правіць надпісы і\u00a0рухае стрэлкі",
     },
     platforms: {
       title: "На любой сістэме",
-      text: "macOS, Windows і\u00a0Linux",
+      text: "Праграма для Mac, а\u00a0на Windows і\u00a0Linux у\u00a0браўзеры",
     },
     keyboard: {
       title: "Усё з\u00a0клавіятуры",
@@ -78,7 +77,7 @@ export const be: Content = {
     download: "Спампаваць малюнак",
     missing: "Такога малюнка няма",
     missingHint:
-      "Магчыма, спасылка скапіявана не цалкам. Папрасіце яе яшчэ раз",
+      "Магчыма, спасылка скапіявана не цалкам або яе тэрмін скончыўся. Папрасіце яе яшчэ раз",
   },
   notFound: { title: "Старонка не знойдзена", home: "На галоўную" },
   cookies: {

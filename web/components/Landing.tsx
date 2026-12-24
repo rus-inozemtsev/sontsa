@@ -2,28 +2,27 @@
  * @see https://nextjs.org/docs/app/guides/json-ld
  * @see https://schema.org/SoftwareApplication
  */
-import { LINK_CLASS } from "@/components/ButtonLink";
+import {
+  BRAND_BUTTON_CLASS,
+  SECONDARY_BUTTON_CLASS,
+} from "@/components/ButtonLink";
 import { ComingSoon } from "@/components/ComingSoon";
-import { DownloadButton } from "@/components/DownloadButton";
+import { DownloadLink } from "@/components/DownloadLink";
 import { DrawingLayer } from "@/components/DrawingLayer";
 import { Feature } from "@/components/Feature";
 import { Ornament } from "@/components/Ornament";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
-import { DOCS_URLS, EXTENSION_URL, NAME, SITE_URL } from "@/lib/site";
-
-/** Styles of the name of a key. */
-const KEY_CLASS =
-  "rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-xs font-medium";
+import { EDITOR_PATH, EXTENSION_URL, NAME, SITE_URL } from "@/lib/site";
 
 /**
  * Renders the landing page in one language.
  *
  * - on a desktop — shows the drawing tools above the headline
  * - shows the headline and the introduction with the ornament on a tile
- * - shows the download button, or the name of the future version on a phone
- * - on a desktop — shows the links to the extension for Chrome and to its guide
+ * - on a desktop — shows the buttons that open the editor in the browser, download the app and the extension for Chrome
+ * - on a phone — shows the name of the future version
  * - shows the product features
  */
 export function Landing({ content }: { content: Content }) {
@@ -67,24 +66,16 @@ export function Landing({ content }: { content: Content }) {
                     {content.lead}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 phone:hidden">
-                  <DownloadButton label={content.download} />
-                  <a
-                    href={`${DOCS_URLS[locale]}/chat`}
-                    className={`text-base ${LINK_CLASS}`}
-                  >
-                    {content.chatGuide}
+                <div className="flex flex-wrap items-center gap-3 phone:hidden">
+                  <a href={EDITOR_PATH} className={BRAND_BUTTON_CLASS}>
+                    {content.openEditor}
                   </a>
-                </div>
-                <div className="-mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-base phone:hidden">
-                  <a href={EXTENSION_URL} className={LINK_CLASS}>
+                  <DownloadLink
+                    label={content.download}
+                    className={SECONDARY_BUTTON_CLASS}
+                  />
+                  <a href={EXTENSION_URL} className={SECONDARY_BUTTON_CLASS}>
                     {content.downloadExtension}
-                  </a>
-                  <a
-                    href={`${DOCS_URLS[locale]}/browser-extension#chrome`}
-                    className={LINK_CLASS}
-                  >
-                    {content.extensionGuide}
                   </a>
                 </div>
                 <ComingSoon
@@ -97,7 +88,7 @@ export function Landing({ content }: { content: Content }) {
                 />
               </div>
             </div>
-            <div className="relative z-1 order-first size-28 shrink-0 rounded-3xl bg-brand-tile p-3 text-brand-stitch sm:size-40 sm:rounded-4xl sm:p-4 lg:order-none lg:size-72 lg:rounded-tile lg:p-7">
+            <div className="relative z-1 order-first size-28 shrink-0 rounded-3xl bg-brand-tile p-3 text-brand-stitch sm:size-40 sm:rounded-4xl sm:p-4 lg:order-none lg:size-72 lg:p-7">
               <svg
                 viewBox="-3.5 -3.5 7 7"
                 role="img"
@@ -113,11 +104,11 @@ export function Landing({ content }: { content: Content }) {
               {features.openSource.text}
             </Feature>
             <Feature illustration="keyboard" title={features.keyboard.title}>
-              {features.keyboard.text} <kbd className={KEY_CLASS}>?</kbd>
+              {features.keyboard.text} <kbd className="ui-key">?</kbd>
               <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-base">
                 {shortcuts.map(({ key, target }) => (
                   <span key={key} className="flex items-center gap-1.5">
-                    <kbd className={KEY_CLASS}>⌃⌥⌘{key}</kbd>
+                    <kbd className="ui-key">⌃⌥⌘{key}</kbd>
                     {target}
                   </span>
                 ))}

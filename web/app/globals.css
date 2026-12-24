@@ -1,8 +1,10 @@
 /**
  * @see https://tailwindcss.com/docs/theme
+ * @see https://tailwindcss.com/docs/detecting-classes-in-source-files#ignoring-specific-paths
  * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
  */
 @import "tailwindcss";
+@source not "../editor";
 @import "./plotno.css";
 
 @custom-variant ios (&:where([data-os="ios"] *));
@@ -11,7 +13,6 @@
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
 
 @theme {
-  --radius-tile: calc(var(--radius-4xl) * 1.5);
   --animate-stitch: stitch 350ms ease-out backwards;
 
   @keyframes stitch {

@@ -7,8 +7,10 @@ import type { Content } from "@/lib/content";
 import { getPagePaths, legal } from "@/lib/source";
 
 /**
- * Renders a message about cookies over the page.
+ * Renders a message about cookies.
  *
+ * - on a narrow screen — stands at the end of the page
+ * - on a wide screen — lies over the bottom right corner of the page
  * - shows the text with a link to the privacy policy and the close button
  * - stays hidden after the visitor closes it
  */
@@ -17,7 +19,7 @@ export function CookieNotice({ content }: { content: Content }) {
   return (
     <aside
       aria-label={cookies.title}
-      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
+      className="mx-4 mb-4 flex flex-col items-start gap-3 rounded-panel border border-line bg-background p-4 text-base sm:fixed sm:right-4 sm:bottom-4 sm:z-30 sm:m-0 sm:max-w-sm sm:shadow-lg cookie-notice-closed:hidden"
     >
       <p className="leading-snug">
         {cookies.text}{" "}

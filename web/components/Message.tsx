@@ -6,7 +6,7 @@ type MessageProps = { title: string; children: ReactNode };
 export function Message({ title, children }: MessageProps) {
   return (
     <div className="m-auto flex flex-col items-center gap-4 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-balance xs:text-3xl sm:text-4xl">
         {title}
       </h1>
       <p className="text-muted">{children}</p>

@@ -10,22 +10,21 @@ export const en: Content = {
   headline: "The screenshot app we always wished we\u00a0had",
   lead: "Capture the screen, point out what matters and send a link. Free, no account needed.",
   download: "Download for Mac",
+  openEditor: "Open in the browser",
   downloadExtension: "Download the extension for Chrome",
-  extensionGuide: "How to install it",
   iosVersion: "Version for iOS",
   androidVersion: "Version for Android",
-  chatGuide: "How the chat with Claude works",
   ornament:
     "An ornament of red cross-stitches in a frame, with an arrow and the caption “Сонца”",
   languages: "Language",
   features: {
     ai: {
       title: "AI-ready",
-      text: "Built-in MCP server and Linear\u00a0integration",
+      text: "Chat with Claude sees the picture, edits the captions and moves the\u00a0arrows",
     },
     platforms: {
       title: "On any system",
-      text: "macOS, Windows and\u00a0Linux",
+      text: "A Mac app, and in the browser on Windows and\u00a0Linux",
     },
     keyboard: {
       title: "Keyboard friendly",
@@ -77,7 +76,8 @@ export const en: Content = {
     title: "Picture",
     download: "Download the picture",
     missing: "There is no such picture",
-    missingHint: "The link may be incomplete. Ask for it again",
+    missingHint:
+      "The link may be incomplete or no longer valid. Ask for it again",
   },
   notFound: { title: "Page not found", home: "Go to the main page" },
   cookies: {

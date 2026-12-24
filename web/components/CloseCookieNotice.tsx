@@ -3,7 +3,7 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
  */
-import { BUTTON_CLASS } from "@/components/ButtonLink";
+import { SECONDARY_BUTTON_CLASS } from "@/components/ButtonLink";
 import { COOKIE_NOTICE_CLOSED, COOKIE_NOTICE_KEY } from "@/lib/visitor";
 
 /**
@@ -20,7 +20,11 @@ function closeNotice() {
 /** Renders the button that closes the cookie notice. */
 export function CloseCookieNotice({ label }: { label: string }) {
   return (
-    <button type="button" onClick={closeNotice} className={BUTTON_CLASS}>
+    <button
+      type="button"
+      onClick={closeNotice}
+      className={SECONDARY_BUTTON_CLASS}
+    >
       {label}
     </button>
   );

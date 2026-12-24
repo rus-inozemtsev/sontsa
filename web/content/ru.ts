@@ -10,22 +10,21 @@ export const ru: Content = {
   headline: "Приложение для скриншотов, которого не\u00a0хватало нам самим",
   lead: "Снимите экран, отметьте важное и отправьте ссылку. Бесплатно и без регистрации.",
   download: "Скачать для Mac",
+  openEditor: "Открыть в браузере",
   downloadExtension: "Скачать расширение для Chrome",
-  extensionGuide: "Как его установить",
   iosVersion: "Версия для iOS",
   androidVersion: "Версия для Android",
-  chatGuide: "Как работает чат с Claude",
   ornament:
     "Орнамент из красных крестиков в рамке, с подписью «Сонца» и стрелкой",
   languages: "Язык",
   features: {
     ai: {
       title: "Готово к ИИ",
-      text: "Встроенный MCP\u2011сервер и\u00a0интеграция с\u00a0Linear",
+      text: "Чат с\u00a0Claude видит картинку, правит надписи и\u00a0двигает стрелки",
     },
     platforms: {
       title: "На любой системе",
-      text: "macOS, Windows и\u00a0Linux",
+      text: "Программа для Mac, а\u00a0на Windows и\u00a0Linux в\u00a0браузере",
     },
     keyboard: {
       title: "Всё с\u00a0клавиатуры",
@@ -78,7 +77,7 @@ export const ru: Content = {
     download: "Скачать картинку",
     missing: "Такой картинки нет",
     missingHint:
-      "Возможно, ссылка скопирована не целиком. Попросите её ещё раз",
+      "Возможно, ссылка скопирована не полностью или её срок закончился. Попросите её ещё раз",
   },
   notFound: { title: "Страница не найдена", home: "На главную" },
   cookies: {
