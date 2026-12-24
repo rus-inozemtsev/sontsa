@@ -14,12 +14,11 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   redirects: () => [
     ...["", "/be", "/ru"].map((prefix) => ({
-      source: `${prefix}/docs`,
-      destination: prefix || "/",
-      permanent: false,
+      source: `${prefix}/docs/:path*`,
+      destination: `https://plotno.by${prefix}/docs/sontsa/:path*`,
+      permanent: true,
     })),
     { source: "/en", destination: "/", permanent: true },
-    { source: "/en/docs", destination: "/", permanent: false },
     { source: "/en/:path+", destination: "/:path+", permanent: true },
   ],
 };

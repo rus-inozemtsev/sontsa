@@ -16,5 +16,12 @@ export const STUDIO_URLS: Record<Locale, string> = {
   ru: "https://plotno.by/ru",
 };
 
+/** Addresses of the documentation of the product in each language. */
+export const DOCS_URLS: Record<Locale, string> = {
+  en: `${STUDIO_URLS.en}/docs/sontsa`,
+  be: `${STUDIO_URLS.be}/docs/sontsa`,
+  ru: `${STUDIO_URLS.ru}/docs/sontsa`,
+};
+
 /** Public address of the site. */
 export const SITE_URL = process.env.PUBLIC_URL ?? "http://localhost:3000";

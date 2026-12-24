@@ -22,7 +22,7 @@ export function PageFrame({ content, languages, children }: PageFrameProps) {
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
       <Header
-        locale={locale}
+        content={content}
         languages={
           languages ?? (
             <LanguageSwitcher current={locale} label={content.languages} />

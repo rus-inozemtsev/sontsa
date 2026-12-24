@@ -35,6 +35,8 @@ export type Content = {
   locale: Locale;
   description: string;
   tagline: string;
+  footerTitle: string;
+  docs: string;
   headline: string;
   chatGuide: string;
   lead: string;
