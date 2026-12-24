@@ -54,7 +54,5 @@ export type Content = {
   drawing: DrawingLabels;
   picture: PictureTexts;
   notFound: { title: string; home: string };
-  /** Short names of the legal pages by their addresses. */
-  legalNames: Record<string, string>;
   cookies: CookieTexts;
 };

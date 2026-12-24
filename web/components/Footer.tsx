@@ -22,17 +22,17 @@ import { getCurrentYear } from "@/lib/year";
 export async function Footer({ content }: { content: Content }) {
   const { locale } = content;
   return (
-    <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
+    <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:items-baseline lg:gap-4 lg:text-sm lg:whitespace-nowrap">
       <p>
         <Link href={LOCALES[locale].path} className={LINK_CLASS}>
           {await getProductTitle(content)}
         </Link>
       </p>
-      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5 lg:ml-auto">
+      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:flex-nowrap lg:ml-auto">
         <DownloadLink label={content.download} />
-        {legal.getPages(locale).map(({ url, slugs, data }) => (
+        {legal.getPages(locale).map(({ url, data }) => (
           <Link key={url} href={url} className={LINK_CLASS}>
-            {content.legalNames[slugs.join("/")] ?? data.title}
+            {data.title}
           </Link>
         ))}
         <a href={GITHUB_URL} className={LINK_CLASS}>

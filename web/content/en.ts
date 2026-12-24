@@ -68,8 +68,7 @@ export const en: Content = {
     missing: "There is no such picture",
     missingHint: "The link may be incomplete. Ask for it again",
   },
-  notFound: { title: "There is no such page", home: "Go to the main page" },
-  legalNames: { privacy: "Privacy", terms: "Terms" },
+  notFound: { title: "Page not found", home: "Go to the main page" },
   cookies: {
     title: "Cookie notice",
     text: "We do not set cookies for ads or analytics. Your browser will only remember that you closed this message.",

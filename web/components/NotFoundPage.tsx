@@ -3,7 +3,6 @@
  */
 import Link from "next/link";
 import { LINK_CLASS } from "@/components/ButtonLink";
-import { Message } from "@/components/Message";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
@@ -13,12 +12,13 @@ export function NotFoundPage({ content }: { content: Content }) {
   const { locale, notFound } = content;
   return (
     <PageFrame content={content}>
-      <main className="flex flex-1">
-        <Message title={notFound.title}>
-          <Link href={LOCALES[locale].path} className={LINK_CLASS}>
-            {notFound.home}
-          </Link>
-        </Message>
+      <main className="flex flex-1 flex-col items-start justify-center gap-4 py-10">
+        <h1 className="text-4xl leading-tight font-semibold tracking-tight">
+          {notFound.title}
+        </h1>
+        <Link href={LOCALES[locale].path} className={LINK_CLASS}>
+          {notFound.home}
+        </Link>
       </main>
     </PageFrame>
   );
