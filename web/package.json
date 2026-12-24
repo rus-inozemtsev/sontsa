@@ -21,9 +21,9 @@
     "@tauri-apps/plugin-opener": "^2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "fumadocs-core": "^17.0.4",
+    "fumadocs-core": "^17.0.6",
     "fumadocs-mdx": "^16.1.6",
-    "lucide-react": "^1.95.0",
+    "lucide-react": "^1.96.0",
     "modern-screenshot": "4.7.0",
     "next": "16.5.3",
     "next-rspack": "16.5.3",
@@ -35,12 +35,12 @@
     "@tailwindcss/postcss": "4.3.5",
     "@types/bun": "^1.5.0",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "4.3.5",
-    "typescript": "^5"
+    "typescript": "^7.1.2"
   },
   "packageManager": "bun@1.5.0",
   "ignoreScripts": [
