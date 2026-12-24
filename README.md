@@ -75,4 +75,4 @@ Compose `sontsa` in Dokploy, project plotno.by, branch `main`. A push to `main` 
 
 ## License
 
-The code is available under the [Apache License 2.0](LICENSE). You may read, change and distribute it if you keep the license and the [NOTICE](NOTICE) file with the link to the original source.
+[PolyForm Strict License 1.0.0](LICENSE).

@@ -43,7 +43,7 @@ export const ru: Content = {
     },
     openSource: {
       title: "Открытый код",
-      text: "Код доступен по лицензии Apache\u00a02.0",
+      text: "Код доступен по лицензии PolyForm Strict\u00a01.0.0",
     },
   },
   drawing: {
