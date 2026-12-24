@@ -11,15 +11,7 @@ import type { LanguagePaths, Locale } from "@/lib/locales";
 import { getMetadata } from "@/lib/metadata";
 import { NAME } from "@/lib/site";
 
-const docs = defineDocs({ dir: "content/docs" });
-
 const legalDocs = defineDocs({ dir: "content/legal" });
-
-/** Pages of the documentation in each language. */
-export const source = loader(docs.toFumadocsSource(), {
-  baseUrl: "/docs",
-  i18n,
-});
 
 /** Legal pages in each language. */
 export const legal = loader(legalDocs.toFumadocsSource(), {
@@ -27,7 +19,7 @@ export const legal = loader(legalDocs.toFumadocsSource(), {
   i18n,
 });
 
-type Source = typeof source | typeof legal;
+type Source = typeof legal;
 
 /** Returns the addresses of a page in each language. */
 export function getPagePaths(pages: Source, slug?: string[]): LanguagePaths {

@@ -1,36 +1,14 @@
 /**
  * @see https://tailwindcss.com/docs/theme
  * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
- * @see https://www.fumadocs.dev/docs/ui/theme
  */
 @import "tailwindcss";
 @import "./plotno.css";
-@import "fumadocs-ui/css/neutral.css";
-@import "fumadocs-ui/css/preset.css";
 
 @custom-variant ios (&:where([data-os="ios"] *));
 @custom-variant android (&:where([data-os="android"] *));
 @custom-variant phone (&:where([data-os] *));
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
-
-@theme inline {
-  --color-fd-background: var(--background);
-  --color-fd-foreground: var(--foreground);
-  --color-fd-muted: var(--hover);
-  --color-fd-muted-foreground: var(--muted);
-  --color-fd-popover: var(--background);
-  --color-fd-popover-foreground: var(--foreground);
-  --color-fd-card: var(--background);
-  --color-fd-card-foreground: var(--foreground);
-  --color-fd-border: var(--line);
-  --color-fd-primary: var(--mark);
-  --color-fd-primary-foreground: var(--background);
-  --color-fd-secondary: var(--hover);
-  --color-fd-secondary-foreground: var(--foreground);
-  --color-fd-accent: var(--hover);
-  --color-fd-accent-foreground: var(--foreground);
-  --color-fd-ring: var(--foreground);
-}
 
 @theme {
   --radius-tile: calc(var(--radius-4xl) * 1.5);

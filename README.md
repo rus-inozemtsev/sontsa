@@ -1,12 +1,12 @@
 # Sontsa
 
-Website of the [Sontsa app](https://github.com/rus-inozemtsev/sontsa-desktop) that takes screenshots, marks them up and shares them, available at <https://sontsa.plotno.by>. It has the documentation, the pages of shared pictures and the API that stores them.
+Website of the [Sontsa app](https://github.com/rus-inozemtsev/sontsa-desktop) that takes screenshots, marks them up and shares them, available at <https://sontsa.plotno.by>. It has the landing page, the pages of shared pictures and the API that stores them.
 
 ## Services
 
 | Service      | Folder | Purpose                                                                                        | Knows only                     |
 | ------------ | ------ | ---------------------------------------------------------------------------------------------- | ------------------------------ |
-| `sontsa-web` | `web`  | Next.js pages: the landing page, the documentation, the pictures. Forwards `/api/*` to the API | `SONTSA_API_URL`, `PUBLIC_URL` |
+| `sontsa-web` | `web`  | Next.js pages: the landing page, the legal documents, the pictures. Forwards `/api/*` to the API | `SONTSA_API_URL`, `PUBLIC_URL` |
 | `sontsa-api` | `api`  | Elysia. Stores the pictures, applies migrations and creates the bucket on startup              | `DATABASE_URL`, `S3_*`         |
 | `sontsa-pg`  | none   | Postgres with the type and the upload time of each picture. Only the API connects to it        | nothing                        |
 | `sontsa-s3`  | none   | RustFS with the pictures. Only the API connects to it                                          | nothing                        |
@@ -17,16 +17,17 @@ Only `sontsa-web` has a public domain. The services share no files, so each of t
 
 ## Pages
 
-| Language   | Home  | Documentation | Shared picture  | Legal documents                        |
-| ---------- | ----- | ------------- | --------------- | -------------------------------------- |
-| English    | `/`   | `/docs/chat`  | `/view/<id>`    | `/legal/privacy`, `/legal/terms`       |
-| Belarusian | `/be` | `/be/docs/chat`| `/be/view/<id>` | `/be/legal/privacy`, `/be/legal/terms` |
-| Russian    | `/ru` | `/ru/docs/chat`| `/ru/view/<id>` | `/ru/legal/privacy`, `/ru/legal/terms` |
+| Language   | Home  | Shared picture  | Legal documents                        |
+| ---------- | ----- | --------------- | -------------------------------------- |
+| English    | `/`   | `/view/<id>`    | `/legal/privacy`, `/legal/terms`       |
+| Belarusian | `/be` | `/be/view/<id>` | `/be/legal/privacy`, `/be/legal/terms` |
+| Russian    | `/ru` | `/ru/view/<id>` | `/ru/legal/privacy`, `/ru/legal/terms` |
 
 - `/en` redirects to the address without a prefix.
 - The main page is `web/components/Landing.tsx`, its texts are in `web/content/`.
-- The documentation is built with [Fumadocs](https://www.fumadocs.dev) from the MDX files in `web/content/docs/`. The language is a part of the file name: `page.mdx` is English, `page.be.mdx` is Belarusian and `page.ru.mdx` is Russian. The texts of its interface are in `web/lib/i18n.ts`.
-- The legal documents are in `web/content/legal/` and use the same file names. Update them and their dates when the products start to handle data in another way.
+- The documentation is on [plotno.by](https://plotno.by/docs/sontsa). The old addresses in `/docs` redirect there.
+- The pictures of the features are cross-stitch patterns in `web/lib/illustrations.ts`.
+- The legal documents are built with [Fumadocs](https://www.fumadocs.dev) from the MDX files in `web/content/legal/`. The language is a part of the file name: `page.mdx` is English, `page.be.mdx` is Belarusian and `page.ru.mdx` is Russian. Update them and their dates when the products start to handle data in another way.
 
 ## API
 

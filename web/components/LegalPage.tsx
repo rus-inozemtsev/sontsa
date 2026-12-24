@@ -2,7 +2,6 @@
  * @see https://www.fumadocs.dev/docs/headless/source-api
  * @see https://nextjs.org/docs/app/api-reference/functions/not-found
  */
-import defaultMdxComponents from "fumadocs-ui/mdx";
 import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 import { LINK_CLASS } from "@/components/ButtonLink";
@@ -13,7 +12,6 @@ import { getPagePaths, legal } from "@/lib/source";
 
 /** Components for the elements of the text. */
 const TEXT_COMPONENTS = {
-  ...defaultMdxComponents,
   a: (props: ComponentProps<"a">) => <a {...props} className={LINK_CLASS} />,
 };
 
