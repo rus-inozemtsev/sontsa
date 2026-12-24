@@ -34,11 +34,11 @@ export async function DocsArticle({ locale, slug }: DocsArticleProps) {
   const { body: Text, toc } = await page.data.load();
   return (
     <DocsPage toc={toc}>
-      <DocsTitle className="font-heading">{page.data.title}</DocsTitle>
+      <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="text-xl">
         {page.data.description}
       </DocsDescription>
-      <DocsBody className="text-lg prose-headings:font-heading prose-img:border">
+      <DocsBody className="text-lg prose-img:border">
         <Text
           components={{
             ...defaultMdxComponents,

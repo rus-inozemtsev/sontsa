@@ -22,7 +22,7 @@ async function Picture({ id, texts }: PictureProps) {
   if (!(await hasPicture(id))) {
     return (
       <div className="m-auto flex flex-col items-center gap-3 text-center">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
+        <h1 className="text-3xl font-semibold tracking-tight">
           {texts.missing}
         </h1>
         <p className="text-lg text-neutral-600">{texts.missingHint}</p>
@@ -33,9 +33,7 @@ async function Picture({ id, texts }: PictureProps) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">
-          {texts.title}
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{texts.title}</h1>
         <DownloadPictureLink url={url} label={texts.download} />
       </div>
       <div className="flex flex-1 items-center justify-center rounded-lg bg-orange-100 p-3 sm:p-6 lg:p-8">

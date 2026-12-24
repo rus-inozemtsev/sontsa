@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** Styles that all buttons share. */
 const BASE_CLASS =
-  "inline-flex items-baseline gap-2 rounded-lg font-heading font-semibold outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-50";
+  "inline-flex items-baseline gap-2 rounded-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-50";
 
 /** Styles of the main button. */
 export const BUTTON_CLASS = `${BASE_CLASS} bg-neutral-950 px-4 py-2 text-orange-50 hover:bg-neutral-800`;

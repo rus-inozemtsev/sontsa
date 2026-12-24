@@ -25,7 +25,7 @@ export function Feature({ title, glow, className, children }: FeatureProps) {
         aria-hidden="true"
         className={`absolute -inset-4 -z-10 blur-2xl ${glow}`}
       />
-      <h2 className="font-heading font-semibold tracking-tight sm:text-xl lg:text-2xl">
+      <h2 className="font-semibold tracking-tight sm:text-xl lg:text-2xl">
         {title}
       </h2>
       <div className="mt-1 text-base leading-snug sm:text-lg sm:leading-snug">

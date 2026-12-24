@@ -13,8 +13,7 @@
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
 
 @theme inline {
-  --font-sans: var(--font-kurale), serif;
-  --font-heading: var(--font-manrope), sans-serif;
+  --font-sans: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {

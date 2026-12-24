@@ -62,9 +62,7 @@ function WithCaption({
     <div className="flex min-w-8 flex-col items-center gap-0.5">
       <div className="flex h-8 items-center">{children}</div>
       {caption && (
-        <span className="font-heading text-xs leading-none text-neutral-600">
-          {caption}
-        </span>
+        <span className="text-xs leading-none text-neutral-600">{caption}</span>
       )}
     </div>
   );

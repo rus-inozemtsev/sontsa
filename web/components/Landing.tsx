@@ -74,7 +74,7 @@ export function Landing({ content }: { content: Content }) {
               <DrawingLayer labels={drawing} />
             </div>
             <div className="relative z-1 flex flex-col items-center gap-5 text-center lg:items-start lg:gap-8 lg:text-left">
-              <h1 className="font-heading text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
+              <h1 className="text-3xl leading-none font-semibold tracking-tight text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none xl:text-6xl xl:leading-none">
                 {headline}
               </h1>
               <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
@@ -130,7 +130,7 @@ export function Landing({ content }: { content: Content }) {
               y={5.6}
               textAnchor="end"
               fontSize={1.05}
-              className="animate-note fill-neutral-950 font-heading font-semibold tracking-tight"
+              className="animate-note fill-neutral-950 font-semibold tracking-tight"
             >
               Сонца
             </text>
@@ -161,7 +161,7 @@ export function Landing({ content }: { content: Content }) {
             <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2 lg:flex-col">
               {shortcuts.map(({ key, target }) => (
                 <span key={key} className="flex items-center gap-1.5">
-                  <kbd className="rounded-md px-2 py-1 bg-orange-50/70 font-heading text-sm font-semibold">
+                  <kbd className="rounded-md px-2 py-1 bg-orange-50/70 text-sm font-semibold">
                     ⌃⌥⌘{key}
                   </kbd>
                   {target}
