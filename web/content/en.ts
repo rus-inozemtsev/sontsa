@@ -43,7 +43,7 @@ export const en: Content = {
     },
     openSource: {
       title: "Open source",
-      text: "The code is available under PolyForm Strict\u00a01.0.0",
+      text: "The code is available under PolyForm Strict\u00a01.0.0 with additional permissions",
     },
   },
   drawing: {

@@ -43,7 +43,7 @@ export const be: Content = {
     },
     openSource: {
       title: "Адкрыты код",
-      text: "Код даступны па ліцэнзіі PolyForm Strict\u00a01.0.0",
+      text: "Код даступны па ліцэнзіі PolyForm Strict\u00a01.0.0 з дадатковымі дазволамі",
     },
   },
   drawing: {

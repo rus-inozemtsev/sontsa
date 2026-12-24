@@ -75,4 +75,4 @@ Compose `sontsa` in Dokploy, project plotno.by, branch `main`. A push to `main` 
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE).
+[PolyForm Strict License 1.0.0](LICENSE) with [additional permissions](ADDITIONAL-PERMISSIONS.md).
