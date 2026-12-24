@@ -36,11 +36,11 @@ export type Content = {
   description: string;
   tagline: string;
   headline: string;
+  chatGuide: string;
   lead: string;
   download: string;
   iosVersion: string;
   androidVersion: string;
-  firstLaunch: string;
   ornament: string;
   languages: string;
   features: {

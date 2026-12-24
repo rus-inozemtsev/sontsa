@@ -19,9 +19,9 @@ Only `sontsa-web` has a public domain. The services share no files, so each of t
 
 | Language   | Home  | Documentation | Shared picture  | Legal documents                        |
 | ---------- | ----- | ------------- | --------------- | -------------------------------------- |
-| English    | `/`   | `/docs`       | `/view/<id>`    | `/legal/privacy`, `/legal/terms`       |
-| Belarusian | `/be` | `/be/docs`    | `/be/view/<id>` | `/be/legal/privacy`, `/be/legal/terms` |
-| Russian    | `/ru` | `/ru/docs`    | `/ru/view/<id>` | `/ru/legal/privacy`, `/ru/legal/terms` |
+| English    | `/`   | `/docs/chat`  | `/view/<id>`    | `/legal/privacy`, `/legal/terms`       |
+| Belarusian | `/be` | `/be/docs/chat`| `/be/view/<id>` | `/be/legal/privacy`, `/be/legal/terms` |
+| Russian    | `/ru` | `/ru/docs/chat`| `/ru/view/<id>` | `/ru/legal/privacy`, `/ru/legal/terms` |
 
 - `/en` redirects to the address without a prefix.
 - The main page is `web/components/Landing.tsx`, its texts are in `web/content/`.

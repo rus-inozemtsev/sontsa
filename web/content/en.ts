@@ -10,7 +10,7 @@ export const en: Content = {
   download: "Download for Mac",
   iosVersion: "Version for iOS",
   androidVersion: "Version for Android",
-  firstLaunch: "How to open it the first time",
+  chatGuide: "How the chat with Claude works",
   ornament:
     "An ornament of red cross-stitches in a frame, with an arrow and the caption “Сонца”",
   languages: "Language",

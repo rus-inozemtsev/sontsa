@@ -71,10 +71,12 @@ export function Landing({ content }: { content: Content }) {
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 phone:hidden">
                   <DownloadButton label={content.download} />
                   <Link
-                    href={getPagePaths(source)[locale] ?? "/docs"}
+                    href={
+                      getPagePaths(source, ["chat"])[locale] ?? "/docs/chat"
+                    }
                     className={`text-base ${LINK_CLASS}`}
                   >
-                    {content.firstLaunch}
+                    {content.chatGuide}
                   </Link>
                 </div>
                 <ComingSoon

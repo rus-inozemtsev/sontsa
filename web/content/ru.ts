@@ -10,7 +10,7 @@ export const ru: Content = {
   download: "Скачать для Mac",
   iosVersion: "Версия для iOS",
   androidVersion: "Версия для Android",
-  firstLaunch: "Как открыть первый раз",
+  chatGuide: "Как работает чат с Claude",
   ornament:
     "Орнамент из красных крестиков в рамке, с подписью «Сонца» и стрелкой",
   languages: "Язык",

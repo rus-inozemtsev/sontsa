@@ -10,7 +10,7 @@ export const be: Content = {
   download: "Спампаваць для Mac",
   iosVersion: "Версія для iOS",
   androidVersion: "Версія для Android",
-  firstLaunch: "Як адкрыць першы раз",
+  chatGuide: "Як працуе чат з Claude",
   ornament:
     "Арнамент з чырвоных крыжыкаў у рамцы, з подпісам «Сонца» і стрэлкай",
   languages: "Мова",

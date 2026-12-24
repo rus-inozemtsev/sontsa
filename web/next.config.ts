@@ -13,7 +13,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   redirects: () => [
+    ...["", "/be", "/ru"].map((prefix) => ({
+      source: `${prefix}/docs`,
+      destination: prefix || "/",
+      permanent: false,
+    })),
     { source: "/en", destination: "/", permanent: true },
+    { source: "/en/docs", destination: "/", permanent: false },
     { source: "/en/:path+", destination: "/:path+", permanent: true },
   ],
 };
