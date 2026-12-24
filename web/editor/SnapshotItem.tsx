@@ -78,14 +78,11 @@ export function SnapshotItem({
   onPin,
   onDelete,
 }: SnapshotItemProps) {
-  const { t } = useTranslator();
+  const { t, formatTime } = useTranslator();
   const { id, createdAt, isPinned, thumbnailUrl } = snapshot;
   const link = getActiveLink(snapshot);
   const { drag, handlers } = useSnapshotDrag(onDrop);
-  const time = new Date(createdAt).toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  const time = formatTime(new Date(createdAt));
   const states = [link && t("shared"), isPinned && t("pinned")].filter(Boolean);
   return (
     <li

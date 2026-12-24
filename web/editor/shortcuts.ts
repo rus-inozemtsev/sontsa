@@ -94,8 +94,8 @@ export const getShortcutGroups = (
           action: t("One layer up or down"),
         },
         { keys: byPlatform("⌫", "Delete"), action: t("Delete") },
-        { keys: byPlatform("⌘Z", "Ctrl+Z"), action: t("Undo") },
-        { keys: byPlatform("⇧⌘Z", "Ctrl+Shift+Z"), action: t("Redo") },
+        { keys: byPlatform("⌘Z", "Ctrl+Z"), action: t("Undo a change") },
+        { keys: byPlatform("⇧⌘Z", "Ctrl+Shift+Z"), action: t("Redo a change") },
       ],
     },
     {

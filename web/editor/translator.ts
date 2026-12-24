@@ -1,5 +1,6 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString
+ * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleTimeString
  */
 import { createStore, useStore } from "@/editor/store";
 import { be } from "@/editor/texts/be";
@@ -28,6 +29,9 @@ const BELARUSIAN_MONTHS = [
   "снежня",
 ];
 
+/** Locales that define the format of the time. English uses the format of the system. */
+const TIME_LOCALES: Partial<Record<Locale, string>> = { be: "ru", ru: "ru" };
+
 /** Texts and dates of the interface in one language. */
 export type Translator = {
   locale: Locale;
@@ -35,6 +39,8 @@ export type Translator = {
   t: (text: Text, values?: Record<string, string | number>) => string;
   /** Writes a day with the name of the month. */
   formatDay: (date: Date, hasYear: boolean) => string;
+  /** Writes the hour and the minute. */
+  formatTime: (date: Date) => string;
 };
 
 /** Writes a day in Belarusian. */
@@ -61,6 +67,11 @@ export function createTranslator(locale: Locale): Translator {
             month: "long",
             year: hasYear ? "numeric" : undefined,
           }),
+    formatTime: (date) =>
+      date.toLocaleTimeString(TIME_LOCALES[locale], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
   };
 }
 

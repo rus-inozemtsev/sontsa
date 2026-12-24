@@ -82,7 +82,7 @@ export const en: Content = {
   notFound: { title: "Page not found", home: "Go to the main page" },
   cookies: {
     title: "Cookie notice",
-    text: "We do not set cookies for ads or analytics. Your browser will only remember that you closed this message.",
+    text: "We do not set cookies for ads or analytics. Your browser will remember that you closed this message and the language of the editor.",
     more: "Learn more",
     close: "Got it",
   },

@@ -74,7 +74,7 @@ export function chooseLanguage(locale: Locale) {
 /**
  * Applies the language at the start.
  *
- * - takes the saved language
+ * - takes the saved language and extends the lifetime of its cookie
  * - otherwise takes the language of the page that opened the editor and saves it
  * - otherwise takes the first known language of the browser
  * - otherwise takes English
@@ -82,12 +82,13 @@ export function chooseLanguage(locale: Locale) {
 export function startLanguage() {
   const saved = readCookie();
   const opened = takeParameter();
-  if (!saved && opened) {
-    chooseLanguage(opened);
+  const chosen = saved ?? opened;
+  if (chosen) {
+    chooseLanguage(chosen);
     return;
   }
   const preferred = navigator.languages.map((language) =>
     language.split("-")[0].toLowerCase(),
   );
-  applyLanguage(saved ?? findLocale(preferred) ?? "en");
+  applyLanguage(findLocale(preferred) ?? "en");
 }
