@@ -184,5 +184,13 @@ export function useView(
     };
   }, [canvasRef]);
 
-  return { view, setView, isSpaceHeld, toCanvas, getCenter, toggleSize };
+  return {
+    view,
+    setView,
+    isSpaceHeld,
+    toCanvas,
+    getCenter,
+    showActualSize,
+    toggleSize,
+  };
 }

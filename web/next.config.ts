@@ -9,6 +9,8 @@
  */
 import { createMDX } from "fumadocs-mdx/next";
 import withRspack from "next-rspack";
+import { PHONE_PATTERN } from "./lib/phone";
+import { EDITOR_PATH, MOBILE_PATH } from "./lib/site";
 
 import type { NextConfig } from "next";
 
@@ -28,6 +30,19 @@ const website: NextConfig = {
   reactCompiler: true,
   webpack: splitPackages,
   redirects: () => [
+    {
+      source: EDITOR_PATH,
+      has: [
+        {
+          type: "header",
+          key: "user-agent",
+          value: `.*(?:${PHONE_PATTERN}).*`,
+        },
+      ],
+      missing: [{ type: "header", key: "sec-fetch-dest", value: "empty" }],
+      destination: MOBILE_PATH,
+      permanent: false,
+    },
     ...["", "/be", "/ru"].map((prefix) => ({
       source: `${prefix}/docs/:path*`,
       destination: `https://plotno.by${prefix}/docs/sontsa/:path*`,
@@ -37,8 +52,8 @@ const website: NextConfig = {
     { source: "/en/:path+", destination: "/:path+", permanent: true },
   ],
   headers: () => [
-    {
-      source: "/app",
+    ...[EDITOR_PATH, MOBILE_PATH].map((source) => ({
+      source,
       headers: [
         { key: "X-Frame-Options", value: "DENY" },
         {
@@ -46,7 +61,7 @@ const website: NextConfig = {
           value: "worker-src 'self'; manifest-src 'self'",
         },
       ],
-    },
+    })),
     {
       source: "/sw.js",
       headers: [{ key: "Cache-Control", value: "private, no-cache" }],

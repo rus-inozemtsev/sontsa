@@ -113,9 +113,7 @@ export const be: Record<Text, string> = {
     "Выберыце «На экран „Домой“» (Add to Home Screen)",
   "Open the “File” menu": "Адкрыйце меню «Файл» (File)",
   "Choose “Add to Dock”": "Выберыце «Добавить в Dock» (Add to Dock)",
-  Capture: "Зняць",
   Open: "Адкрыць",
-  "Capture the screen": "Зняць экран",
   "Open an image": "Адкрыць малюнак",
   "Copy an area of the screen": "Скапіяваць вобласць экрана",
   "A new version is ready": "Ёсць новая версія",
@@ -133,7 +131,6 @@ export const be: Record<Text, string> = {
   "Failed to open the picture": "Не ўдалося адкрыць малюнак",
   "Failed to restore the last picture": "Не ўдалося адкрыць апошні малюнак",
   "Failed to add the picture": "Не ўдалося дадаць малюнак",
-  "Failed to capture the screen": "Не ўдалося зняць экран",
   "Failed to install": "Не ўдалося ўсталяваць",
   "Failed to open the page": "Не ўдалося адкрыць старонку",
   "This picture was changed or deleted in another tab":
@@ -158,4 +155,8 @@ export const be: Record<Text, string> = {
   "The changes are cancelled": "Змены адменены",
   "The picture does not exist any more": "Гэтага малюнка больш няма",
   "The image of the picture is not found": "Відарыс малюнка не знойдзены",
+  Paste: "Уставіць",
+  "There is no image in the clipboard": "У буферы абмену няма малюнка",
+  "Failed to paste the image": "Не ўдалося ўставіць малюнак",
+  "Widen the browser window": "Пашырце акно браўзера",
 };

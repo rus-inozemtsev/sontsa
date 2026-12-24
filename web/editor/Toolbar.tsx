@@ -6,18 +6,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event
  */
 import { type Ref, useEffect, useEffectEvent, useRef } from "react";
-import {
-  Circle,
-  Copy,
-  Crop,
-  Minus,
-  MousePointer2,
-  MoveUpRight,
-  Pencil,
-  Save,
-  Square,
-  Type,
-} from "lucide-react";
+import { Copy, Crop, Save } from "lucide-react";
 import { ActionButton } from "@/editor/ActionButton";
 import { BLACK, COLORS } from "@/editor/colors";
 import { Button } from "@/editor/components/ui/button";
@@ -26,19 +15,10 @@ import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import { ShareButton } from "@/editor/ShareButton";
 import { SAVE_KEYS } from "@/editor/shortcuts";
 import { finishTextInput } from "@/editor/textInput";
+import { TOOLS } from "@/editor/tools";
 import { WithCaption } from "@/editor/WithCaption";
 import type { Tool } from "@/editor/shapes";
 import { useTranslator } from "@/editor/translator";
-
-const TOOLS = [
-  { tool: "select", label: "Select", Icon: MousePointer2 },
-  { tool: "text", label: "Text", Icon: Type },
-  { tool: "pen", label: "Pen", Icon: Pencil },
-  { tool: "arrow", label: "Arrow", Icon: MoveUpRight },
-  { tool: "line", label: "Line", Icon: Minus },
-  { tool: "rectangle", label: "Rectangle", Icon: Square },
-  { tool: "ellipse", label: "Ellipse", Icon: Circle },
-] as const;
 
 /** Label of the modifier key that activates tools. */
 const TOOL_MODIFIER = IS_MAC ? "⌃" : "Ctrl+";
@@ -79,7 +59,6 @@ type ToolbarProps = {
  * - shows a button that crops an image
  * - shows a button for each color and highlights the active one
  * - shows buttons that save, copy and share the picture, without captions if there is little space
- * - on a phone — shows the tools and the colors in rows that scroll
  * - keeps the focus in the text field when a color is pressed with the mouse
  * - activates tools and colors, crops an image, saves and shares the picture with keyboard shortcuts
  */
@@ -186,18 +165,18 @@ export function Toolbar({
   return (
     <header
       data-tauri-drag-region={IS_MAC || undefined}
-      className="flex shrink-0 items-start gap-3 border-b px-3 pt-2 pb-2 @max-lg:flex-col-reverse handheld:flex-row handheld:flex-wrap handheld:gap-1 handheld:px-2"
+      className="flex shrink-0 items-start gap-3 border-b px-3 pt-2 pb-2 @max-lg:flex-col-reverse"
     >
       <div
         data-tauri-drag-region={IS_MAC || undefined}
         role="toolbar"
         aria-label={t("Drawing tools")}
-        className="flex min-w-0 items-start flex-wrap gap-x-3 gap-y-2 handheld:contents"
+        className="flex min-w-0 items-start flex-wrap gap-x-3 gap-y-2"
       >
         <div
           role="group"
           aria-label={t("Tool")}
-          className="flex gap-1 overscroll-x-contain scrollbar-none @max-lg:flex-wrap handheld:basis-full handheld:flex-nowrap handheld:gap-0 handheld:overflow-x-auto"
+          className="flex gap-1 @max-lg:flex-wrap"
         >
           {TOOLS.map(({ tool, label, Icon }, index) => (
             <WithCaption key={tool} caption={`${TOOL_MODIFIER}${index + 1}`}>
@@ -232,7 +211,7 @@ export function Toolbar({
         <div
           role="group"
           aria-label={t("Color")}
-          className="flex gap-1 overscroll-x-contain scrollbar-none @max-lg:flex-wrap handheld:min-w-0 handheld:flex-1 handheld:*:shrink-0 handheld:flex-nowrap handheld:overflow-x-auto"
+          className="flex gap-1 @max-lg:flex-wrap"
         >
           {COLORS.map(({ value, label }, index) => (
             <WithCaption key={value} caption={`${COLOR_MODIFIER}${index + 1}`}>
@@ -259,7 +238,6 @@ export function Toolbar({
         <Button
           ref={saveButtonRef}
           variant="quiet"
-          className="pointer-coarse:min-w-touch"
           title={`${t("Save as PNG")} ${SAVE_KEYS}`}
           aria-label={t("Save as PNG")}
           disabled={!canExport}

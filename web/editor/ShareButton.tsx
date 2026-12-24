@@ -11,6 +11,7 @@ import { useTranslator } from "@/editor/translator";
 type ShareButtonProps = {
   ref: Ref<HTMLButtonElement>;
   disabled: boolean;
+  isCompact?: boolean;
   onShare: (app?: ShareApp) => Promise<void>;
 };
 
@@ -21,7 +22,12 @@ type ShareButtonProps = {
  * - on press — copies the link to the picture
  * - if there are apps — shows a menu that copies the link or passes the picture to an app
  */
-export function ShareButton({ ref, disabled, onShare }: ShareButtonProps) {
+export function ShareButton({
+  ref,
+  disabled,
+  isCompact,
+  onShare,
+}: ShareButtonProps) {
   const { t } = useTranslator();
   const [apps, setApps] = useState<ShareApp[]>([]);
 
@@ -45,6 +51,7 @@ export function ShareButton({ ref, disabled, onShare }: ShareButtonProps) {
   return (
     <ActionButton
       ref={ref}
+      isCompact={isCompact}
       caption={t("Share")}
       label={t("Upload the picture and copy the link")}
       Icon={Share2}

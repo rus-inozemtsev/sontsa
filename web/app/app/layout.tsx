@@ -6,6 +6,7 @@
 import type { Metadata, Viewport } from "next";
 import { EditorDocument } from "@/editor/EditorDocument";
 import { THEME_COLORS } from "@/editor/theme";
+import { PHONE_SCRIPT } from "@/lib/phone";
 import { EDITOR_DESCRIPTION, EDITOR_PATH, NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,5 +23,10 @@ export const viewport: Viewport = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <EditorDocument>{children}</EditorDocument>;
+  return (
+    <EditorDocument>
+      <script dangerouslySetInnerHTML={{ __html: PHONE_SCRIPT }} />
+      {children}
+    </EditorDocument>
+  );
 }

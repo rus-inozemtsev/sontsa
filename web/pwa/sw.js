@@ -7,14 +7,18 @@
 /** Identifier of the release, replaced when the file is served. */
 const VERSION = "__VERSION__";
 
-/** Prefix of the caches that belong to this service worker. */
-const CACHE_PREFIX = "shell-";
+/** Address of the interface that this registration serves: the editor for a computer or for a phone. Its page has no user data. */
+const ROOT = new URL(self.registration.scope).pathname;
+
+/** Prefix of the caches that belong to this registration. */
+const CACHE_PREFIX = `shell${ROOT}-`;
+
+/** Prefixes of the caches that the activation clears. The editor for a computer also owns those of the releases without the interface for phones. */
+const CLEARED_PREFIXES =
+  ROOT === "/app" ? [CACHE_PREFIX, "shell-"] : [CACHE_PREFIX];
 
 /** Name of the cache of this release. */
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
-
-/** Address of the editor. Its page has no user data. */
-const ROOT = "/app";
 
 /** Time to wait for the server before the cached shell opens, in milliseconds. */
 const NAVIGATION_TIMEOUT = 4000;
@@ -28,7 +32,7 @@ const ASSET_PATTERN = /\/_next\/static\/[^"'\\\s)<>]+/g;
 /** Addresses of fonts inside a style sheet. */
 const FONT_PATTERN = /url\(["']?([^"')]+\.woff2[^"')]*)["']?\)/g;
 
-/** Checks that a path belongs to the editor. */
+/** Checks that a path belongs to the interface of this registration. */
 const isEditor = (path) => path === ROOT || path.startsWith(`${ROOT}/`);
 
 /** Finds the fonts of a style sheet and returns their absolute addresses. */
@@ -129,7 +133,11 @@ self.addEventListener("activate", (event) => {
       .then((names) =>
         Promise.all(
           names
-            .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE)
+            .filter(
+              (name) =>
+                name !== CACHE &&
+                CLEARED_PREFIXES.some((prefix) => name.startsWith(prefix)),
+            )
             .map((name) => caches.delete(name)),
         ),
       )

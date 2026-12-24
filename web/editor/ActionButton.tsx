@@ -27,6 +27,8 @@ type ActionButtonProps = {
   label: string;
   Icon: LucideIcon;
   disabled: boolean;
+  /** Hides the caption, so that only the icon shows the result. */
+  isCompact?: boolean;
   action: Action;
   menu?: (Action & { name: string })[];
 };
@@ -45,6 +47,7 @@ export function ActionButton({
   label,
   Icon,
   disabled,
+  isCompact = false,
   action,
   menu = [],
 }: ActionButtonProps) {
@@ -96,14 +99,17 @@ export function ActionButton({
     <Button
       ref={ref}
       variant="quiet"
-      className="pointer-coarse:min-w-touch"
       title={menu.length > 0 ? undefined : label}
       aria-label={label}
       disabled={disabled || isRunning}
+      className={isCompact ? "size-touch [&_svg]:size-5" : ""}
       onClick={handleClick}
     >
       {icon}
-      <span className="@max-5xl:hidden">
+      <span
+        role={isCompact ? "status" : undefined}
+        className={isCompact ? "sr-only" : "@max-5xl:hidden"}
+      >
         {doneCaption === null ? caption : t(doneCaption)}
       </span>
     </Button>

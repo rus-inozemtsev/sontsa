@@ -3,28 +3,26 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/controllerchange_event
  */
 
-/** Address of the editor. */
-const APP_PATH = "/app";
-
 /** Message that makes a waiting service worker replace the running one. */
 const ACTIVATE_MESSAGE = "activate";
 
 /**
  * Starts the service worker and watches for its new versions.
  *
- * - registers the service worker for the editor
+ * - registers the service worker for the interface at the given path
  * - looks for a new version when the page becomes visible
  * - calls the listener when a new version is ready to replace the running one
  * - returns a function that stops the watch
  */
 export function watchServiceWorker(
+  path: string,
   onReady: (worker: ServiceWorker) => void,
 ): () => void {
   const controller = new AbortController();
   const { signal } = controller;
   const start = async () => {
     const registration = await navigator.serviceWorker.register("/sw.js", {
-      scope: APP_PATH,
+      scope: path,
       updateViaCache: "none",
     });
     const check = () => {

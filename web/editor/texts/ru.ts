@@ -110,9 +110,7 @@ export const ru = {
   "Choose “Add to Home Screen”": "Выберите «На экран „Домой“»",
   "Open the “File” menu": "Откройте меню «Файл»",
   "Choose “Add to Dock”": "Выберите «Добавить в Dock»",
-  Capture: "Снять",
   Open: "Открыть",
-  "Capture the screen": "Снять экран",
   "Open an image": "Открыть картинку",
   "Copy an area of the screen": "Скопировать область экрана",
   "A new version is ready": "Есть новая версия",
@@ -130,7 +128,6 @@ export const ru = {
   "Failed to open the picture": "Не удалось открыть картинку",
   "Failed to restore the last picture": "Не удалось открыть последнюю картинку",
   "Failed to add the picture": "Не удалось добавить картинку",
-  "Failed to capture the screen": "Не удалось снять экран",
   "Failed to install": "Не удалось установить",
   "Failed to open the page": "Не удалось открыть страницу",
   "This picture was changed or deleted in another tab":
@@ -155,4 +152,8 @@ export const ru = {
   "The changes are cancelled": "Изменения отменены",
   "The picture does not exist any more": "Этой картинки больше нет",
   "The image of the picture is not found": "Изображение картинки не найдено",
+  Paste: "Вставить",
+  "There is no image in the clipboard": "В буфере обмена нет картинки",
+  "Failed to paste the image": "Не удалось вставить картинку",
+  "Widen the browser window": "Расширьте окно браузера",
 };

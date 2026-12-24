@@ -3,11 +3,7 @@
  * @see https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
  */
 import { byPlatform, type ShortcutHint } from "@/editor/shortcuts";
-import { canCapture } from "@/editor/web/pictures";
 import type { Translator } from "@/editor/translator";
-
-/** Label of the shortcut that captures the screen. */
-export const CAPTURE_KEYS = "C";
 
 /** Label of the shortcut that opens an image file. */
 export const OPEN_KEYS = byPlatform("⌘O", "Ctrl+O");
@@ -24,10 +20,8 @@ export function getSystemCapture({ t }: Translator): ShortcutHint[] {
     : [];
 }
 
-/** Returns the shortcuts that add pictures in the browser. */
-export function getPictureShortcuts({ t }: Translator): ShortcutHint[] {
-  const open = { keys: OPEN_KEYS, action: t("Open an image") };
-  return canCapture()
-    ? [{ keys: CAPTURE_KEYS, action: t("Capture the screen") }, open]
-    : [open];
-}
+/** Returns the shortcut that opens an image file. */
+export const getOpenShortcut = ({ t }: Translator): ShortcutHint => ({
+  keys: OPEN_KEYS,
+  action: t("Open an image"),
+});

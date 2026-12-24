@@ -18,11 +18,17 @@ import { promptInstall, useInstallWay } from "@/editor/web/install";
 import { InstallDialog } from "@/editor/web/InstallDialog";
 import { DOWNLOAD_URL, openPage } from "@/editor/web/links";
 import { SettingsDialog } from "@/editor/web/SettingsDialog";
-import { getPictureShortcuts } from "@/editor/web/shortcuts";
+import { getOpenShortcut } from "@/editor/web/shortcuts";
 import { useTranslator } from "@/editor/translator";
 import { LanguageItems } from "@/editor/web/LanguageItems";
 import { LOCALES } from "@/lib/locales";
 import { DOCS_URLS } from "@/lib/site";
+
+type AppMenuProps = {
+  isWide: boolean;
+  /** Tells whether the menu belongs to the interface for phones. */
+  isPhone?: boolean;
+};
 
 /**
  * Renders the button that opens the menu of the editor in the browser.
@@ -30,10 +36,11 @@ import { DOCS_URLS } from "@/lib/site";
  * - opens the settings, the list of keys, the documentation and the page about the product
  * - offers to install the editor as an app if the browser can do it
  * - on macOS — offers to download the Mac app
+ * - on a phone — hides the list of keys and the Mac app
  * - changes the language
  * - keeps the keyboard events of the menu away from the editor
  */
-export function AppMenu({ isWide }: { isWide: boolean }) {
+export function AppMenu({ isWide, isPhone = false }: AppMenuProps) {
   const translator = useTranslator();
   const { t, locale } = translator;
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -58,7 +65,7 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
           ref={triggerRef}
           title={isWide ? undefined : t("Menu")}
           aria-label={t("Menu")}
-          className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center handheld:w-11"}`}
+          className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center"} ${isPhone ? "w-11" : ""}`}
         >
           <Settings className="size-4 shrink-0" />
           {isWide && (
@@ -80,23 +87,25 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
               className="ui-menu w-56 outline-none"
             >
               <MenuItem
-                keys={SETTINGS_KEYS}
+                keys={isPhone ? undefined : SETTINGS_KEYS}
                 onClick={() => setAreSettingsOpen(true)}
               >
                 {t("Settings")}
               </MenuItem>
-              <MenuItem
-                keys={HELP_KEYS}
-                isForKeyboard
-                onClick={() => setAreKeysOpen(true)}
-              >
-                {t("Keys")}
-              </MenuItem>
+              {!isPhone && (
+                <MenuItem
+                  keys={HELP_KEYS}
+                  isForKeyboard
+                  onClick={() => setAreKeysOpen(true)}
+                >
+                  {t("Keys")}
+                </MenuItem>
+              )}
               <MenuItem onClick={() => openPage(DOCS_URLS[locale])}>
                 {t("Docs")}
               </MenuItem>
               <Menu.Separator className="my-1.5 border-t" />
-              {IS_MAC && (
+              {IS_MAC && !isPhone && (
                 <MenuItem onClick={() => openPage(DOWNLOAD_URL)}>
                   {t("Download for Mac")}
                 </MenuItem>
@@ -120,7 +129,7 @@ export function AppMenu({ isWide }: { isWide: boolean }) {
       />
       <ShortcutsDialog
         groups={getShortcutGroups(translator, {
-          picture: getPictureShortcuts(translator),
+          picture: [getOpenShortcut(translator)],
           window: [],
         })}
         isOpen={areKeysOpen}

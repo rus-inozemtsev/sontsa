@@ -31,19 +31,30 @@ Only `sontsa-web` has a public domain. The services share no files, so each of t
 
 ## Editor
 
-`/app` opens the editor in the browser. Its code is in `web/editor/`, and the [Mac app](https://github.com/rus-inozemtsev/sontsa-desktop) contains the same code: `bun run build:desktop` in `web` writes its static export to `web/desktop`.
+The browser has two interfaces over the same canvas, storage and links:
 
-| Function         | In the app                             | In the browser                                                      |
-| ---------------- | -------------------------------------- | ------------------------------------------------------------------- |
-| New pictures     | Global shortcuts, files, the extension | **Capture** or `C`, a paste, a drop, **Open** or `Cmd+O` / `Ctrl+O` |
-| Recent pictures  | Folders on the computer                | IndexedDB of the browser, database `sontsa`                         |
-| Copy and save    | System clipboard, the save dialog      | Clipboard API, a download                                           |
-| Share            | A link, Telegram, WhatsApp, Claude     | A link, Telegram and WhatsApp through their pages                   |
-| New canvas       | `Cmd+N` / `Ctrl+N`                     | `N`, in a text `Ctrl+Option+N` / `Ctrl+Alt+N`                       |
-| Updates          | `plotno-updater`                       | A service worker: a message offers to start the new version         |
-| Chat and account | Yes                                    | No                                                                  |
+| Address   | For                                  | Code                                                                             |
+| --------- | ------------------------------------ | -------------------------------------------------------------------------------- |
+| `/app`    | Computers and tablets                | `web/editor/Editor.tsx`, `web/editor/web/WebApp.tsx`                             |
+| `/mobile` | iPhone and Android phones            | `web/editor/mobile/`                                                             |
+| Both      | The canvas, the pictures, the output | `web/editor/useEditor.ts`, `web/editor/EditorCanvas.tsx`, `web/editor/output.ts` |
 
-- The editor needs no sign-in and works without a connection after the first visit. `web/pwa/sw.js` keeps its page, scripts, styles and fonts, but no pictures.
+- A phone that opens `/app` gets `/mobile`: the server redirects it in `web/next.config.ts`, and the page does it itself without a connection with `web/lib/phone.ts`. A computer can open both.
+- In a window that is too narrow `/app` covers the editor with a message and keeps it running.
+
+The code of the editor is in `web/editor/`, and the [Mac app](https://github.com/rus-inozemtsev/sontsa-desktop) contains the same code: `bun run build:desktop` in `web` writes its static export to `web/desktop`.
+
+| Function         | In the app                             | In the browser                                                                             |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| New pictures     | Global shortcuts, files, the extension | A paste, a drop, **Open** or `Cmd+O` / `Ctrl+O`; on a phone **Paste** or **Open an image** |
+| Recent pictures  | Folders on the computer                | IndexedDB of the browser, database `sontsa`                                                |
+| Copy and save    | System clipboard, the save dialog      | Clipboard API, a download                                                                  |
+| Share            | A link, Telegram, WhatsApp, Claude     | A link, Telegram and WhatsApp through their pages                                          |
+| New canvas       | `Cmd+N` / `Ctrl+N`                     | `N`, in a text `Ctrl+Option+N` / `Ctrl+Alt+N`                                              |
+| Updates          | `plotno-updater`                       | A service worker: a message offers to start the new version                                |
+| Chat and account | Yes                                    | No                                                                                         |
+
+- The editor needs no sign-in and works without a connection after the first visit. `web/pwa/sw.js` keeps the page of each interface, its scripts, styles and fonts, but no pictures.
 - Chrome and Edge install it as an app, also on Windows: `web/app/manifest.ts` describes it.
 
 ## API

@@ -12,32 +12,15 @@ import {
 } from "react";
 import { Check, PanelLeft, Plus, Undo2 } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
-import { showError } from "@/editor/error";
 import { getHost, type Snapshot } from "@/editor/host";
-import { getActiveLink } from "@/editor/link";
 import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import { PICTURES_KEYS } from "@/editor/shortcuts";
 import { groupByDay } from "@/editor/snapshotGroups";
 import { SnapshotItem } from "@/editor/SnapshotItem";
 import type { PointerPosition } from "@/editor/useSnapshotDrag";
-import {
-  cleanSnapshots,
-  deleteSnapshot,
-  purgeSnapshots,
-  restoreSnapshot,
-  setPinned,
-  useSnapshots,
-} from "@/editor/snapshots";
+import { useSnapshots } from "@/editor/snapshots";
+import { useSnapshotActions } from "@/editor/useSnapshotActions";
 import { useTranslator } from "@/editor/translator";
-
-/** Time during which a deleted picture can be restored, in milliseconds. */
-const RESTORE_DURATION = 10 * 1000;
-
-/** Time during which the panel shows that a link is copied, in milliseconds. */
-const COPIED_DURATION = 2 * 1000;
-
-/** Time between two removals of the expired pictures, in milliseconds. */
-const CLEAN_INTERVAL = 60 * 60 * 1000;
 
 /** Offsets by which the arrow keys move the focus in the list. */
 const STEPS: Record<string, number> = {
@@ -46,9 +29,6 @@ const STEPS: Record<string, number> = {
   Home: -Infinity,
   End: Infinity,
 };
-
-/** Deleted picture and whether the canvas showed it. */
-type DeletedSnapshot = { id: string; wasOpen: boolean };
 
 type SnapshotPanelProps = {
   isWide: boolean;
@@ -89,9 +69,16 @@ export function SnapshotPanel({
   const listRef = useRef<HTMLDivElement>(null);
   const isFocusRequestedRef = useRef(false);
   const [focusedId, setFocusedId] = useState<string | null>(null);
-  const [deleted, setDeleted] = useState<DeletedSnapshot[]>([]);
   const [addedId, setAddedId] = useState<string | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
+
+  const {
+    hasDeleted,
+    isCopied,
+    copyLink,
+    togglePin,
+    removePicture,
+    restorePicture,
+  } = useSnapshotActions({ canCreate, onOpen, onDelete });
 
   /** Picture that the Tab key reaches: the focused one, the open one or the first one. */
   const reachable =
@@ -150,104 +137,21 @@ export function SnapshotPanel({
     showOpenPicture();
   }, [openId, isWide]);
 
-  useEffect(() => {
-    const clean = () =>
-      cleanSnapshots().catch((error) =>
-        console.error("Failed to remove the expired pictures:", error),
-      );
-    clean();
-    const timer = setInterval(clean, CLEAN_INTERVAL);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (deleted.length === 0) {
-      return;
-    }
-    const timer = setTimeout(() => {
-      setDeleted([]);
-      purgeSnapshots().catch((error) =>
-        console.error("Failed to erase the deleted pictures:", error),
-      );
-    }, RESTORE_DURATION);
-    return () => clearTimeout(timer);
-  }, [deleted]);
-
-  useEffect(() => {
-    if (!isCopied) {
-      return;
-    }
-    const timer = setTimeout(() => setIsCopied(false), COPIED_DURATION);
-    return () => clearTimeout(timer);
-  }, [isCopied]);
-
   /** Adds a picture to the canvas and marks it in the list for a short time. */
   function handleAdd(id: string, position?: PointerPosition) {
     setAddedId(id);
     onAdd(id, position);
   }
 
-  /** Copies the link to a shared picture. */
-  async function handleCopyLink(snapshot: Snapshot) {
-    const link = getActiveLink(snapshot);
-    if (!link) {
-      return;
-    }
-    try {
-      await getHost().copyText(Promise.resolve(link));
-      setIsCopied(true);
-    } catch (error) {
-      await showError(error, "Failed to copy the link");
-    }
-  }
-
-  /** Pins or unpins a picture. */
-  async function handlePin({ id, isPinned }: Snapshot) {
-    try {
-      await setPinned(id, !isPinned);
-    } catch (error) {
-      await showError(error, "Failed to pin the picture");
-    }
-  }
-
-  /**
-   * Deletes a picture.
-   *
-   * - if it has the focus — moves the focus to the next one
-   * - removes it from the canvas and from the list
-   * - offers to restore it
-   */
-  async function handleDelete({ id }: Snapshot) {
+  /** Deletes a picture and moves the focus from it to the next one. */
+  function handleDelete({ id }: Snapshot) {
     const button = getButton(id);
     if (button && button === document.activeElement) {
       const index = snapshots.findIndex((snapshot) => snapshot.id === id);
       const next = snapshots[index + 1] ?? snapshots[index - 1];
       getButton(next?.id)?.focus();
     }
-    onDelete(id);
-    try {
-      await deleteSnapshot(id);
-      setDeleted((current) => [...current, { id, wasOpen: id === openId }]);
-    } catch (error) {
-      await showError(error, "Failed to delete the picture");
-    }
-  }
-
-  /** Restores the picture that was deleted last and opens it if the canvas showed it and is empty now. */
-  async function handleRestore() {
-    const last = deleted[deleted.length - 1];
-    if (!last) {
-      return;
-    }
-    setDeleted(deleted.slice(0, -1));
-    try {
-      await restoreSnapshot(last.id);
-      if (last.wasOpen && !canCreate) {
-        onOpen(last.id);
-      }
-    } catch (error) {
-      await showError(error, "Failed to restore the picture");
-    }
+    removePicture(id);
   }
 
   /**
@@ -262,11 +166,11 @@ export function SnapshotPanel({
    */
   function handleKeyDown(event: KeyboardEvent) {
     const isCommand = isCommandHeld(event);
-    if (isCommand && event.code === "KeyZ" && deleted.length > 0) {
+    if (isCommand && event.code === "KeyZ" && hasDeleted) {
       event.preventDefault();
       event.stopPropagation();
       if (!event.shiftKey && !event.altKey && !event.repeat) {
-        handleRestore();
+        restorePicture();
       }
       return;
     }
@@ -301,9 +205,9 @@ export function SnapshotPanel({
         handleAdd(snapshot.id);
       }
     } else if (event.code === "KeyP") {
-      handlePin(snapshot);
+      togglePin(snapshot);
     } else if (event.code === "KeyL") {
-      handleCopyLink(snapshot);
+      copyLink(snapshot);
     } else {
       return;
     }
@@ -317,19 +221,19 @@ export function SnapshotPanel({
 
   return (
     <div
-      className={`shrink-0 handheld:h-14 handheld:w-full handheld:group-has-[textarea:focus]/editor:hidden ${isWide ? "w-sidebar max-lg:w-22" : "w-22"}`}
+      className={isWide ? "w-sidebar shrink-0 max-lg:w-22" : "w-22 shrink-0"}
     >
       <aside
-        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? "w-sidebar max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg" : "handheld:flex-row handheld:items-center handheld:py-0"} ${WindowHeader && IS_MAC ? "" : "pt-2"}`}
+        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? "w-sidebar max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg" : ""} ${WindowHeader && IS_MAC ? "" : "pt-2"}`}
       >
         {WindowHeader && <WindowHeader hasName={isWide} />}
         <section
           aria-label={t("Recent pictures")}
-          className={`flex min-h-0 flex-1 flex-col gap-1 ${isWide ? "" : "handheld:flex-row handheld:items-center"}`}
+          className="flex min-h-0 flex-1 flex-col gap-1"
           onKeyDown={handleKeyDown}
         >
           <header
-            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col handheld:flex-row handheld:gap-1"}`}
+            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col"}`}
           >
             <Button
               variant="quiet"
@@ -359,7 +263,7 @@ export function SnapshotPanel({
           {PictureActions && <PictureActions isWide={isWide} />}
           <div
             ref={listRef}
-            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "gap-3 pt-1 handheld:hidden"}`}
+            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "gap-3 pt-1"}`}
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">
@@ -387,8 +291,8 @@ export function SnapshotPanel({
                         onOpen={() => onOpen(snapshot.id)}
                         onDrop={(position) => handleAdd(snapshot.id, position)}
                         onBlinkEnd={() => setAddedId(null)}
-                        onCopyLink={() => handleCopyLink(snapshot)}
-                        onPin={() => handlePin(snapshot)}
+                        onCopyLink={() => copyLink(snapshot)}
+                        onPin={() => togglePin(snapshot)}
                         onDelete={() => handleDelete(snapshot)}
                       />
                     ))}
@@ -397,12 +301,12 @@ export function SnapshotPanel({
               ),
             )}
           </div>
-          <div role="status" className={isWide ? "" : "mx-auto handheld:mr-0"}>
-            {deleted.length > 0 &&
+          <div role="status" className={isWide ? "" : "mx-auto"}>
+            {hasDeleted &&
               (isWide ? (
                 <div className="ui-notice w-full max-w-full justify-between">
                   {t("Deleted")}
-                  <Button variant="quiet" onClick={handleRestore}>
+                  <Button variant="quiet" onClick={restorePicture}>
                     {t("Undo")}
                   </Button>
                 </div>
@@ -412,7 +316,7 @@ export function SnapshotPanel({
                   size="icon"
                   title={t("Restore the deleted picture")}
                   aria-label={t("Restore the deleted picture")}
-                  onClick={handleRestore}
+                  onClick={restorePicture}
                 >
                   <Undo2 />
                 </Button>
