@@ -5,6 +5,7 @@
 import { Suspense } from "react";
 import { DownloadPictureLink } from "@/components/DownloadPictureLink";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Message } from "@/components/Message";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
 import { getPicturePaths, getPictureUrl, hasPicture } from "@/lib/picture";
@@ -20,14 +21,7 @@ type PictureProps = { id: string; texts: Content["picture"] };
  */
 async function Picture({ id, texts }: PictureProps) {
   if (!(await hasPicture(id))) {
-    return (
-      <div className="m-auto flex flex-col items-center gap-3 text-center">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          {texts.missing}
-        </h1>
-        <p className="text-lg text-neutral-600">{texts.missingHint}</p>
-      </div>
-    );
+    return <Message title={texts.missing}>{texts.missingHint}</Message>;
   }
   const url = getPictureUrl(id);
   return (
@@ -36,10 +30,10 @@ async function Picture({ id, texts }: PictureProps) {
         <h1 className="text-2xl font-semibold tracking-tight">{texts.title}</h1>
         <DownloadPictureLink url={url} label={texts.download} />
       </div>
-      <div className="flex flex-1 items-center justify-center rounded-lg bg-orange-100 p-3 sm:p-6 lg:p-8">
+      <div className="flex flex-1 items-center justify-center rounded-panel bg-hover p-3 sm:p-6">
         <a
           href={url}
-          className="outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+          className="outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
         >
           <img src={url} alt={texts.title} className="max-w-full shadow-lg" />
         </a>
@@ -75,7 +69,7 @@ export function PicturePage({ content, params }: PicturePageProps) {
         </Suspense>
       }
     >
-      <main className="flex flex-1 flex-col gap-5">
+      <main className="flex flex-1 flex-col gap-4">
         <Suspense>
           {params.then(({ id }) => (
             <Picture id={id} texts={picture} />

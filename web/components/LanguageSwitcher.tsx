@@ -22,14 +22,14 @@ export function LanguageSwitcher({
   paths = LANGUAGE_PATHS,
 }: LanguageSwitcherProps) {
   return (
-    <nav aria-label={label} className="flex gap-4">
+    <nav aria-label={label} className="flex gap-3 text-base">
       {Object.entries(paths).map(([locale, path]) => (
         <Link
           key={locale}
           href={path}
           hrefLang={locale}
           aria-current={locale === current ? "page" : undefined}
-          className="border-b border-transparent text-neutral-600 hover:text-neutral-950 aria-[current=page]:border-neutral-950 aria-[current=page]:text-neutral-950"
+          className="border-b border-transparent text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
         >
           {locale}
         </Link>

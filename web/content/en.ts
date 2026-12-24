@@ -6,6 +6,7 @@ export const en: Content = {
     "Sontsa is a free, open-source screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link. Every essential has a keyboard shortcut.",
   tagline: "screenshot app",
   headline: "The screenshot app we always wished we\u00a0had",
+  lead: "Capture the screen, point out what matters and send a link. Free, no account needed.",
   download: "Download for Mac",
   iosVersion: "Version for iOS",
   androidVersion: "Version for Android",
@@ -31,6 +32,10 @@ export const en: Content = {
     },
     sharing: { title: "Easy to share", text: "Snap, mark up, send" },
     lightness: { title: "Nothing extra", text: "Light and\u00a0fast" },
+    openSource: {
+      title: "Open source",
+      text: "The code is available under Apache\u00a02.0",
+    },
   },
   drawing: {
     toolbar: "Drawing tools",
@@ -63,6 +68,8 @@ export const en: Content = {
     missing: "There is no such picture",
     missingHint: "The link may be incomplete. Ask for it again",
   },
+  notFound: { title: "There is no such page", home: "Go to the main page" },
+  legalNames: { privacy: "Privacy", terms: "Terms" },
   cookies: {
     title: "Cookie notice",
     text: "We do not set cookies for ads or analytics. Your browser will only remember that you closed this message.",

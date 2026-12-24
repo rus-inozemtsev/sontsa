@@ -34,7 +34,7 @@ const TOOLS = [
 
 /** Styles of a button with an icon. */
 const BUTTON_CLASS =
-  "grid size-8 place-items-center rounded-lg outline-none hover:bg-neutral-950/10 focus-visible:ring-2 focus-visible:ring-neutral-950 aria-pressed:bg-neutral-950 aria-pressed:text-orange-50";
+  "grid size-8 place-items-center rounded-lg outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-foreground aria-pressed:bg-foreground aria-pressed:text-background";
 
 /** Tells whether the page is opened on a Mac. */
 function useIsMac() {
@@ -62,7 +62,7 @@ function WithCaption({
     <div className="flex min-w-8 flex-col items-center gap-0.5">
       <div className="flex h-8 items-center">{children}</div>
       {caption && (
-        <span className="text-xs leading-none text-neutral-600">{caption}</span>
+        <span className="text-xs leading-none text-muted">{caption}</span>
       )}
     </div>
   );
@@ -188,7 +188,7 @@ export function Toolbar({
               aria-label={labels.colors[name]}
               aria-pressed={value === color}
               onClick={() => onColorChange(value)}
-              className="size-6 rounded-full border border-neutral-950/25 ring-neutral-950 ring-offset-2 ring-offset-orange-50 outline-none focus-visible:ring-2 aria-pressed:ring-2"
+              className="size-6 rounded-full border border-foreground/25 ring-foreground ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 aria-pressed:ring-2"
               style={{ backgroundColor: value }}
             />
           </WithCaption>

@@ -306,7 +306,7 @@ export function DrawingLayer({ labels }: { labels: DrawingLabels }) {
         ))}
         {selected && tool === "select" && (
           <g
-            className="pointer-events-auto touch-none fill-orange-50 stroke-neutral-950"
+            className="pointer-events-auto touch-none fill-background stroke-foreground"
             strokeWidth={1.5}
           >
             {!isLinear(selected) && (

@@ -35,7 +35,7 @@ export function Document({ content, children }: DocumentProps) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: VISITOR_SCRIPT }} />
       </head>
-      <body className="bg-orange-50 font-sans text-lg text-neutral-950 antialiased">
+      <body className="bg-background font-sans text-lg text-foreground antialiased">
         {children}
         <CookieNotice content={content} />
       </body>

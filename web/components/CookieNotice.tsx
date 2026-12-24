@@ -17,13 +17,13 @@ export function CookieNotice({ content }: { content: Content }) {
   return (
     <aside
       aria-label={cookies.title}
-      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-orange-200 bg-orange-50 p-4 text-base shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
+      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
     >
       <p className="leading-snug">
         {cookies.text}{" "}
         <Link
           href={getPagePaths(legal, ["privacy"])[locale] ?? "/legal/privacy"}
-          className="border-b border-neutral-950/25 hover:border-neutral-950"
+          className="border-b border-foreground/25 hover:border-foreground"
         >
           {cookies.more}
         </Link>

@@ -33,7 +33,7 @@ export async function DocsArticle({ locale, slug }: DocsArticleProps) {
   }
   const { body: Text, toc } = await page.data.load();
   return (
-    <DocsPage toc={toc}>
+    <DocsPage toc={toc} className="mx-0 max-w-text">
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="text-xl">
         {page.data.description}

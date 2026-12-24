@@ -36,6 +36,7 @@ export type Content = {
   description: string;
   tagline: string;
   headline: string;
+  lead: string;
   download: string;
   iosVersion: string;
   androidVersion: string;
@@ -48,8 +49,12 @@ export type Content = {
     keyboard: Feature & { screen: string; window: string; area: string };
     sharing: Feature;
     lightness: Feature;
+    openSource: Feature;
   };
   drawing: DrawingLabels;
   picture: PictureTexts;
+  notFound: { title: string; home: string };
+  /** Short names of the legal pages by their addresses. */
+  legalNames: Record<string, string>;
   cookies: CookieTexts;
 };

@@ -37,7 +37,7 @@ export async function LegalPage({ content, slug }: LegalPageProps) {
         />
       }
     >
-      <main className="prose w-full max-w-3xl flex-1 self-center py-6 text-lg">
+      <main className="prose w-full max-w-text flex-1 py-4 text-lg">
         <h1>{page.data.title}</h1>
         <Text components={defaultMdxComponents} />
       </main>

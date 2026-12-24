@@ -7,7 +7,7 @@ import { i18nProvider } from "fumadocs-ui/i18n";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { ReactNode } from "react";
-import { DownloadButton } from "@/components/DownloadButton";
+import { DownloadLink } from "@/components/DownloadLink";
 import { Logo } from "@/components/Logo";
 import type { Content } from "@/lib/content";
 import { translations } from "@/lib/i18n";
@@ -21,7 +21,7 @@ type DocsProps = { content: Content; children: ReactNode };
  *
  * - provides the interface texts
  * - shows the logo, the language switcher and the list of pages around the content
- * - on a desktop — shows the button that downloads the app above the list of pages
+ * - on a desktop — shows the link that downloads the app above the list of pages
  */
 export function Docs({ content, children }: DocsProps) {
   const { locale, download } = content;
@@ -37,9 +37,9 @@ export function Docs({ content, children }: DocsProps) {
         themeSwitch={{ enabled: false }}
         sidebar={{
           banner: (
-            <div className="phone:hidden">
-              <DownloadButton label={download} isSecondary />
-            </div>
+            <p className="text-sm">
+              <DownloadLink label={download} />
+            </p>
           ),
         }}
       >
