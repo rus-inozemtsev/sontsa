@@ -197,7 +197,6 @@ export function DrawingLayer({ labels }: { labels: DrawingLabels }) {
    * Finishes the pointer action.
    *
    * - removes a new shape that is too small
-   * - after a freehand stroke — clears the selection and keeps the pen active
    * - after another new shape — activates the selection tool
    */
   function handlePointerUp(event: PointerEvent) {
@@ -211,8 +210,6 @@ export function DrawingLayer({ labels }: { labels: DrawingLabels }) {
     }
     if (isTooSmall(applyDrag(drag, event))) {
       removeShape(drag.shape.id);
-    } else if (drag.type === "stroke") {
-      setSelectedId(null);
     } else {
       setTool("select");
     }
