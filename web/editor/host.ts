@@ -31,14 +31,15 @@ export type SnapshotStorage = {
   create: () => Promise<string>;
   readShapes: (id: string) => Promise<SavedShapes>;
   readImage: (id: string, name: string) => Promise<Blob>;
-  /** Saves a source image and returns its name. */
-  saveImage: (id: string, image: Blob) => Promise<string>;
+  /** Saves a source image and returns its name, or null if another window has erased the picture. */
+  saveImage: (id: string, image: Blob) => Promise<string | null>;
   /** Saves the shapes over the version with the given mark and returns the new mark, or null if another window has changed or deleted the picture. */
   saveShapes: (
     id: string,
     saved: SavedShapes,
   ) => Promise<{ snapshot: Snapshot; revision: string | null } | null>;
-  saveThumbnail: (id: string, picture: ArrayBuffer) => Promise<Snapshot>;
+  /** Saves the thumbnail, or returns null if another window has erased or deleted the picture. */
+  saveThumbnail: (id: string, picture: ArrayBuffer) => Promise<Snapshot | null>;
   setLink: (id: string, shared: SharedLink) => Promise<Snapshot>;
   setPinned: (id: string, isPinned: boolean) => Promise<Snapshot>;
   /** Deletes a picture so that it can be restored. */

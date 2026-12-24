@@ -197,9 +197,18 @@ export const browserStorage: SnapshotStorage = {
           ),
         ]);
         const byId = new Map(thumbnails.map((item) => [item.id, item]));
-        return pictures
-          .filter(({ deletedAt, shapes }) => deletedAt === null && shapes)
-          .map((picture) => toSnapshot(picture, byId.get(picture.id)));
+        const listed = pictures.filter(
+          ({ deletedAt, shapes }) => deletedAt === null && shapes,
+        );
+        const listedIds = new Set(listed.map(({ id }) => id));
+        for (const id of thumbnailUrls.keys()) {
+          if (!listedIds.has(id)) {
+            releaseThumbnail(id);
+          }
+        }
+        return listed.map((picture) =>
+          toSnapshot(picture, byId.get(picture.id)),
+        );
       },
     ),
   async create() {
@@ -243,10 +252,20 @@ export const browserStorage: SnapshotStorage = {
   async saveImage(id, image) {
     const name = `${crypto.randomUUID()}.${getExtension(image.type)}`;
     const record: ImageRecord = { id, name, image };
-    await runTransaction(["images"], "readwrite", (transaction) =>
-      getResult(transaction.objectStore("images").add(record)),
+    return runTransaction(
+      ["pictures", "images"],
+      "readwrite",
+      async (transaction) => {
+        const owner = await getResult(
+          transaction.objectStore("pictures").getKey(id),
+        );
+        if (owner === undefined) {
+          return null;
+        }
+        await getResult(transaction.objectStore("images").add(record));
+        return name;
+      },
     );
-    return name;
   },
   saveShapes,
   async saveThumbnail(id, picture) {
@@ -259,12 +278,19 @@ export const browserStorage: SnapshotStorage = {
           version: crypto.randomUUID(),
           image: new Blob([picture], { type: "image/png" }),
         };
-        const owner = await readPicture(transaction, id);
+        const owner: PictureRecord | undefined = await getResult(
+          transaction.objectStore("pictures").get(id),
+        );
+        if (!owner || owner.deletedAt !== null) {
+          return null;
+        }
         transaction.objectStore("thumbnails").put(record);
         return toSnapshot(owner, record);
       },
     );
-    announceChange(id);
+    if (snapshot) {
+      announceChange(id);
+    }
     return snapshot;
   },
   setLink: (id, { link, expiresAt }) =>

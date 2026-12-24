@@ -180,7 +180,9 @@ export function usePictures({
     restoreCanvas();
   }, []);
 
-  useOtherWindows(currentRef, isChanging, (loaded) => showScene(loaded, view));
+  useOtherWindows(currentRef, requestRef, isChanging, (loaded) =>
+    showScene(loaded, view),
+  );
 
   /**
    * Tells whether an image can become a layer of the open picture.

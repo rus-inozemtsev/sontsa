@@ -15,11 +15,12 @@ import { sortSnapshots } from "@/editor/snapshotGroups";
 import { fromStored, type StoredShape, toStored } from "@/editor/storedShapes";
 import { renderThumbnail } from "@/editor/thumbnail";
 
-/** Content of the canvas: the id of its picture after the first save, the mark of the version that it is based on, the names of the image files by their addresses and the shapes that were saved last. */
+/** Content of the canvas: the id of its picture after the first save, the mark of the version that it is based on, the names of the image files by their addresses, all addresses that the scene has created and the shapes that were saved last. */
 export type Scene = {
   id: string | null;
   revision: string | null;
   files: Map<string, string>;
+  urls: Set<string>;
   savedShapes: Shape[];
 };
 
@@ -104,7 +105,13 @@ function updateOpenId() {
 
 /** Creates an empty scene. */
 export function createScene(): Scene {
-  return { id: null, revision: null, files: new Map(), savedShapes: [] };
+  return {
+    id: null,
+    revision: null,
+    files: new Map(),
+    urls: new Set(),
+    savedShapes: [],
+  };
 }
 
 /** Sets the scene that the canvas shows. */
@@ -118,15 +125,26 @@ export function setOpenScene(scene: Scene) {
  *
  * - reads each image from its address
  * - saves it and remembers its name
+ * - another window has erased the picture — returns false
  */
-async function storeImages(id: string, files: Scene["files"], shapes: Shape[]) {
+async function storeImages(
+  id: string,
+  { files, urls }: Scene,
+  shapes: Shape[],
+) {
   for (const shape of shapes) {
     if (shape.type !== "image" || files.has(shape.url)) {
       continue;
     }
     const image = await (await fetch(shape.url)).blob();
-    files.set(shape.url, await getHost().storage.saveImage(id, image));
+    const name = await getHost().storage.saveImage(id, image);
+    if (name === null) {
+      return false;
+    }
+    files.set(shape.url, name);
+    urls.add(shape.url);
   }
+  return true;
 }
 
 /** Writes the thumbnail of a scene. */
@@ -135,7 +153,10 @@ async function storeThumbnail({ scene, shapes }: LoadedScene) {
     return;
   }
   const picture = await renderThumbnail(shapes);
-  updateSnapshot(await getHost().storage.saveThumbnail(scene.id, picture));
+  const snapshot = await getHost().storage.saveThumbnail(scene.id, picture);
+  if (snapshot) {
+    updateSnapshot(snapshot);
+  }
 }
 
 /** Starts to render the thumbnail that waits for the end of the changes. */
@@ -170,11 +191,12 @@ async function storeScene(scene: Scene, shapes: Shape[]) {
   const { storage } = getHost();
   const id = scene.id ?? (await storage.create());
   scene.id = id;
-  await storeImages(id, scene.files, shapes);
-  const saved = await storage.saveShapes(id, {
-    shapes: toStored(shapes, scene.files),
-    revision: scene.revision,
-  });
+  const saved =
+    (await storeImages(id, scene, shapes)) &&
+    (await storage.saveShapes(id, {
+      shapes: toStored(shapes, scene.files),
+      revision: scene.revision,
+    }));
   if (!saved) {
     scene.id = null;
     scene.revision = null;
@@ -225,7 +247,7 @@ export function saveScene(scene: Scene, shapes: Shape[]) {
 export function closeScene(scene: Scene) {
   flushThumbnail();
   enqueue(async () => {
-    for (const url of scene.files.keys()) {
+    for (const url of scene.urls) {
       URL.revokeObjectURL(url);
     }
   });
@@ -252,7 +274,16 @@ async function readScene(
   const urls = await loadImages(id, stored);
   const files = new Map(Array.from(urls, ([name, url]) => [url, name]));
   const shapes = fromStored(stored, urls);
-  return { scene: { id, revision, files, savedShapes: shapes }, shapes };
+  return {
+    scene: {
+      id,
+      revision,
+      files,
+      urls: new Set(files.keys()),
+      savedShapes: shapes,
+    },
+    shapes,
+  };
 }
 
 /** Loads a saved picture. */
@@ -263,10 +294,18 @@ export function loadScene(id: string): Promise<LoadedScene> {
   );
 }
 
-/** Loads the picture of a scene again if another window has changed it, otherwise returns null. */
-export function loadChangedScene(scene: Scene): Promise<LoadedScene | null> {
+/**
+ * Loads the picture of a scene again if another window has changed it.
+ *
+ * - waits for the previous operations with the files
+ * - the scene has not been saved, has not changed or is not needed any more — returns null
+ */
+export function loadChangedScene(
+  scene: Scene,
+  isNeeded: () => boolean,
+): Promise<LoadedScene | null> {
   return enqueue(async () => {
-    if (scene.id === null) {
+    if (scene.id === null || !isNeeded()) {
       return null;
     }
     const saved = await getHost().storage.readShapes(scene.id);
