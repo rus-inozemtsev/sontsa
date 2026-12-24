@@ -61,6 +61,7 @@ export const en: Content = {
     title: "Picture",
     download: "Download the picture",
     missing: "There is no such picture",
+    missingHint: "The link may be incomplete. Ask for it again",
   },
   cookies: {
     title: "Cookie notice",

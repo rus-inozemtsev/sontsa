@@ -19,6 +19,7 @@ type PictureTexts = {
   title: string;
   download: string;
   missing: string;
+  missingHint: string;
 };
 
 /** Texts of the message about cookies. */

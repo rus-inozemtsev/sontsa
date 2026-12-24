@@ -61,6 +61,8 @@ export const ru: Content = {
     title: "Картинка",
     download: "Скачать картинку",
     missing: "Такой картинки нет",
+    missingHint:
+      "Возможно, ссылка скопирована не целиком. Попросите её ещё раз",
   },
   cookies: {
     title: "Сообщение о cookie",

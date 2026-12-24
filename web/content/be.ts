@@ -61,6 +61,8 @@ export const be: Content = {
     title: "Малюнак",
     download: "Спампаваць малюнак",
     missing: "Такога малюнка няма",
+    missingHint:
+      "Магчыма, спасылка скапіявана не цалкам. Папрасіце яе яшчэ раз",
   },
   cookies: {
     title: "Паведамленне пра cookie",

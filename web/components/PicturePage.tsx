@@ -15,21 +15,37 @@ type PictureProps = { id: string; texts: Content["picture"] };
  * Renders a shared picture.
  *
  * - if there is no such picture — shows a message
- * - shows the picture and the download button
+ * - shows the title and the download button above the picture
+ * - shows the picture with a link to its full size
  */
 async function Picture({ id, texts }: PictureProps) {
   if (!(await hasPicture(id))) {
-    return <p>{texts.missing}</p>;
+    return (
+      <div className="m-auto flex flex-col items-center gap-3 text-center">
+        <h1 className="font-heading text-3xl font-semibold tracking-tight">
+          {texts.missing}
+        </h1>
+        <p className="text-lg text-neutral-600">{texts.missingHint}</p>
+      </div>
+    );
   }
   const url = getPictureUrl(id);
   return (
     <>
-      <img
-        src={url}
-        alt={texts.title}
-        className="max-w-full border border-orange-200"
-      />
-      <DownloadPictureLink url={url} label={texts.download} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight">
+          {texts.title}
+        </h1>
+        <DownloadPictureLink url={url} label={texts.download} />
+      </div>
+      <div className="flex flex-1 items-center justify-center rounded-lg bg-orange-100 p-3 sm:p-6 lg:p-8">
+        <a
+          href={url}
+          className="outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+        >
+          <img src={url} alt={texts.title} className="max-w-full shadow-lg" />
+        </a>
+      </div>
     </>
   );
 }
@@ -61,7 +77,7 @@ export function PicturePage({ content, params }: PicturePageProps) {
         </Suspense>
       }
     >
-      <main className="flex flex-1 flex-col items-center justify-center gap-5">
+      <main className="flex flex-1 flex-col gap-5">
         <Suspense>
           {params.then(({ id }) => (
             <Picture id={id} texts={picture} />
