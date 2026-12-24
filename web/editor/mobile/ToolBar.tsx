@@ -12,7 +12,7 @@ const BUTTON_CLASS =
 
 /** Style of the area around an icon, which marks the active tool. */
 const ICON_CLASS =
-  "flex size-9 items-center justify-center rounded-control group-aria-pressed:bg-selected [&_svg]:size-5";
+  "flex size-9 items-center justify-center rounded-control border border-transparent group-aria-pressed:border-field group-aria-pressed:bg-selected [&_svg]:size-5";
 
 type ToolBarProps = {
   tool: Tool;
@@ -33,7 +33,7 @@ export function ToolBar({
     <div
       role="toolbar"
       aria-label={t("Drawing tools")}
-      className="flex h-14 shrink-0 border-t px-1"
+      className="flex h-14 shrink-0"
     >
       {TOOLS.map(({ tool, label, Icon }) => (
         <button

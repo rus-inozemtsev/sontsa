@@ -155,5 +155,7 @@ export const ru = {
   Paste: "Вставить",
   "There is no image in the clipboard": "В буфере обмена нет картинки",
   "Failed to paste the image": "Не удалось вставить картинку",
+  "Allow access to the clipboard in the browser":
+    "Разрешите доступ к буферу обмена в браузере",
   "Widen the browser window": "Расширьте окно браузера",
 };

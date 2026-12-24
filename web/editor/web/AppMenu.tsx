@@ -67,7 +67,9 @@ export function AppMenu({ isWide, isPhone = false }: AppMenuProps) {
           aria-label={t("Menu")}
           className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center"} ${isPhone ? "w-11" : ""}`}
         >
-          <Settings className="size-4 shrink-0" />
+          <Settings
+            className={`shrink-0 ${isPhone ? "size-5 text-muted" : "size-4"}`}
+          />
           {isWide && (
             <>
               {t("Menu")}

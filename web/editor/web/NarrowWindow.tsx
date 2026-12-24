@@ -28,6 +28,7 @@ function blockEvent(event: Event) {
  *
  * - asks to widen the window
  * - keeps the editor with its unfinished work below the message
+ * - rendered before the editor, so that its listeners run first
  * - keeps the keyboard and new images away from the covered editor
  */
 export function NarrowWindow() {

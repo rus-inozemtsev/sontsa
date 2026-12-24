@@ -64,7 +64,7 @@ export function PicturesScreen({
         />
         <AppMenu isWide={false} isPhone />
       </header>
-      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-3 pb-20">
         {snapshots.length === 0 && (
           <p className="m-auto max-w-64 text-center text-balance text-muted">
             {getHost().getStorageHint(translator)}

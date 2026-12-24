@@ -158,5 +158,7 @@ export const be: Record<Text, string> = {
   Paste: "Уставіць",
   "There is no image in the clipboard": "У буферы абмену няма малюнка",
   "Failed to paste the image": "Не ўдалося ўставіць малюнак",
+  "Allow access to the clipboard in the browser":
+    "Дазвольце доступ да буфера абмену ў браўзеры",
   "Widen the browser window": "Пашырце акно браўзера",
 };

@@ -54,7 +54,20 @@ async function readClipboard() {
   return Promise.all(images);
 }
 
-/** Opens each image of the clipboard as a new picture, or shows a message if there are none. */
+/** Tells whether the browser has a permanent ban on reading the clipboard. A browser that does not know this permission has none. */
+async function isClipboardBlocked() {
+  const name = "clipboard-read" as PermissionName;
+  const status = await navigator.permissions.query({ name }).catch(() => null);
+  return status?.state === "denied";
+}
+
+/**
+ * Opens each image of the clipboard as a new picture.
+ *
+ * - no images — shows a message
+ * - reading is blocked in the browser — shows how to allow it
+ * - the user declines the request of the browser — does nothing
+ */
 export async function pasteImages() {
   try {
     const images = await readClipboard();
@@ -63,6 +76,15 @@ export async function pasteImages() {
     }
     await openImages(images);
   } catch (error) {
-    await showError(error, "Failed to paste the image");
+    const isDeclined =
+      error instanceof DOMException && error.name === "NotAllowedError";
+    if (!isDeclined) {
+      await showError(error, "Failed to paste the image");
+    } else if (await isClipboardBlocked()) {
+      await showError(
+        getTranslator().t("Allow access to the clipboard in the browser"),
+        "Failed to paste the image",
+      );
+    }
   }
 }

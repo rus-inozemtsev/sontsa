@@ -10,7 +10,7 @@ type EditorCanvasProps = {
   /** Content of the empty canvas. */
   hint: ReactNode;
   /** Controls over the canvas. */
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 /**

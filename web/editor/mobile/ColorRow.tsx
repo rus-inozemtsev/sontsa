@@ -15,7 +15,7 @@ export function ColorRow({ color, onChange }: ColorRowProps) {
     <div
       role="group"
       aria-label={t("Color")}
-      className="pointer-events-auto flex w-full max-w-md rounded-panel border bg-window px-1 shadow-lg"
+      className="mx-auto flex max-w-lg min-w-0 flex-1"
     >
       {COLORS.map(({ value, label }) => (
         <button

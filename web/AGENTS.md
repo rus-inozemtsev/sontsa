@@ -29,10 +29,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Editor
 
-`editor/` is the interface of Sontsa. The site shows it at `/app`, and `sontsa-desktop` puts its static export into the app.
+`editor/` is the interface of Sontsa. The site shows it at `/app` to computers and tablets and at `/mobile` to phones, and `sontsa-desktop` puts its static export into the app.
 
 - Code that depends on the environment lives behind the `Host` type in `editor/host.ts`: `editor/desktop/` for the app, `editor/web/` for the browser. Shared files import neither of the two folders and no Tauri package.
 - The editor is rendered only in the browser, after its environment is set. Its modules must also load on the server, so they do not read `window` or `document` at the top level.
+- `editor/mobile/` is a separate interface for phones. It shares the canvas, the pictures and the output with `Editor.tsx` through `useEditor.ts` and `EditorCanvas.tsx`. Do not adapt `Editor.tsx` to a phone.
 - Every feature must work on both macOS and Windows.
 - Give every keyboard shortcut a variant for each platform.
 - Make every pointer action available with a mouse, not only with a trackpad.

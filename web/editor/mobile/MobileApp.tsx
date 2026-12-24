@@ -8,7 +8,7 @@ import { startWeb } from "@/editor/web/start";
 import { UpdateNotice } from "@/editor/web/UpdateNotice";
 import { MOBILE_PATH } from "@/lib/site";
 
-/** Renders the editor for phones with its messages below the header. */
+/** Renders the editor for phones with its messages above the tools. */
 export function MobileApp() {
   if (!useStart(startWeb)) {
     return null;
@@ -16,7 +16,7 @@ export function MobileApp() {
   return (
     <div className="relative h-full">
       <MobileEditor />
-      <div className="pointer-events-none absolute inset-x-2 top-16 z-30 flex flex-col gap-2">
+      <div className="pointer-events-none absolute inset-x-2 bottom-28 z-30 flex flex-col gap-2">
         <LinkNotice />
         <ErrorNotice />
         <UpdateNotice path={MOBILE_PATH} />

@@ -17,6 +17,7 @@ export function WebApp() {
   }
   return (
     <>
+      <NarrowWindow />
       <div className="h-full max-sm:invisible">
         <Editor />
       </div>
@@ -25,7 +26,6 @@ export function WebApp() {
         <ErrorNotice />
         <UpdateNotice path={EDITOR_PATH} />
       </NoticeStack>
-      <NarrowWindow />
     </>
   );
 }

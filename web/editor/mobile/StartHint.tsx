@@ -11,17 +11,17 @@ import { chooseFiles, pasteImages } from "@/editor/web/pictures";
 export function StartHint() {
   const { t } = useTranslator();
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-canvas p-6 select-none">
+    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-6 p-6 select-none">
       <Mark className="size-20 text-mark" />
       <h1 className="text-xl font-semibold tracking-tight">
         {t("Add an image")}
       </h1>
-      <div className="flex w-full max-w-64 flex-col gap-3">
-        <Button variant="primary" className="h-12" onClick={chooseFiles}>
+      <div className="pointer-events-auto flex w-full max-w-64 flex-col gap-3">
+        <Button variant="primary" className="h-touch" onClick={chooseFiles}>
           <FolderOpen />
           {t("Open an image")}
         </Button>
-        <Button variant="secondary" className="h-12" onClick={pasteImages}>
+        <Button variant="secondary" className="h-touch" onClick={pasteImages}>
           <ClipboardPaste />
           {t("Paste")}
         </Button>
