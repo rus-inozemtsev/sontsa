@@ -21,7 +21,7 @@ import { EXTENSION_URL, NAME, SITE_URL } from "@/lib/site";
  *
  * - on a desktop — shows the drawing tools above the headline
  * - shows the headline and the introduction with the ornament on a tile
- * - on a desktop — shows the buttons that download the app and the extension for Chrome
+ * - on a wide screen — shows the buttons that download the app and the extension for Chrome
  * - on a phone — shows the name of the future version
  * - shows the product features
  */
@@ -50,7 +50,7 @@ export function Landing({ content }: { content: Content }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <PageFrame content={content}>
+      <PageFrame content={content} isLanding>
         <main className="flex flex-1 flex-col justify-center gap-16 py-16">
           <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
             <div className="flex flex-col gap-10">
@@ -66,7 +66,7 @@ export function Landing({ content }: { content: Content }) {
                     {content.lead}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 max-md:hidden phone:hidden">
+                <div className="flex flex-wrap items-center gap-3 max-md:hidden">
                   <DownloadLink
                     label={content.download}
                     className={BRAND_BUTTON_CLASS}

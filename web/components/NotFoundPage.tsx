@@ -2,7 +2,7 @@
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/not-found
  */
 import Link from "next/link";
-import { BUTTON_CLASS } from "@/components/ButtonLink";
+import { BRAND_BUTTON_CLASS } from "@/components/ButtonLink";
 import { PageFrame } from "@/components/PageFrame";
 import type { Content } from "@/lib/content";
 import { LOCALES } from "@/lib/locales";
@@ -16,7 +16,7 @@ export function NotFoundPage({ content }: { content: Content }) {
         <h1 className="text-2xl leading-tight font-semibold tracking-tight xs:text-3xl sm:text-4xl">
           {notFound.title}
         </h1>
-        <Link href={LOCALES[locale].path} className={BUTTON_CLASS}>
+        <Link href={LOCALES[locale].path} className={BRAND_BUTTON_CLASS}>
           {notFound.home}
         </Link>
       </main>

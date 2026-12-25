@@ -31,7 +31,10 @@ export async function Footer({ content }: { content: Content }) {
         <a href={DOCS_URLS[locale]} className={LINK_CLASS}>
           {content.docs}
         </a>
-        <DownloadLink label={content.download} className={LINK_CLASS} />
+        <DownloadLink
+          label={content.download}
+          className={`phone:hidden ${LINK_CLASS}`}
+        />
         {legal.getPages(locale).map(({ url, data }) => (
           <Link key={url} href={url} className={LINK_CLASS}>
             {data.title}

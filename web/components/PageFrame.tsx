@@ -7,6 +7,7 @@ import type { Content } from "@/lib/content";
 type PageFrameProps = {
   content: Content;
   languages?: ReactNode;
+  isLanding?: boolean;
   children: ReactNode;
 };
 
@@ -17,12 +18,18 @@ type PageFrameProps = {
  * - shows the header with the language switcher, which by default leads to the main pages
  * - shows the content and the footer
  */
-export function PageFrame({ content, languages, children }: PageFrameProps) {
+export function PageFrame({
+  content,
+  languages,
+  isLanding = false,
+  children,
+}: PageFrameProps) {
   const { locale } = content;
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
       <Header
         content={content}
+        isLanding={isLanding}
         languages={
           languages ?? (
             <LanguageSwitcher current={locale} label={content.languages} />

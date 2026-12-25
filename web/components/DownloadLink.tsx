@@ -7,7 +7,7 @@ import { getLatestRelease } from "@/lib/release";
  * Renders a link that downloads the desktop app.
  *
  * - gets the latest release
- * - stays hidden on a phone
+ * - shows the link to its file
  */
 export async function DownloadLink({
   label,
@@ -18,7 +18,7 @@ export async function DownloadLink({
 }) {
   const { url } = await getLatestRelease();
   return (
-    <a href={url} className={`phone:hidden ${className}`}>
+    <a href={url} className={className}>
       {label}
     </a>
   );
