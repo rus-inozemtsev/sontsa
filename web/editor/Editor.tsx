@@ -61,7 +61,6 @@ export function Editor() {
         isWide={sidebar.isWide}
         canCreate={editor.canCreate}
         onToggle={sidebar.toggle}
-        onCreate={editor.createPicture}
         onOpen={pictures.openSnapshot}
         onAdd={pictures.addSnapshot}
         onDelete={pictures.closeDeleted}

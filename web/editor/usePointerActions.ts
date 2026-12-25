@@ -24,6 +24,7 @@ import {
   STROKE_WIDTH,
   type Tool,
 } from "@/editor/shapes";
+import { finishTextInput } from "@/editor/textInput";
 import type { useCrop } from "@/editor/useCrop";
 import type { ShapeStore } from "@/editor/useShapes";
 import type { useTextTool } from "@/editor/useTextTool";
@@ -181,11 +182,12 @@ export function usePointerActions({
     }
   }
 
-  /** Adds a shape of the active tool at the pressed point and starts to draw it. */
+  /** Finishes the text input, adds a shape of the active tool at the pressed point and starts to draw it. */
   function startShape(
     event: PointerEvent,
     type: Exclude<Tool, "select" | "text">,
   ) {
+    finishTextInput();
     const point = getPoint(event);
     const style = {
       id: createId(),
@@ -240,7 +242,7 @@ export function usePointerActions({
    * Handles a press on a shape.
    *
    * - arrow tool — remembers the pressed arrow and lets the scene start a new one
-   * - selection tool — selects the shape and starts to move it
+   * - selection tool — finishes the text input, selects the shape and starts to move it
    */
   function handleShapePointerDown(event: PointerEvent, shape: Shape) {
     if (event.button !== 0 || cropDraft) {
@@ -252,6 +254,7 @@ export function usePointerActions({
     if (tool !== "select") {
       return;
     }
+    finishTextInput();
     setSelectedId(shape.id);
     startDrag(event, { type: "move", shape, from: getPoint(event) });
   }

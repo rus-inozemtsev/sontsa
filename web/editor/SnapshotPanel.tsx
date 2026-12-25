@@ -34,7 +34,6 @@ type SnapshotPanelProps = {
   isWide: boolean;
   canCreate: boolean;
   onToggle: () => void;
-  onCreate: () => void;
   onOpen: (id: string) => void;
   onAdd: (id: string, position?: PointerPosition) => void;
   onDelete: (id: string) => void;
@@ -56,7 +55,6 @@ export function SnapshotPanel({
   isWide,
   canCreate,
   onToggle,
-  onCreate,
   onOpen,
   onAdd,
   onDelete,
