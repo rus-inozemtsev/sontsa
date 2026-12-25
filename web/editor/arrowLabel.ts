@@ -9,13 +9,13 @@ import { LINE_HEIGHT, measureText } from "@/editor/textSize";
 export const PLATE_OPACITY = 0.7;
 
 /** Font size of a label relative to the outline width of its arrow. */
-const FONT_RATIO = 6;
+const FONT_RATIO = 4;
 
 /** Space above and below the text of a label relative to the outline width. */
 const PADDING_Y_RATIO = 1;
 
 /** Space to the left and to the right of the text of a label relative to the outline width. */
-const PADDING_X_RATIO = 2.5;
+const PADDING_X_RATIO = 2;
 
 /** Corner radius of a plate relative to the outline width. */
 const RADIUS_RATIO = 1.5;
