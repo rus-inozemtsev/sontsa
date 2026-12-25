@@ -30,9 +30,8 @@ export const en: Content = {
     keyboard: {
       title: "Keyboard friendly",
       text: "Capture, mark up and share without a\u00a0mouse. All keys:",
-      screen: "screen",
-      window: "window",
-      area: "area",
+      screen: "whole screen",
+      area: "area or window",
     },
     sharing: { title: "Easy to share", text: "Snap, mark up, send" },
     lightness: {

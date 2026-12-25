@@ -30,9 +30,8 @@ export const be: Content = {
     keyboard: {
       title: "Усё з\u00a0клавіятуры",
       text: "Здымайце, пазначайце і\u00a0дзяліцеся без\u00a0мышы. Усе клавішы:",
-      screen: "экран",
-      window: "акно",
-      area: "участак",
+      screen: "увесь экран",
+      area: "участак або\u00a0акно",
     },
     sharing: { title: "Лёгка падзяліцца", text: "Зняў, пазначыў, адправіў" },
     lightness: {

@@ -28,9 +28,8 @@ import { EXTENSION_URL, NAME, SITE_URL } from "@/lib/site";
 export function Landing({ content }: { content: Content }) {
   const { locale, description, headline, features, drawing } = content;
   const shortcuts = [
-    { key: "0", target: features.keyboard.screen },
-    { key: "9", target: features.keyboard.window },
-    { key: "8", target: features.keyboard.area },
+    { key: "8", target: features.keyboard.screen },
+    { key: "9", target: features.keyboard.area },
   ];
   const structuredData = {
     "@context": "https://schema.org",
@@ -105,7 +104,7 @@ export function Landing({ content }: { content: Content }) {
               <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-base">
                 {shortcuts.map(({ key, target }) => (
                   <span key={key} className="flex items-center gap-1.5">
-                    <kbd className="ui-key">⌃⌥⌘{key}</kbd>
+                    <kbd className="ui-key">⇧⌘{key}</kbd>
                     {target}
                   </span>
                 ))}

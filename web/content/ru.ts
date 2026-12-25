@@ -30,9 +30,8 @@ export const ru: Content = {
     keyboard: {
       title: "Всё с\u00a0клавиатуры",
       text: "Снимайте, отмечайте и\u00a0делитесь без\u00a0мыши. Все клавиши:",
-      screen: "экран",
-      window: "окно",
-      area: "область",
+      screen: "весь экран",
+      area: "область или\u00a0окно",
     },
     sharing: { title: "Легко поделиться", text: "Снял, отметил, отправил" },
     lightness: {

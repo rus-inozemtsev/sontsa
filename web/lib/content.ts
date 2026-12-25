@@ -50,7 +50,7 @@ export type Content = {
   features: {
     ai: Feature;
     platforms: Feature;
-    keyboard: Feature & { screen: string; window: string; area: string };
+    keyboard: Feature & { screen: string; area: string };
     sharing: Feature;
     lightness: Feature;
     speed: Feature;
