@@ -17,6 +17,7 @@ import {
   getBox,
   getStrokeGeometry,
   type Handle,
+  isEditable,
   isTooSmall,
   type Shape,
   STROKE_WIDTH,
@@ -311,9 +312,9 @@ export function usePointerActions({
     }
   }
 
-  /** Edits the selected text. */
+  /** Edits the selected text or the label of the selected arrow. */
   function handleDoubleClick() {
-    if (selected?.type === "text") {
+    if (selected && isEditable(selected)) {
       editText(selected);
     }
   }

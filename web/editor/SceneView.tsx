@@ -8,6 +8,7 @@ import { CropOverlay } from "@/editor/CropOverlay";
 import { OUTLINE_WIDTH, ShapeFrame } from "@/editor/ShapeFrame";
 import { ShapeView } from "@/editor/ShapeView";
 import { getBounds, type Shape } from "@/editor/shapes";
+import type { TextDraft } from "@/editor/TextField";
 import type { PointerHandlers } from "@/editor/usePointerActions";
 import type { View } from "@/editor/view";
 import { useTranslator } from "@/editor/translator";
@@ -16,8 +17,9 @@ type SceneViewProps = {
   svgRef: RefObject<SVGSVGElement | null>;
   shapes: Shape[];
   selected: Shape | undefined;
-  /** Id of the text that is being edited in the text field. */
-  editedId: number | undefined;
+  /** Text or arrow label that is being edited in the text field. */
+  textDraft: TextDraft | null;
+  color: string;
   cropDraft: CropDraft | null;
   view: View;
   isSelecting: boolean;
@@ -30,6 +32,7 @@ type SceneViewProps = {
  * Renders the shapes of the scene and passes the pointer events to the handlers.
  *
  * - hides the text that is being edited
+ * - shows the arrow whose label is being edited with the typed text and the active color
  * - shows the whole image that is being cropped with the crop frame
  * - shows the frame of the selected shape or of the whole scene
  */
@@ -37,7 +40,8 @@ export function SceneView({
   svgRef,
   shapes,
   selected,
-  editedId,
+  textDraft,
+  color,
   cropDraft,
   view,
   isSelecting,
@@ -47,10 +51,15 @@ export function SceneView({
 }: SceneViewProps) {
   const { t } = useTranslator();
   const visibleShapes = shapes
-    .filter((shape) => shape.id !== editedId)
-    .map((shape) =>
-      shape.id === cropDraft?.image.id ? getUncropped(cropDraft.image) : shape,
-    );
+    .filter((shape) => shape.id !== textDraft?.id || shape.type === "arrow")
+    .map((shape) => {
+      if (shape.type === "arrow" && shape.id === textDraft?.id) {
+        return { ...shape, color, label: textDraft.text };
+      }
+      return shape.id === cropDraft?.image.id
+        ? getUncropped(cropDraft.image)
+        : shape;
+    });
 
   let cursor = isSelecting ? "" : "cursor-crosshair";
   if (isSpaceHeld) {
@@ -76,10 +85,11 @@ export function SceneView({
           <g
             key={shape.id}
             className={isSelecting && !isSpaceHeld ? "cursor-move" : undefined}
+            pointerEvents={shape.id === textDraft?.id ? "none" : undefined}
             onPointerDown={(event) => handlers.onShapeDown(event, shape)}
             onClick={(event) => handlers.onShapeClick(event, shape)}
           >
-            <ShapeView shape={shape} />
+            <ShapeView shape={shape} isEdited={shape.id === textDraft?.id} />
           </g>
         ))}
         {selected && (

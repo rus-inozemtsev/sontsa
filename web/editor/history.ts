@@ -9,16 +9,16 @@ export type History = {
 
 /** Tells whether two shapes have the same properties and the same position. */
 function isSameShape(first: Shape, second: Shape) {
-  const { start, end, ...style } = first;
-  return (
-    start.x === second.start.x &&
-    start.y === second.start.y &&
-    end.x === second.end.x &&
-    end.y === second.end.y &&
-    Object.entries(style).every(
-      ([key, value]) => second[key as keyof Shape] === value,
-    )
-  );
+  const properties = Object.keys({ ...first, ...second }) as (keyof Shape)[];
+  return properties.every((property) => {
+    if (property === "start" || property === "end") {
+      return (
+        first[property].x === second[property].x &&
+        first[property].y === second[property].y
+      );
+    }
+    return first[property] === second[property];
+  });
 }
 
 /** Tells whether two states show the same picture. */

@@ -36,7 +36,5 @@ export function startWeb() {
   watchAppearance((_, isDark) => applyThemeColor(isDark));
   watchInstall();
   watchVisibility();
-  loadCanvasFont().catch((error) =>
-    console.error("Failed to load the font of the canvas:", error),
-  );
+  loadCanvasFont();
 }

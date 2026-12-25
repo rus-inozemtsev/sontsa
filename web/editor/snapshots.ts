@@ -12,6 +12,7 @@ import {
 } from "@/editor/host";
 import type { Shape } from "@/editor/shapes";
 import { sortSnapshots } from "@/editor/snapshotGroups";
+import { loadCanvasFont } from "@/editor/canvasFont";
 import { fromStored, type StoredShape, toStored } from "@/editor/storedShapes";
 import { renderThumbnail } from "@/editor/thumbnail";
 import { getTranslator } from "@/editor/translator";
@@ -267,12 +268,21 @@ async function loadImages(id: string, shapes: StoredShape[]) {
   return urls;
 }
 
-/** Creates the scene of a saved picture from its content. */
+/**
+ * Creates the scene of a saved picture from its content.
+ *
+ * - loads the images
+ * - loads the font if the size of an arrow label depends on it
+ * - returns the scene with its shapes
+ */
 async function readScene(
   id: string,
   { shapes: stored, revision }: SavedShapes,
 ): Promise<LoadedScene> {
   const urls = await loadImages(id, stored);
+  if (stored.some((shape) => shape.type === "arrow" && shape.label)) {
+    await loadCanvasFont();
+  }
   const files = new Map(Array.from(urls, ([name, url]) => [url, name]));
   const shapes = fromStored(stored, urls);
   return {

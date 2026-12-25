@@ -46,11 +46,14 @@ const TOOLS: CanvasTool[] = [
   {
     name: "edit_text",
     description:
-      "Replaces the whole text of a text object on the canvas. The position, the color and the font size stay the same. It cannot change text inside a screenshot.",
+      "Replaces the whole text of a text object on the canvas, or sets the label of an arrow. The position, the color and the font size stay the same. It cannot change text inside a screenshot.",
     inputSchema: {
       type: "object",
       properties: {
-        id: { type: "integer", description: "Id of the text from the list" },
+        id: {
+          type: "integer",
+          description: "Id of the text or the arrow from the list",
+        },
         text: {
           type: "string",
           description: "Complete new text of the object with its line breaks",

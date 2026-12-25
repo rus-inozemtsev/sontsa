@@ -14,6 +14,8 @@ import {
 import { renderPng } from "@/editor/png";
 import {
   getPosition,
+  getText,
+  isEditable,
   isTooSmall,
   placeShape,
   type Point,
@@ -93,7 +95,7 @@ export function useCanvasChat(
         id: shape.id,
         type: shape.type,
         ...describe(shape),
-        text: shape.type === "text" ? shape.text : undefined,
+        text: getText(shape),
         previous: previousShape && describe(previousShape),
       };
     });
@@ -126,13 +128,13 @@ export function useCanvasChat(
     changeShape(id, update);
   }
 
-  /** Replaces the text of a shape. */
+  /** Replaces the text of a shape or the label of an arrow. */
   function editText(id: number, text: string) {
-    if (getTarget(id).shape.type !== "text") {
-      throw new Error("This object is not a text");
+    if (!isEditable(getTarget(id).shape)) {
+      throw new Error("This object is not a text or an arrow");
     }
     change(id, (shape) =>
-      shape.type === "text" ? replaceText(shape, text) : shape,
+      isEditable(shape) ? replaceText(shape, text) : shape,
     );
   }
 

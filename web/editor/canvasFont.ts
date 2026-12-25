@@ -14,7 +14,11 @@ export function getCanvasFont(fontSize: number) {
   return `${fontSize}px ${CANVAS_FONT}`;
 }
 
-/** Loads the font of the texts on the canvas. */
+/** Loads the font of the texts on the canvas. A failure is written to the console. */
 export async function loadCanvasFont() {
-  await document.fonts.load(getCanvasFont(16), SAMPLE);
+  try {
+    await document.fonts.load(getCanvasFont(16), SAMPLE);
+  } catch (error) {
+    console.error("Failed to load the font of the canvas:", error);
+  }
 }

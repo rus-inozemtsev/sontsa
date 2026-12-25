@@ -2,8 +2,8 @@
  * @see https://react.dev/reference/react-dom/components#all-svg-components
  * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pointer-events
  */
+import { ArrowView } from "@/editor/ArrowView";
 import {
-  getArrowPath,
   getBox,
   getFontSize,
   getStrokePath,
@@ -13,13 +13,19 @@ import {
 /** Width of the invisible outline that receives pointer events of lines, arrows and freehand strokes, relative to the visible one. */
 const HIT_RATIO = 5;
 
+type ShapeViewProps = {
+  shape: Shape;
+  /** Tells whether the label of the shape is being edited. */
+  isEdited?: boolean;
+};
+
 /**
  * Renders a shape as SVG elements.
  *
  * - selects the elements by the shape type
  * - applies the shape color to outlines and text
  */
-export function ShapeView({ shape }: { shape: Shape }) {
+export function ShapeView({ shape, isEdited = false }: ShapeViewProps) {
   const box = getBox(shape);
   const outline = {
     fill: "none",
@@ -80,15 +86,11 @@ export function ShapeView({ shape }: { shape: Shape }) {
             stroke="transparent"
             strokeWidth={HIT_RATIO * shape.strokeWidth}
           />
-          <path
-            d={
-              shape.type === "arrow"
-                ? getArrowPath(shape, shape.strokeWidth)
-                : line
-            }
-            {...outline}
-            strokeWidth={shape.strokeWidth}
-          />
+          {shape.type === "arrow" ? (
+            <ArrowView arrow={shape} isLabelEdited={isEdited} />
+          ) : (
+            <path d={line} {...outline} strokeWidth={shape.strokeWidth} />
+          )}
         </>
       );
     }

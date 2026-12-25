@@ -38,7 +38,5 @@ export function startDesktop() {
   loadAccount().catch((error) =>
     console.error("Failed to load the account:", error),
   );
-  loadCanvasFont().catch((error) =>
-    console.error("Failed to load the font of the canvas:", error),
-  );
+  loadCanvasFont();
 }

@@ -7,10 +7,11 @@ import {
   getBox,
   getCorners,
   getFontSize,
-  measureText,
+  type EditableShape,
   type Point,
   type Shape,
 } from "@/editor/shapes";
+import { measureText } from "@/editor/textSize";
 import type { TextDraft } from "@/editor/TextField";
 import type { ShapeStore } from "@/editor/useShapes";
 
@@ -27,6 +28,7 @@ export function useTextTool(
     setSelectedId,
     createId,
     addShape,
+    changeShape,
     updateShape,
     removeShape,
   }: ShapeStore,
@@ -40,11 +42,21 @@ export function useTextTool(
     setTextDraft(draft);
   }
 
-  /** Opens the text field with an existing text and activates its color. */
-  function editText(shape: Shape & { type: "text" }) {
-    const { x, y } = getBox(shape);
+  /**
+   * Opens the text field with the text of a shape and activates its color.
+   *
+   * - arrow — edits its label, or starts an empty one
+   * - text — edits it at its place
+   */
+  function editText(shape: EditableShape) {
     setColor(shape.color);
+    if (shape.type === "arrow") {
+      openTextField({ type: "label", id: shape.id, text: shape.label ?? "" });
+      return;
+    }
+    const { x, y } = getBox(shape);
     openTextField({
+      type: "text",
       id: shape.id,
       start: { x, y },
       fontSize: getFontSize(shape),
@@ -55,6 +67,7 @@ export function useTextTool(
   /** Opens an empty text field at a point of the scene. */
   function addText(start: Point) {
     openTextField({
+      type: "text",
       id: createId(),
       start,
       fontSize: FONT_SIZE / zoom,
@@ -62,15 +75,41 @@ export function useTextTool(
     });
   }
 
+  /** Replaces the text that is being typed. */
+  function changeText(text: string) {
+    setTextDraft((draft) => draft && { ...draft, text });
+  }
+
   /**
-   * Finishes the text input.
+   * Applies the typed label to its arrow.
+   *
+   * - blank label — removes it
+   * - unchanged label and color — keeps the arrow as it is
+   * - selects the arrow unless another shape is already selected
+   */
+  function commitLabel(id: number, text: string) {
+    const label = text.trim() ? text : undefined;
+    changeShape(id, (shape) =>
+      shape.type !== "arrow" || (shape.label === label && shape.color === color)
+        ? shape
+        : { ...shape, color, label },
+    );
+    setSelectedId((current) => current ?? id);
+  }
+
+  /**
+   * Applies the typed text to its shape.
    *
    * - blank text — removes its shape
    * - existing shape — replaces it
    * - otherwise — adds a new shape
-   * - closes the text field
    */
-  function commitText({ id, start, fontSize }: TextDraft, text: string) {
+  function commitTextShape({
+    id,
+    text,
+    start,
+    fontSize,
+  }: TextDraft & { type: "text" }) {
     if (text.trim()) {
       const shape: Shape = {
         id,
@@ -88,8 +127,24 @@ export function useTextTool(
     } else {
       removeShape(id);
     }
+  }
+
+  /** Applies the typed text or label and closes the text field. */
+  function commitText() {
+    if (textDraft?.type === "label") {
+      commitLabel(textDraft.id, textDraft.text);
+    } else if (textDraft) {
+      commitTextShape(textDraft);
+    }
     setTextDraft(null);
   }
 
-  return { textDraft, setTextDraft, editText, addText, commitText };
+  return {
+    textDraft,
+    setTextDraft,
+    editText,
+    addText,
+    changeText,
+    commitText,
+  };
 }

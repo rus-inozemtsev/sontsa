@@ -46,6 +46,16 @@ describe("history", () => {
     expect(present).toEqual(first);
   });
 
+  test("undoes a property that the shape did not have", () => {
+    const [line] = first;
+    const arrow: Shape = { ...line, type: "arrow", strokeWidth: 4 };
+    const labelled: Shape = { ...arrow, label: "Label" };
+    const history = record(record(empty, [arrow], false), [labelled], false);
+    expect(undo(history).present).toEqual([arrow]);
+    const emptied = record(history, [{ ...labelled, label: undefined }], false);
+    expect(undo(emptied).present).toEqual([labelled]);
+  });
+
   test("clears the undone states after a new change", () => {
     const undone = undo(record(empty, first, false));
     expect(redo(record(undone, second, false)).present).toBe(second);

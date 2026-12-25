@@ -1,62 +1,89 @@
 /**
  * @see https://react.dev/reference/react-dom/components/textarea
  */
-import { useState } from "react";
-import { LINE_HEIGHT, measureText, type Point } from "@/editor/shapes";
-import type { View } from "@/editor/view";
+import type { CSSProperties } from "react";
+import type { Point } from "@/editor/shapes";
+import { LINE_HEIGHT, measureText } from "@/editor/textSize";
 import { useTranslator } from "@/editor/translator";
+import type { View } from "@/editor/view";
 
-/** Text that is being typed: the id, the position and the font size of its shape, and the initial text. */
-export type TextDraft = {
-  id: number;
-  start: Point;
-  fontSize: number;
-  text: string;
+/** Text that is being typed, with the id of its shape. A text of its own also has its position and font size. */
+export type TextDraft = { id: number; text: string } & (
+  { type: "text"; start: Point; fontSize: number } | { type: "label" }
+);
+
+type TextCallbacks = {
+  onChange: (text: string) => void;
+  /** Runs when the input is finished. */
+  onCommit: () => void;
 };
 
-type TextFieldProps = {
-  draft: TextDraft;
-  view: View;
-  color: string;
-  onCommit: (text: string) => void;
+type TextInputProps = TextCallbacks & {
+  text: string;
+  className?: string;
+  style: CSSProperties;
 };
 
 /**
- * Renders the field in which a text of the scene is typed.
+ * Renders a text input without a frame.
  *
- * - shows the text at its place and scale in the scene
  * - puts the cursor at the end of the initial text
- * - on Escape or when the focus is lost — passes the text to the callback
+ * - on Escape or when the focus is lost — finishes the input
  */
-export function TextField({ draft, view, color, onCommit }: TextFieldProps) {
+export function TextInput({
+  text,
+  className = "",
+  style,
+  onChange,
+  onCommit,
+}: TextInputProps) {
   const { t } = useTranslator();
-  const [text, setText] = useState(draft.text);
-  const { start, fontSize } = draft;
-
   return (
     <textarea
       autoFocus
       aria-label={t("Text")}
       value={text}
       rows={text.split("\n").length}
-      onChange={(event) => setText(event.target.value)}
+      onChange={(event) => onChange(event.target.value)}
       onFocus={(event) =>
         event.target.setSelectionRange(text.length, text.length)
       }
-      onBlur={() => onCommit(text)}
+      onBlur={onCommit}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.currentTarget.blur();
         }
       }}
-      className="absolute resize-none font-canvas overflow-hidden whitespace-pre outline-none"
+      className={`absolute resize-none font-canvas overflow-hidden whitespace-pre outline-none ${className}`}
+      style={{ lineHeight: LINE_HEIGHT, ...style }}
+    />
+  );
+}
+
+export type TextFieldProps = TextCallbacks & {
+  draft: TextDraft;
+  view: View;
+  color: string;
+};
+
+/** Renders the field in which a text of the scene is typed, at its place and scale in the scene. */
+export function TextField({
+  draft,
+  view,
+  color,
+  ...callbacks
+}: TextFieldProps & { draft: { type: "text" } }) {
+  const { text, start, fontSize } = draft;
+  return (
+    <TextInput
+      {...callbacks}
+      text={text}
       style={{
         left: view.x + start.x * view.zoom,
         top: view.y + start.y * view.zoom,
         width: (measureText(text, fontSize).width + fontSize) * view.zoom,
         color,
         fontSize: fontSize * view.zoom,
-        lineHeight: LINE_HEIGHT,
       }}
     />
   );

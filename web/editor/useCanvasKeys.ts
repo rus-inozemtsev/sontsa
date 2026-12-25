@@ -6,6 +6,7 @@ import { growFrame, moveFrame } from "@/editor/crop";
 import {
   getDefaultCorners,
   growShape,
+  isEditable,
   moveShape,
   type Shape,
   STROKE_WIDTH,
@@ -120,7 +121,7 @@ export function useCanvasKeys({
    * Handles a press of the Enter key.
    *
    * - text or crop in progress — does nothing
-   * - selected text — edits it
+   * - selected text or arrow — edits its text
    * - text tool — opens a text field in the center of the canvas
    * - tool that draws a shape by two points — adds a shape in the center of the canvas
    * - activates the selection tool after an object is added
@@ -129,7 +130,7 @@ export function useCanvasKeys({
     if (textDraft || cropDraft) {
       return;
     }
-    if (selected?.type === "text") {
+    if (selected && isEditable(selected)) {
       editText(selected);
     }
     if (tool === "select" || tool === "pen") {

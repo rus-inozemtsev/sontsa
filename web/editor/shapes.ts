@@ -1,7 +1,5 @@
-/**
- * @see https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText
- */
-import { getCanvasFont } from "@/editor/canvasFont";
+import { getLabelLayout } from "@/editor/arrowLabel";
+import { LINE_HEIGHT, measureText } from "@/editor/textSize";
 
 export type Point = { x: number; y: number };
 
@@ -16,7 +14,8 @@ export type DrawnType = "arrow" | "line" | "rectangle" | "ellipse";
 
 export type Shape = ShapeBase &
   (
-    | { type: DrawnType; strokeWidth: number }
+    | { type: Exclude<DrawnType, "arrow">; strokeWidth: number }
+    | { type: "arrow"; strokeWidth: number; label?: string }
     | { type: "pen"; strokeWidth: number; points: Point[] }
     | { type: "text"; text: string }
     | { type: "image"; url: string; source: Size; crop: Box }
@@ -24,6 +23,12 @@ export type Shape = ShapeBase &
 
 /** Image with the size of its source and the visible part of it, in pixels. */
 export type ImageShape = Extract<Shape, { type: "image" }>;
+
+/** Arrow with the text of its label, if there is one. */
+export type ArrowShape = Extract<Shape, { type: "arrow" }>;
+
+/** Shape that has a text the user can edit. */
+export type EditableShape = Extract<Shape, { type: "text" | "arrow" }>;
 
 export type Tool = "select" | "text" | "pen" | DrawnType;
 
@@ -34,9 +39,6 @@ export type Handle = { x: Edge; y: Edge };
 
 /** Font size of a new text on the screen. */
 export const FONT_SIZE = 24;
-
-/** Line height of a text relative to its font size. */
-export const LINE_HEIGHT = 1.25;
 
 /** Width of the outline of a new shape on the screen. */
 export const STROKE_WIDTH = 4;
@@ -67,6 +69,19 @@ const BOX_HANDLES: Handle[] = [
 /** Tells whether a shape is defined by two points and not by a box. */
 export function isLinear(shape: Shape) {
   return shape.type === "line" || shape.type === "arrow";
+}
+
+/** Tells whether a shape has a text that the user can edit. */
+export function isEditable(shape: Shape): shape is EditableShape {
+  return shape.type === "text" || shape.type === "arrow";
+}
+
+/** Returns the text of a shape, or the label of an arrow. */
+export function getText(shape: Shape) {
+  if (shape.type === "text") {
+    return shape.text;
+  }
+  return shape.type === "arrow" ? shape.label : undefined;
 }
 
 /** Returns the handles that resize a shape. */
@@ -123,18 +138,30 @@ function getOverflow(shape: Shape) {
  * Returns the smallest box that contains all shapes.
  *
  * - extends the bounding box of each shape by its overflow
- * - joins the extended boxes
+ * - adds the plates of the arrow labels
+ * - joins the boxes
  */
 export function getBounds(shapes: Shape[]): Box {
-  const boxes = shapes.map((shape) => {
+  const boxes = shapes.flatMap((shape) => {
     const { x, y, width, height } = getBox(shape);
     const overflow = getOverflow(shape);
-    return {
+    const box = {
       left: x - overflow,
       top: y - overflow,
       right: x + width + overflow,
       bottom: y + height + overflow,
     };
+    if (shape.type !== "arrow" || !shape.label) {
+      return box;
+    }
+    const { plate } = getLabelLayout(shape, shape.label);
+    const plateBox = {
+      left: plate.x,
+      top: plate.y,
+      right: plate.x + plate.width,
+      bottom: plate.y + plate.height,
+    };
+    return [box, plateBox];
   });
   const x = Math.min(...boxes.map(({ left }) => left));
   const y = Math.min(...boxes.map(({ top }) => top));
@@ -301,26 +328,15 @@ export function moveLayer(shapes: Shape[], id: number, offset: number) {
 }
 
 /**
- * Measures a text at a font size.
+ * Replaces the text of a shape.
  *
- * - measures each line with the font of the canvas
- * - returns the width of the longest line and the total height
+ * - arrow — replaces its label
+ * - text — keeps its top left corner, font size and color
  */
-export function measureText(text: string, fontSize: number): Size {
-  const context = document.createElement("canvas").getContext("2d")!;
-  context.font = getCanvasFont(fontSize);
-  const lines = text.split("\n");
-  return {
-    width: Math.max(...lines.map((line) => context.measureText(line).width)),
-    height: lines.length * fontSize * LINE_HEIGHT,
-  };
-}
-
-/** Replaces the text of a shape and keeps its top left corner, font size and color. */
-export function replaceText(
-  shape: Shape & { type: "text" },
-  text: string,
-): Shape {
+export function replaceText(shape: EditableShape, text: string): Shape {
+  if (shape.type === "arrow") {
+    return { ...shape, label: text };
+  }
   const { x, y } = getBox(shape);
   const size = measureText(text, getFontSize(shape));
   return { ...shape, text, ...getCorners({ x, y, ...size }) };
