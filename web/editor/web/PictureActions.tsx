@@ -9,6 +9,7 @@ import { isCommandHeld } from "@/editor/platform";
 import { chooseFiles } from "@/editor/web/pictures";
 import { OPEN_KEYS } from "@/editor/web/shortcuts";
 import { useTranslator } from "@/editor/translator";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /** Tells whether a pressed key belongs to a text field or to an open dialog. */
 function isBusy({ target }: KeyboardEvent) {
@@ -26,7 +27,7 @@ function isBusy({ target }: KeyboardEvent) {
  */
 export function PictureActions({ isWide }: { isWide: boolean }) {
   const { t } = useTranslator();
-  const title = `${t("Open an image")} ${OPEN_KEYS}`;
+  const label = t("Open an image");
 
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (
@@ -49,20 +50,21 @@ export function PictureActions({ isWide }: { isWide: boolean }) {
   }, []);
 
   return (
-    <div
-      className={`flex shrink-0 px-1 pb-1 ${isWide ? "" : "justify-center"}`}
-    >
+    <WithTooltip label={label} keys={OPEN_KEYS} side="right">
       <Button
         variant="secondary"
         size={isWide ? "default" : "icon"}
-        title={title}
-        aria-label={title}
-        className={isWide ? "flex-1" : ""}
+        aria-label={label}
+        className={
+          isWide
+            ? "w-full"
+            : "mt-0.5 size-8 self-center pointer-coarse:size-touch"
+        }
         onClick={chooseFiles}
       >
         <FolderOpen />
         {isWide && t("Open")}
       </Button>
-    </div>
+    </WithTooltip>
   );
 }

@@ -20,6 +20,7 @@ import { DOWNLOAD_URL, openPage } from "@/editor/web/links";
 import { SettingsDialog } from "@/editor/web/SettingsDialog";
 import { getOpenShortcut } from "@/editor/web/shortcuts";
 import { useTranslator } from "@/editor/translator";
+import { WithTooltip } from "@/editor/WithTooltip";
 import { LanguageItems } from "@/editor/web/LanguageItems";
 import { LOCALES } from "@/lib/locales";
 import { DOCS_URLS } from "@/lib/site";
@@ -58,30 +59,36 @@ export function AppMenu({ isWide, isPhone = false }: AppMenuProps) {
     }
   }
 
+  const isCompact = !isWide && !isPhone;
+  const trigger = (
+    <Menu.Trigger
+      ref={triggerRef}
+      aria-label={t("Menu")}
+      className={`flex shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "h-11 px-3" : "justify-center"} ${isPhone ? "size-11" : ""} ${isCompact ? "size-8 pointer-coarse:size-touch" : ""}`}
+    >
+      <Settings
+        className={`shrink-0 ${isPhone ? "size-5 text-muted" : "size-4"}`}
+      />
+      {isWide && (
+        <>
+          {t("Menu")}
+          <ChevronsUpDown className="ml-auto size-4 shrink-0 text-faint" />
+        </>
+      )}
+    </Menu.Trigger>
+  );
+
   return (
     <>
       <Menu.Root modal={false}>
-        <Menu.Trigger
-          ref={triggerRef}
-          title={isWide ? undefined : t("Menu")}
-          aria-label={t("Menu")}
-          className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-3" : "justify-center"} ${isPhone ? "w-11" : ""}`}
-        >
-          <Settings
-            className={`shrink-0 ${isPhone ? "size-5 text-muted" : "size-4"}`}
-          />
-          {isWide && (
-            <>
-              {t("Menu")}
-              <ChevronsUpDown className="ml-auto size-4 shrink-0 text-faint" />
-            </>
-          )}
-        </Menu.Trigger>
+        <WithTooltip label={t("Menu")} side="right" isNamed={!isCompact}>
+          {trigger}
+        </WithTooltip>
         <Menu.Portal>
           <Menu.Positioner
-            side="top"
-            align="start"
-            sideOffset={6}
+            side={isCompact ? "right" : "top"}
+            align={isCompact ? "end" : "start"}
+            sideOffset={isCompact ? 8 : 4}
             className="z-20"
           >
             <Menu.Popup

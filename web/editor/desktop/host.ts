@@ -17,7 +17,7 @@ import { watchPictures } from "@/editor/desktop/pictures";
 import { getInstalledApps } from "@/editor/desktop/share";
 import { fileStorage } from "@/editor/desktop/storage";
 import type { Host } from "@/editor/host";
-import { isCommandHeld } from "@/editor/platform";
+import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import { byPlatform } from "@/editor/shortcuts";
 
 /** Environment of the desktop app. */
@@ -30,7 +30,8 @@ export const desktopHost: Host = {
     Chat: ChatPanel,
     ChatToggle,
   },
-  hasOuterToolbar: true,
+  hasWindowHeader: IS_MAC,
+  hasLongToolbar: false,
   storage: fileStorage,
   apiOrigin: "https://sontsa.plotno.by",
   getAccessToken,

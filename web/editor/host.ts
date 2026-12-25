@@ -99,8 +99,10 @@ export type PictureListener = (url: string, scale?: number) => Promise<void>;
 /** Environment of the editor: the desktop app or the browser. */
 export type Host = {
   components: HostComponents;
-  /** Tells whether the toolbar lies on the background of the window above the panel and the compact list is one column of buttons. */
-  hasOuterToolbar: boolean;
+  /** Tells whether the header of the window lies above the editor. */
+  hasWindowHeader: boolean;
+  /** Tells whether the captions of the toolbar are translated and can stand next to a link. */
+  hasLongToolbar: boolean;
   storage: SnapshotStorage;
   /** Address of the site with the API, empty if the editor is on the same site. */
   apiOrigin: string;

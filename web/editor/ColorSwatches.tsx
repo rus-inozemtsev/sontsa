@@ -4,7 +4,7 @@
 import { BLACK, COLORS } from "@/editor/colors";
 import { IS_MAC } from "@/editor/platform";
 import { useTranslator } from "@/editor/translator";
-import { ToolHint } from "@/editor/ToolHint";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /** Label of the modifier key that activates colors. */
 export const COLOR_MODIFIER = IS_MAC ? "⌥" : "Alt+";
@@ -44,7 +44,7 @@ export function ColorSwatches({
   return (
     <div role="group" aria-label={t("Color")} className={className}>
       {COLORS.map(({ value, label }, index) => (
-        <ToolHint
+        <WithTooltip
           key={value}
           label={t(label)}
           keys={`${COLOR_MODIFIER}${index + 1}`}
@@ -59,7 +59,7 @@ export function ColorSwatches({
           >
             <Swatch value={value} />
           </button>
-        </ToolHint>
+        </WithTooltip>
       ))}
     </div>
   );

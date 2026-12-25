@@ -12,11 +12,7 @@ import {
   useRef,
 } from "react";
 import { Copy, Crop, Plus, Save } from "lucide-react";
-import {
-  ActionButton,
-  CAPTION_CLASS,
-  OUTER_ICON_CLASS,
-} from "@/editor/ActionButton";
+import { ActionButton, CAPTION_CLASS, ICON_CLASS } from "@/editor/ActionButton";
 import { ColorPicker } from "@/editor/ColorPicker";
 import { ColorSwatches } from "@/editor/ColorSwatches";
 import { COLORS } from "@/editor/colors";
@@ -26,7 +22,6 @@ import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import { ShareButton } from "@/editor/ShareButton";
 import { COPY_KEYS, SAVE_KEYS } from "@/editor/shortcuts";
 import { finishTextInput } from "@/editor/textInput";
-import { ToolHint } from "@/editor/ToolHint";
 import { TOOLS } from "@/editor/tools";
 import type { Tool } from "@/editor/shapes";
 import { useTranslator } from "@/editor/translator";
@@ -60,21 +55,22 @@ type ToolbarProps = {
   onSave: () => void;
   onCopy: () => Promise<void>;
   onShare: (app?: ShareApp) => Promise<void>;
-  /** First button of the toolbar above the panel. */
+  /** First button of the toolbar. */
   start: ReactNode;
   /** Last button of the toolbar. */
   end: ReactNode;
 };
 
 /**
- * Renders the header of the main panel.
+ * Renders the toolbar above the main panel.
  *
  * - on macOS — moves the window when its empty part is dragged
  * - shows a button for each tool and highlights the active one unless an image is being cropped
  * - shows a button that crops an image
  * - shows a button for each color and highlights the active one
  * - shows buttons that save, copy and share the picture, without captions if there is little space
- * - above the panel — starts an empty canvas, stays in one row, puts the colors into a palette and removes the gaps if there is little space
+ * - starts an empty canvas
+ * - stays in one row, puts the colors into a palette and removes the gaps if there is little space
  * - activates tools and colors, crops an image, saves and shares the picture with keyboard shortcuts
  */
 export function Toolbar({
@@ -176,7 +172,7 @@ export function Toolbar({
     return () => window.removeEventListener("keydown", listener);
   }, []);
 
-  const { components, hasOuterToolbar: isOuter, newKeys } = getHost();
+  const { components, hasWindowHeader, hasLongToolbar, newKeys } = getHost();
   const { HeaderLink } = components;
 
   /** Tells whether a tool is active: the crop replaces the drawing tools. */
@@ -185,28 +181,24 @@ export function Toolbar({
   return (
     <header
       data-tauri-drag-region={IS_MAC || undefined}
-      data-outer={isOuter || undefined}
-      className={`group/toolbar flex shrink-0 gap-3 pb-2 ${isOuter ? `items-center ${IS_MAC ? "" : "pt-2"}` : "items-start border-b px-3 pt-2 @max-lg:flex-col-reverse"}`}
+      data-long={hasLongToolbar || undefined}
+      className={`group/toolbar flex shrink-0 items-center gap-3 pb-2 ${hasWindowHeader ? "" : "pt-2"}`}
     >
-      {isOuter && (
-        <>
-          {start}
-          <Divider className="h-4" />
-        </>
-      )}
+      {start}
+      <Divider className="h-4" />
       <div
         data-tauri-drag-region={IS_MAC || undefined}
         role="toolbar"
         aria-label={t("Drawing tools")}
-        className={`flex min-w-0 gap-x-3 ${isOuter ? "items-center" : "flex-wrap items-start gap-y-2"}`}
+        className="flex min-w-0 items-center gap-x-3"
       >
         <div
           role="group"
           aria-label={t("Tool")}
-          className={`flex gap-1 ${isOuter ? "@max-2xl:gap-0" : "@max-lg:flex-wrap"}`}
+          className="flex gap-1 @max-2xl:gap-0"
         >
           {TOOLS.map(({ tool, label, Icon }, index) => (
-            <ToolHint
+            <WithTooltip
               key={tool}
               label={t(label)}
               keys={`${TOOL_MODIFIER}${index + 1}`}
@@ -220,9 +212,9 @@ export function Toolbar({
               >
                 <Icon />
               </Button>
-            </ToolHint>
+            </WithTooltip>
           ))}
-          <ToolHint
+          <WithTooltip
             label={t("Crop the image")}
             keys={`${TOOL_MODIFIER}${TOOLS.length + 1}`}
           >
@@ -237,49 +229,41 @@ export function Toolbar({
             >
               <Crop />
             </Button>
-          </ToolHint>
+          </WithTooltip>
         </div>
-        <Divider
-          className={isOuter ? "h-4 @max-4xl:hidden" : "h-8 @max-4xl:hidden"}
-        />
+        <Divider className="h-4 @max-4xl:hidden" />
         <ColorSwatches
           color={color}
           onChange={onColorChange}
-          className={`flex gap-1 ${isOuter ? "items-center @max-4xl:hidden" : "@max-lg:flex-wrap"}`}
+          className="flex items-center gap-1 @max-4xl:hidden"
         />
-        {isOuter && (
-          <div className="@4xl:hidden">
-            <ColorPicker color={color} onChange={onColorChange} />
-          </div>
-        )}
+        <div className="@4xl:hidden">
+          <ColorPicker color={color} onChange={onColorChange} />
+        </div>
       </div>
-      <div
-        className={`ml-auto flex shrink-0 items-center gap-1 ${isOuter ? "@max-2xl:gap-0" : ""}`}
-      >
+      <div className="ml-auto flex shrink-0 items-center gap-1 @max-2xl:gap-0">
         {HeaderLink && <HeaderLink />}
-        {isOuter && (
-          <WithTooltip label={t("New canvas")} keys={newKeys}>
-            <Button
-              variant="quiet"
-              aria-label={t("New canvas")}
-              disabled={!canCreate}
-              className={OUTER_ICON_CLASS}
-              onClick={onCreate}
-            >
-              <Plus />
-              <span data-caption className={CAPTION_CLASS}>
-                {t("New canvas")}
-              </span>
-            </Button>
-          </WithTooltip>
-        )}
+        <WithTooltip label={t("New canvas")} keys={newKeys}>
+          <Button
+            variant="quiet"
+            aria-label={t("New canvas")}
+            disabled={!canCreate}
+            className={ICON_CLASS}
+            onClick={onCreate}
+          >
+            <Plus />
+            <span data-caption className={CAPTION_CLASS}>
+              {t("New canvas")}
+            </span>
+          </Button>
+        </WithTooltip>
         <WithTooltip label={t("Save as PNG")} keys={SAVE_KEYS}>
           <Button
             ref={saveButtonRef}
             variant="quiet"
             aria-label={t("Save as PNG")}
             disabled={!canExport}
-            className={OUTER_ICON_CLASS}
+            className={ICON_CLASS}
             onClick={onSave}
           >
             <Save />

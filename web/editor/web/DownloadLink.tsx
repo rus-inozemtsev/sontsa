@@ -12,7 +12,7 @@ export function DownloadLink() {
       href={DOWNLOAD_URL}
       target="_blank"
       rel="noreferrer"
-      className="mr-3 border-b border-foreground/25 whitespace-nowrap outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 @max-xl:hidden pointer-coarse:hidden"
+      className="mr-3 border-b border-foreground/25 whitespace-nowrap outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 @max-5xl:hidden pointer-coarse:hidden"
     >
       {t("Download for Mac")}
     </a>

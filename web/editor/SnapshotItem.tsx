@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ImageIcon, Link, Pin, Trash2 } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
-import { getHost, type Snapshot } from "@/editor/host";
+import type { Snapshot } from "@/editor/host";
 import { getActiveLink } from "@/editor/link";
 import {
   type PointerPosition,
@@ -60,7 +60,7 @@ function ItemButton({ title, isPressed, onClick, children }: ItemButtonProps) {
  * Renders a picture in the list.
  *
  * - shows the thumbnail and highlights the open picture
- * - compact form next to the toolbar above the panel — shows a square thumbnail
+ * - compact form — shows a square thumbnail
  * - wide form — shows the time and the buttons next to the thumbnail
  * - shows the marks of a shared and of a pinned picture
  * - can be dragged to the canvas, its thumbnail follows the pointer
@@ -86,7 +86,6 @@ export function SnapshotItem({
   const link = getActiveLink(snapshot);
   const { drag, handlers } = useSnapshotDrag(onDrop);
   const time = formatTime(new Date(createdAt));
-  const isSquare = !isWide && getHost().hasOuterToolbar;
   const states = [link && t("shared"), isPinned && t("pinned")].filter(Boolean);
   const button = (
     <button
@@ -98,7 +97,7 @@ export function SnapshotItem({
       onFocus={onFocus}
       onClick={onOpen}
       onAnimationEnd={onBlinkEnd}
-      className={`flex items-center justify-center overflow-hidden rounded-md border bg-canvas outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 ${isSquare ? "size-8 pointer-coarse:size-touch" : "w-full aspect-16/10"} ${isOpen && !isWide ? "border-foreground" : ""} ${isOpen && isSquare ? "border-2 p-0.5" : ""} ${isBlinking ? "animate-added" : ""}`}
+      className={`flex items-center justify-center overflow-hidden rounded-md border bg-canvas outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 ${isWide ? "aspect-16/10 w-full" : "size-8 pointer-coarse:size-touch"} ${isOpen && !isWide ? "border-2 border-foreground p-0.5" : ""} ${isBlinking ? "animate-added" : ""}`}
     >
       {thumbnailUrl ? (
         <img
@@ -116,7 +115,7 @@ export function SnapshotItem({
   return (
     <li
       {...handlers}
-      className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-1.5" : isSquare ? "" : "p-1"} ${isOpen ? "bg-selected" : ""}`}
+      className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-1.5" : ""} ${isOpen ? "bg-selected" : ""}`}
     >
       <WithTooltip label={time} side="right" isNamed={isWide}>
         {button}
