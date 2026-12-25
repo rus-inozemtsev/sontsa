@@ -6,7 +6,7 @@ import type { ArrowShape, Box, Point, Size } from "@/editor/shapes";
 import { LINE_HEIGHT, measureText } from "@/editor/textSize";
 
 /** Opacity of the plate under a label. */
-export const PLATE_OPACITY = 0.85;
+export const PLATE_OPACITY = 0.7;
 
 /** Font size of a label relative to the outline width of its arrow. */
 const FONT_RATIO = 6;
