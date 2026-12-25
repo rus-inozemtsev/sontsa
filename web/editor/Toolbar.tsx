@@ -3,12 +3,19 @@
  * @see https://lucide.dev/guide/packages/lucide-react
  * @see https://react.dev/reference/react/useEffectEvent
  * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
- * @see https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event
  */
-import { type Ref, useEffect, useEffectEvent, useRef } from "react";
+import {
+  type ReactNode,
+  type Ref,
+  useEffect,
+  useEffectEvent,
+  useRef,
+} from "react";
 import { Copy, Crop, Save } from "lucide-react";
-import { ActionButton } from "@/editor/ActionButton";
-import { BLACK, COLORS } from "@/editor/colors";
+import { ActionButton, OUTER_ICON_CLASS } from "@/editor/ActionButton";
+import { ColorPicker } from "@/editor/ColorPicker";
+import { ColorSwatches } from "@/editor/ColorSwatches";
+import { COLORS } from "@/editor/colors";
 import { Button } from "@/editor/components/ui/button";
 import { getHost, type ShareApp } from "@/editor/host";
 import { IS_MAC, isCommandHeld } from "@/editor/platform";
@@ -23,17 +30,12 @@ import { useTranslator } from "@/editor/translator";
 /** Label of the modifier key that activates tools. */
 const TOOL_MODIFIER = IS_MAC ? "⌃" : "Ctrl+";
 
-/** Label of the modifier key that activates colors. */
-const COLOR_MODIFIER = IS_MAC ? "⌥" : "Alt+";
-
 /** Longest time between two presses of a double press, in milliseconds. */
 const DOUBLE_PRESS_INTERVAL = 500;
 
 /** Renders a line between two groups of buttons. */
-function Divider() {
-  return (
-    <div aria-hidden="true" className="h-8 w-px bg-line @max-4xl:hidden" />
-  );
+function Divider({ className }: { className: string }) {
+  return <div aria-hidden="true" className={`h-8 w-px bg-line ${className}`} />;
 }
 
 type ToolbarProps = {
@@ -49,6 +51,8 @@ type ToolbarProps = {
   onSave: () => void;
   onCopy: () => Promise<void>;
   onShare: (app?: ShareApp) => Promise<void>;
+  /** Last button of the toolbar. */
+  children?: ReactNode;
 };
 
 /**
@@ -59,7 +63,7 @@ type ToolbarProps = {
  * - shows a button that crops an image
  * - shows a button for each color and highlights the active one
  * - shows buttons that save, copy and share the picture, without captions if there is little space
- * - keeps the focus in the text field when a color is pressed with the mouse
+ * - above the panel — stays in one row and puts the colors into a palette if there is little space
  * - activates tools and colors, crops an image, saves and shares the picture with keyboard shortcuts
  */
 export function Toolbar({
@@ -75,6 +79,7 @@ export function Toolbar({
   onSave,
   onCopy,
   onShare,
+  children,
 }: ToolbarProps) {
   const { t } = useTranslator();
   const saveButtonRef = useRef<HTMLButtonElement>(null);
@@ -157,7 +162,8 @@ export function Toolbar({
     return () => window.removeEventListener("keydown", listener);
   }, []);
 
-  const { HeaderLink } = getHost().components;
+  const { components, hasOuterToolbar: isOuter } = getHost();
+  const { HeaderLink } = components;
 
   /** Tells whether a tool is active: the crop replaces the drawing tools. */
   const isActive = (tool: Tool) => tool === activeTool && !isCropping;
@@ -165,18 +171,19 @@ export function Toolbar({
   return (
     <header
       data-tauri-drag-region={IS_MAC || undefined}
-      className="flex shrink-0 items-start gap-3 border-b px-3 pt-2 pb-2 @max-lg:flex-col-reverse"
+      data-outer={isOuter || undefined}
+      className={`group/toolbar flex shrink-0 items-start gap-3 pb-2 ${isOuter ? (IS_MAC ? "pt-1" : "pt-2") : "border-b px-3 pt-2 @max-lg:flex-col-reverse"}`}
     >
       <div
         data-tauri-drag-region={IS_MAC || undefined}
         role="toolbar"
         aria-label={t("Drawing tools")}
-        className="flex min-w-0 items-start flex-wrap gap-x-3 gap-y-2"
+        className={`flex min-w-0 items-start gap-x-3 ${isOuter ? "" : "flex-wrap gap-y-2"}`}
       >
         <div
           role="group"
           aria-label={t("Tool")}
-          className="flex gap-1 @max-lg:flex-wrap"
+          className={`flex gap-1 ${isOuter ? "" : "@max-lg:flex-wrap"}`}
         >
           {TOOLS.map(({ tool, label, Icon }, index) => (
             <WithCaption key={tool} caption={`${TOOL_MODIFIER}${index + 1}`}>
@@ -207,31 +214,19 @@ export function Toolbar({
             </Button>
           </WithCaption>
         </div>
-        <Divider />
-        <div
-          role="group"
-          aria-label={t("Color")}
-          className="flex gap-1 @max-lg:flex-wrap"
-        >
-          {COLORS.map(({ value, label }, index) => (
-            <WithCaption key={value} caption={`${COLOR_MODIFIER}${index + 1}`}>
-              <button
-                type="button"
-                title={t(label)}
-                aria-label={t(label)}
-                aria-pressed={value === color}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => onColorChange(value)}
-                className="group flex size-8 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:size-touch"
-              >
-                <span
-                  className={`size-6 rounded-full border border-foreground/25 outline-offset-2 outline-foreground group-aria-pressed:outline-2 ${value === BLACK ? "dark:border-field" : ""}`}
-                  style={{ backgroundColor: value }}
-                />
-              </button>
-            </WithCaption>
-          ))}
-        </div>
+        <Divider
+          className={isOuter ? "@max-toolbar:hidden" : "@max-4xl:hidden"}
+        />
+        <ColorSwatches
+          color={color}
+          onChange={onColorChange}
+          className={`flex gap-1 ${isOuter ? "@max-toolbar:hidden" : "@max-lg:flex-wrap"}`}
+        />
+        {isOuter && (
+          <div className="@toolbar:hidden">
+            <ColorPicker color={color} onChange={onColorChange} />
+          </div>
+        )}
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1">
         {HeaderLink && <HeaderLink />}
@@ -241,6 +236,7 @@ export function Toolbar({
           title={`${t("Save as PNG")} ${SAVE_KEYS}`}
           aria-label={t("Save as PNG")}
           disabled={!canExport}
+          className={OUTER_ICON_CLASS}
           onClick={onSave}
         >
           <Save />
@@ -259,6 +255,7 @@ export function Toolbar({
           disabled={!canExport}
           onShare={onShare}
         />
+        {children}
       </div>
     </header>
   );

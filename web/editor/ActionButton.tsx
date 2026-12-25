@@ -18,6 +18,10 @@ const DONE_DURATION = 2000;
 /** Time after which the menu closes when the pointer leaves it, in milliseconds. */
 const MENU_CLOSE_DELAY = 150;
 
+/** Styles of a button that becomes square without its caption in the toolbar above the panel. */
+export const OUTER_ICON_CLASS =
+  "@max-5xl:group-data-outer/toolbar:w-control @max-5xl:group-data-outer/toolbar:p-0";
+
 /** Asynchronous action and the caption that shows its result. */
 type Action = { doneCaption: Text; run: () => Promise<void> };
 
@@ -102,7 +106,7 @@ export function ActionButton({
       title={menu.length > 0 ? undefined : label}
       aria-label={label}
       disabled={disabled || isRunning}
-      className={isCompact ? "size-touch [&_svg]:size-5" : ""}
+      className={isCompact ? "size-touch [&_svg]:size-5" : OUTER_ICON_CLASS}
       onClick={handleClick}
     >
       {icon}

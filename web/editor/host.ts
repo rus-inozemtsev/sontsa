@@ -64,8 +64,15 @@ export type ShareApp = {
   share: (picture: Promise<ArrayBuffer>) => Promise<SharedLink | null>;
 };
 
+/** Properties of the button that shows and hides the chat. */
+export type ChatToggleProps = { isOpen: boolean; onToggle: () => void };
+
 /** Properties of the chat next to the canvas. */
 export type ChatPanelProps = {
+  isOpen: boolean;
+  /** Receives whether there is a chat that can be shown. */
+  onAvailabilityChange: (isAvailable: boolean) => void;
+  onOpen: () => void;
   shapes: Shape[];
   getCanvas: () => Promise<CanvasUpdate>;
   actions: CanvasActions;
@@ -84,6 +91,8 @@ type HostComponents = {
   /** Content of the empty canvas. */
   EmptyCanvas: ComponentType;
   Chat: ComponentType<ChatPanelProps> | null;
+  /** Last button of the toolbar. */
+  ChatToggle: ComponentType<ChatToggleProps> | null;
 };
 
 /** Receives the address of a new picture and its number of pixels per screen point if it is known. */
@@ -92,6 +101,8 @@ export type PictureListener = (url: string, scale?: number) => Promise<void>;
 /** Environment of the editor: the desktop app or the browser. */
 export type Host = {
   components: HostComponents;
+  /** Tells whether the toolbar lies on the background of the window above the panel and the compact list is one column of buttons. */
+  hasOuterToolbar: boolean;
   storage: SnapshotStorage;
   /** Address of the site with the API, empty if the editor is on the same site. */
   apiOrigin: string;

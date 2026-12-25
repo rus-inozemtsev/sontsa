@@ -61,7 +61,7 @@ export function SnapshotPanel({
   onAdd,
   onDelete,
 }: SnapshotPanelProps) {
-  const { components, newKeys, getStorageHint } = getHost();
+  const { components, newKeys, getStorageHint, hasOuterToolbar } = getHost();
   const translator = useTranslator();
   const { t } = translator;
   const { WindowHeader, PictureActions, Menu } = components;
@@ -233,7 +233,7 @@ export function SnapshotPanel({
           onKeyDown={handleKeyDown}
         >
           <header
-            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col"}`}
+            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : hasOuterToolbar ? "flex-col gap-2" : "pointer-coarse:flex-col"}`}
           >
             <Button
               variant="quiet"
@@ -263,7 +263,7 @@ export function SnapshotPanel({
           {PictureActions && <PictureActions isWide={isWide} />}
           <div
             ref={listRef}
-            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "gap-3 pt-1"}`}
+            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : hasOuterToolbar ? "" : "gap-3 pt-1"}`}
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">
@@ -278,7 +278,9 @@ export function SnapshotPanel({
                       {title}
                     </h3>
                   )}
-                  <ul className="flex flex-col gap-1">
+                  <ul
+                    className={`flex flex-col ${!isWide && hasOuterToolbar ? "" : "gap-1"}`}
+                  >
                     {snapshots.map((snapshot) => (
                       <SnapshotItem
                         key={snapshot.id}

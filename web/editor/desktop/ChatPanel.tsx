@@ -1,15 +1,22 @@
 /**
  * @see https://react.dev/reference/react-dom/components/textarea
- * @see https://react.dev/reference/react/useEffect
+ * @see https://react.dev/reference/react/useEffectEvent
+ * @see https://react.dev/reference/react-dom/flushSync
  * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus
  * @see https://react.dev/reference/react-dom/components/common#handling-focus-events
  * @see https://ui.shadcn.com/docs/components/button
  * @see https://lucide.dev/guide/packages/lucide-react
  */
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
+import { flushSync } from "react-dom";
 import { ArrowUp, LoaderCircle, SquarePen } from "lucide-react";
-import type { CanvasActions } from "@/editor/canvasTools";
-import { getHost } from "@/editor/host";
+import { type ChatPanelProps, getHost } from "@/editor/host";
 import type { CanvasUpdate } from "@/editor/chat";
 import { ChatAnswer } from "@/editor/desktop/ChatAnswer";
 import { ChatInstallHint } from "@/editor/desktop/ChatInstallHint";
@@ -21,32 +28,43 @@ import { CHAT_KEYS } from "@/editor/desktop/shortcuts";
 import { useChat } from "@/editor/desktop/useChat";
 import { getHistoryAction } from "@/editor/useHistory";
 
-type ChatPanelProps = {
-  shapes: Shape[];
-  getCanvas: () => Promise<CanvasUpdate>;
-  actions: CanvasActions;
-};
-
 /**
  * Renders the chat with Claude next to the canvas.
  *
  * - if Claude Code is not installed — renders the hint about it instead
+ * - keeps the conversation while the chat is hidden
  * - if the user is not signed in — shows a button that starts the sign-in
  * - sends the canvas with a message if it has changed since the last sent picture
  * - sends the message with Enter and shows the answer while it is being written
- * - Command or Control with J — moves the focus to the message, or to the sign-in button
+ * - Command or Control with J — opens the chat and moves the focus to the message, or to the sign-in button
  * - Escape — returns the focus to the canvas
  * - keeps the keyboard events away from the shortcuts of the editor, except for undo and redo
  */
-export function ChatPanel({ shapes, getCanvas, actions }: ChatPanelProps) {
+export function ChatPanel({
+  isOpen,
+  onAvailabilityChange,
+  onOpen,
+  shapes,
+  getCanvas,
+  actions,
+}: ChatPanelProps) {
   const chat = useChat(actions);
   const panelRef = useRef<HTMLElement>(null);
   const [text, setText] = useState("");
   const [sentShapes, setSentShapes] = useState<Shape[] | null>(null);
   const [isPreparing, setIsPreparing] = useState(false);
 
+  const isAvailable =
+    chat.access !== "unknown" && chat.access !== "not-installed";
+
+  const reportAvailability = useEffectEvent(onAvailabilityChange);
+
   useEffect(() => {
-    function handleKeyDown(event: globalThis.KeyboardEvent) {
+    reportAvailability(isAvailable);
+  }, [isAvailable]);
+
+  const handleGlobalKeyDown = useEffectEvent(
+    (event: globalThis.KeyboardEvent) => {
       const panel = panelRef.current;
       if (
         !panel ||
@@ -58,13 +76,19 @@ export function ChatPanel({ shapes, getCanvas, actions }: ChatPanelProps) {
         return;
       }
       event.preventDefault();
+      flushSync(onOpen);
       const control =
         panel.querySelector("textarea") ??
         panel.querySelector<HTMLElement>("button:enabled");
       control?.focus();
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    },
+  );
+
+  useEffect(() => {
+    const listener = (event: globalThis.KeyboardEvent) =>
+      handleGlobalKeyDown(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
   }, []);
 
   if (chat.access === "unknown") {
@@ -141,7 +165,7 @@ export function ChatPanel({ shapes, getCanvas, actions }: ChatPanelProps) {
     <aside
       ref={panelRef}
       aria-label="Chat"
-      className="flex w-sidebar shrink-0 flex-col border-l text-sm"
+      className={`w-sidebar shrink-0 flex-col border-l text-sm ${isOpen ? "flex" : "hidden"}`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing) {
           (document.activeElement as HTMLElement | null)?.blur();

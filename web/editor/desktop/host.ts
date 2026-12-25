@@ -11,6 +11,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { getAccessToken } from "@/editor/desktop/account";
 import { AccountMenu } from "@/editor/desktop/AccountMenu";
 import { ChatPanel } from "@/editor/desktop/ChatPanel";
+import { ChatToggle } from "@/editor/desktop/ChatToggle";
 import { EmptyCanvas } from "@/editor/desktop/EmptyCanvas";
 import { watchPictures } from "@/editor/desktop/pictures";
 import { getInstalledApps } from "@/editor/desktop/share";
@@ -29,7 +30,9 @@ export const desktopHost: Host = {
     Menu: AccountMenu,
     EmptyCanvas,
     Chat: ChatPanel,
+    ChatToggle,
   },
+  hasOuterToolbar: true,
   storage: fileStorage,
   apiOrigin: "https://sontsa.plotno.by",
   getAccessToken,

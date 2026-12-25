@@ -53,12 +53,16 @@ export function getGlobalHints(
   });
 }
 
-/** Label of the shortcut that moves the focus to the chat. */
+/** Label of the shortcut that shows and hides the chat. */
+export const CHAT_TOGGLE_KEYS = byPlatform("⌥⌘B", "Ctrl+Alt+B");
+
+/** Label of the shortcut that opens the chat and moves the focus to it. */
 export const CHAT_KEYS = byPlatform("⌘J", "Ctrl+J");
 
 /** Shortcuts inside the window that only the app has. */
 export const WINDOW_SHORTCUTS: ShortcutHint[] = [
   { keys: CHAT_KEYS, action: "Go to the chat" },
+  { keys: CHAT_TOGGLE_KEYS, action: "Show or hide the chat" },
   { keys: byPlatform("⌘U", "Ctrl+U"), action: "Install or find an update" },
   {
     keys: byPlatform("⌥⌘U", "Ctrl+Alt+U"),

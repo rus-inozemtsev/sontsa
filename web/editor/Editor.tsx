@@ -1,7 +1,7 @@
 /**
- * @see https://react.dev/reference/react/hooks
+ * @see https://react.dev/reference/react/useEffectEvent
  */
-import { useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { Button } from "@/editor/components/ui/button";
 import { CropBar } from "@/editor/CropBar";
 import { EditorCanvas } from "@/editor/EditorCanvas";
@@ -11,22 +11,29 @@ import { SnapshotPanel } from "@/editor/SnapshotPanel";
 import { Toolbar } from "@/editor/Toolbar";
 import { TouchActions } from "@/editor/TouchActions";
 import { useTranslator } from "@/editor/translator";
+import { useChatVisibility } from "@/editor/useChatVisibility";
 import { useEditor } from "@/editor/useEditor";
 import { useSidebar } from "@/editor/useSidebar";
+
+/** Styles of the panel with a frame. */
+const PANEL_CLASS = "overflow-hidden rounded-panel border bg-panel";
 
 /**
  * Renders the editor for a computer.
  *
  * - shows the list of the pictures, the toolbar, the canvas and the chat
+ * - shows the whole picture again when the chat appears or disappears
  * - shows the scale and the buttons of the crop over the canvas
  */
 export function Editor() {
   const { t } = useTranslator();
-  const { Chat, EmptyCanvas } = getHost().components;
+  const { components, hasOuterToolbar } = getHost();
+  const { Chat, ChatToggle, EmptyCanvas } = components;
   const canvasRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const copyButtonRef = useRef<HTMLButtonElement>(null);
   const sidebar = useSidebar();
+  const chatPanel = useChatVisibility();
   const editor = useEditor({
     canvasRef,
     svgRef,
@@ -35,6 +42,17 @@ export function Editor() {
   });
   const { shapes, scene, view, crop, pictures, chat, history } = editor;
   const { cropDraft } = crop;
+  const isChatShown = chatPanel.isAvailable && chatPanel.isOpen;
+  const shownChatRef = useRef(isChatShown);
+
+  const showAll = useEffectEvent(editor.canvas.showAll);
+
+  useEffect(() => {
+    if (shownChatRef.current !== isChatShown) {
+      shownChatRef.current = isChatShown;
+      showAll();
+    }
+  }, [isChatShown]);
 
   return (
     <div className="relative flex h-full">
@@ -47,7 +65,9 @@ export function Editor() {
         onAdd={pictures.addSnapshot}
         onDelete={pictures.closeDeleted}
       />
-      <main className="@container my-2 mr-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-panel border bg-panel">
+      <main
+        className={`@container mr-2 mb-2 flex min-w-0 flex-1 flex-col ${hasOuterToolbar ? "" : `mt-2 ${PANEL_CLASS}`}`}
+      >
         <Toolbar
           copyButtonRef={copyButtonRef}
           tool={editor.tool}
@@ -61,8 +81,14 @@ export function Editor() {
           onSave={() => savePicture(shapes)}
           onCopy={() => copyPicture(shapes)}
           onShare={(app) => shareScene(scene, shapes, app)}
-        />
-        <div className="relative flex min-h-0 flex-1">
+        >
+          {ChatToggle && chatPanel.isAvailable && (
+            <ChatToggle isOpen={chatPanel.isOpen} onToggle={chatPanel.toggle} />
+          )}
+        </Toolbar>
+        <div
+          className={`relative flex min-h-0 flex-1 ${hasOuterToolbar ? PANEL_CLASS : ""}`}
+        >
           <EditorCanvas
             canvasRef={canvasRef}
             svgRef={svgRef}
@@ -105,6 +131,9 @@ export function Editor() {
           </EditorCanvas>
           {Chat && (
             <Chat
+              isOpen={chatPanel.isOpen}
+              onAvailabilityChange={chatPanel.setIsAvailable}
+              onOpen={chatPanel.open}
               shapes={shapes}
               getCanvas={chat.getCanvas}
               actions={chat.actions}
