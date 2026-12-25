@@ -9,7 +9,12 @@ import { Menu } from "@base-ui/react/menu";
 import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ChevronsUpDown } from "lucide-react";
-import { signIn, signOut, useAccount } from "@/editor/desktop/account";
+import {
+  openAccountPage,
+  signIn,
+  signOut,
+  useAccount,
+} from "@/editor/desktop/account";
 import { getHost } from "@/editor/host";
 import { useSettings } from "@/editor/desktop/settings";
 import {
@@ -39,6 +44,7 @@ const SETTINGS_EVENT = "settings-requested";
  * Renders the avatar of the user that opens the menu of the profile.
  *
  * - wide form — shows the name next to the avatar
+ * - signed in — offers to open the page of the account
  * - signed out — shows an empty avatar and offers to sign in
  * - opens the settings, also on a request from the menu bar, the list of keys and the documentation
  * - keeps the keyboard events of the menu away from the editor
@@ -88,7 +94,7 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
       aria-label={`Profile: ${title}`}
       className={`flex shrink-0 items-center text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "h-11 gap-2.5 rounded-control px-2" : "size-8 justify-center rounded-full pointer-coarse:size-touch"}`}
     >
-      <Avatar name={name} />
+      <Avatar name={name} picture={account?.picture} />
       {isWide && (
         <>
           <span className="min-w-0 truncate">{title}</span>
@@ -116,9 +122,23 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
               className="ui-menu w-56 outline-none"
             >
               {account ? (
-                <p className="truncate px-3 pt-1 pb-2 text-xs text-muted">
-                  {account.email}
-                </p>
+                <>
+                  <p className="truncate px-3 pt-1 pb-2 text-xs text-muted">
+                    {account.email}
+                  </p>
+                  <MenuItem
+                    onClick={() =>
+                      openAccountPage().catch((error) =>
+                        getHost().showError(
+                          error,
+                          "Failed to open the page of the account",
+                        ),
+                      )
+                    }
+                  >
+                    Account
+                  </MenuItem>
+                </>
               ) : (
                 <>
                   <MenuItem onClick={handleSignIn}>

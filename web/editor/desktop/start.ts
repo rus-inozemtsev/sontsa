@@ -4,7 +4,7 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { watchAppearance } from "@/editor/appearance";
 import { loadCanvasFont } from "@/editor/canvasFont";
-import { loadAccount } from "@/editor/desktop/account";
+import { watchAccount } from "@/editor/desktop/account";
 import { desktopHost } from "@/editor/desktop/host";
 import { loadSettings } from "@/editor/desktop/settings";
 import { watchUpdates } from "@/editor/desktop/updates";
@@ -35,7 +35,7 @@ export function startDesktop() {
   loadSettings().catch((error) =>
     console.error("Failed to load the settings:", error),
   );
-  loadAccount().catch((error) =>
+  watchAccount().catch((error) =>
     console.error("Failed to load the account:", error),
   );
   loadCanvasFont();
