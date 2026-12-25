@@ -12,7 +12,7 @@ import {
   useEffectEvent,
   useRef,
 } from "react";
-import { Copy, Crop, Ellipsis, Plus, Save } from "lucide-react";
+import { Copy, Crop, Plus, Save } from "lucide-react";
 import { ActionButton, CAPTION_CLASS, ICON_CLASS } from "@/editor/ActionButton";
 import { ColorPicker } from "@/editor/ColorPicker";
 import { ColorSwatches } from "@/editor/ColorSwatches";
@@ -72,7 +72,6 @@ type ToolbarProps = {
  * - shows buttons that save, copy and share the picture, without captions if there is little space
  * - starts an empty canvas
  * - stays in one row, puts the colors into a palette and removes the gaps if there is little space
- * - in a narrow window on a touch screen — puts all actions except sharing into a menu
  * - activates tools and colors, crops an image, saves and shares the picture with keyboard shortcuts
  */
 export function Toolbar({
@@ -248,72 +247,44 @@ export function Toolbar({
         className="@container/actions flex flex-1 items-center justify-end gap-1 @max-2xl:gap-0 pointer-coarse:@max-3xl:gap-0"
       >
         {HeaderLink && <HeaderLink />}
-        <div className="contents pointer-coarse:@max-2xl/editor:hidden">
-          <WithTooltip label={t("New canvas")} keys={newKeys}>
-            <Button
-              variant="quiet"
-              aria-label={t("New canvas")}
-              disabled={!canCreate}
-              className={ICON_CLASS}
-              onClick={onCreate}
-            >
-              <Plus />
-              <span data-caption className={CAPTION_CLASS}>
-                {t("New canvas")}
-              </span>
-            </Button>
-          </WithTooltip>
-          <WithTooltip label={t("Save as PNG")} keys={SAVE_KEYS}>
-            <Button
-              ref={saveButtonRef}
-              variant="quiet"
-              aria-label={t("Save as PNG")}
-              disabled={!canExport}
-              className={ICON_CLASS}
-              onClick={onSave}
-            >
-              <Save />
-              <span data-caption className={CAPTION_CLASS}>
-                {t("Save")}
-              </span>
-            </Button>
-          </WithTooltip>
-          <ActionButton
-            ref={copyButtonRef}
-            caption={t("Copy")}
-            label={t("Copy the picture")}
-            keys={COPY_KEYS}
-            Icon={Copy}
+        <WithTooltip label={t("New canvas")} keys={newKeys}>
+          <Button
+            variant="quiet"
+            aria-label={t("New canvas")}
+            disabled={!canCreate}
+            className={ICON_CLASS}
+            onClick={onCreate}
+          >
+            <Plus />
+            <span data-caption className={CAPTION_CLASS}>
+              {t("New canvas")}
+            </span>
+          </Button>
+        </WithTooltip>
+        <WithTooltip label={t("Save as PNG")} keys={SAVE_KEYS}>
+          <Button
+            ref={saveButtonRef}
+            variant="quiet"
+            aria-label={t("Save as PNG")}
             disabled={!canExport}
-            action={{ doneCaption: "Copied", run: onCopy }}
-          />
-        </div>
-        <div className="hidden pointer-coarse:@max-2xl/editor:block">
-          <ActionButton
-            caption={t("More")}
-            label={t("More")}
-            Icon={Ellipsis}
-            disabled={!canCreate && !canExport}
-            menu={[
-              {
-                name: t("New canvas"),
-                disabled: !canCreate,
-                run: async () => onCreate(),
-              },
-              {
-                name: t("Save"),
-                disabled: !canExport,
-                run: async () => onSave(),
-              },
-              {
-                name: t("Copy"),
-                disabled: !canExport,
-                doneCaption: "Copied",
-                run: onCopy,
-              },
-            ]}
-          />
-        </div>
+            className={ICON_CLASS}
+            onClick={onSave}
+          >
+            <Save />
+            <span data-caption className={CAPTION_CLASS}>
+              {t("Save")}
+            </span>
+          </Button>
+        </WithTooltip>
+        <ActionButton
+          ref={copyButtonRef}
+          caption={t("Copy")}
+          label={t("Copy the picture")}
+          keys={COPY_KEYS}
+          Icon={Copy}
+          disabled={!canExport}
+          action={{ doneCaption: "Copied", run: onCopy }}
+        />
         <ShareButton
           ref={shareButtonRef}
           disabled={!canExport}

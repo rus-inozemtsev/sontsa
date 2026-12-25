@@ -55,7 +55,6 @@ export const be: Record<Text, string> = {
   "Recent pictures": "Нядаўнія малюнкі",
   "Make the panel compact": "Звузіць панэль",
   "Make the panel wide": "Пашырыць панэль",
-  More: "Яшчэ",
   "New canvas": "Новае палатно",
   "Your pictures are kept here, in this browser only":
     "Вашы малюнкі захоўваюцца тут, толькі ў гэтым браўзеры",

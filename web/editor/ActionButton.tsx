@@ -29,8 +29,8 @@ export const ICON_CLASS =
 export const CAPTION_CLASS =
   "@max-6xl/editor:hidden @max-2xl/actions:group-data-long/toolbar:hidden";
 
-/** Asynchronous action and the caption that shows its result. Without the caption the result is not shown. */
-type Action = { doneCaption?: Text; run: () => Promise<void> };
+/** Asynchronous action and the caption that shows its result. */
+type Action = { doneCaption: Text; run: () => Promise<void> };
 
 type ActionButtonProps = {
   ref?: Ref<HTMLButtonElement>;
@@ -42,9 +42,8 @@ type ActionButtonProps = {
   disabled: boolean;
   /** Hides the caption, so that only the icon shows the result. */
   isCompact?: boolean;
-  /** Main action. Without it a press opens the menu. */
-  action?: Action;
-  menu?: (Action & { name: string; keys?: string; disabled?: boolean })[];
+  action: Action;
+  menu?: (Action & { name: string; keys?: string })[];
 };
 
 /**
@@ -53,7 +52,7 @@ type ActionButtonProps = {
  * - runs the action and shows its progress
  * - if the action succeeds — shows the result for a limited time
  * - if the action fails — shows a message with the error
- * - if there is a menu — opens it on hover or with the arrow keys, on a touch screen or without a main action — with a press
+ * - if there is a menu — opens it on hover or with the arrow keys, on a touch screen — with a press instead of the action
  */
 export function ActionButton({
   ref,
@@ -86,7 +85,7 @@ export function ActionButton({
     setIsRunning(true);
     try {
       await selected.run();
-      setDoneCaption(selected.doneCaption ?? null);
+      setDoneCaption(selected.doneCaption);
     } catch (error) {
       await showError(error instanceof Error ? error.message : error);
     } finally {
@@ -94,14 +93,12 @@ export function ActionButton({
     }
   }
 
-  /** Runs the main action. Opens the menu on a touch screen or if there is no main action. */
+  /** Runs the main action or opens the menu on a touch screen. */
   function handleClick() {
-    const isMenuFirst =
-      menu.length > 0 && matchMedia("(pointer: coarse)").matches;
-    if (action && !isMenuFirst) {
-      run(action);
-    } else {
+    if (menu.length > 0 && matchMedia("(pointer: coarse)").matches) {
       setIsMenuOpen(!isMenuOpen);
+    } else {
+      run(action);
     }
   }
 
@@ -161,9 +158,8 @@ export function ActionButton({
             {menu.map((item) => (
               <Menu.Item
                 key={item.name}
-                disabled={item.disabled}
                 onClick={() => run(item)}
-                className="ui-menu-item outline-none select-none data-disabled:opacity-50 data-highlighted:bg-hover"
+                className="ui-menu-item outline-none select-none data-highlighted:bg-hover"
               >
                 {item.name}
                 {item.keys && (
