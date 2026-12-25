@@ -21,6 +21,12 @@ export const getPasteShortcut = ({ t }: Translator): ShortcutHint => ({
 /** Label of the shortcut that saves the picture. */
 export const SAVE_KEYS = byPlatform("⌃S", "Ctrl+S");
 
+/** Label of the shortcut that copies the picture. */
+export const COPY_KEYS = byPlatform("⌘A ⌘C", "Ctrl+A Ctrl+C");
+
+/** Label of the shortcut that copies a link to the picture. */
+export const SHARE_KEYS = byPlatform("⇧⌘L", "Ctrl+Shift+L");
+
 /** Label of the shortcut that makes the panel with the pictures wide or compact. */
 export const PICTURES_KEYS = byPlatform("⌘B", "Ctrl+B");
 
@@ -46,11 +52,8 @@ export const getShortcutGroups = (
         getPasteShortcut(translator),
         ...picture,
         { keys: SAVE_KEYS, action: t("Save as PNG") },
-        {
-          keys: byPlatform("⌘A ⌘C", "Ctrl+A Ctrl+C"),
-          action: t("Copy the picture"),
-        },
-        { keys: byPlatform("⇧⌘L", "Ctrl+Shift+L"), action: t("Copy a link") },
+        { keys: COPY_KEYS, action: t("Copy the picture") },
+        { keys: SHARE_KEYS, action: t("Copy a link") },
       ],
     },
     {

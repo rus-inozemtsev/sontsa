@@ -1,7 +1,7 @@
 /**
  * @see https://base-ui.com/react/components/tooltip
  * @see https://react.dev/reference/react/cloneElement
- * @see https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Element/getClientRects
  */
 import { cloneElement, type ReactElement } from "react";
 import { Tooltip } from "@base-ui/react/tooltip";
@@ -19,38 +19,49 @@ type WithTooltipProps = {
   keys?: string;
   /** Edge of the button next to which the tooltip appears. */
   side?: "bottom" | "right";
-  children: ReactElement<{ title?: string }>;
+  /** Turns the tooltip off, because the button shows its name. */
+  isNamed?: boolean;
+  children: ReactElement<{ title?: string; disabled?: boolean }>;
 };
 
 /**
  * Names a button that shows only an icon.
  *
- * - toolbar inside the panel — uses the tooltip of the system
+ * - toolbar inside the panel or a disabled button — uses the tooltip of the system
  * - toolbar above the panel — shows the name and the key of the button after a delay, and at once when the keyboard moves the focus to it
  * - keeps the tooltip closed while the button shows its caption
+ * - Escape — closes the tooltip and reaches the editor
  */
 export function WithTooltip({
   label,
   keys,
   side = "bottom",
+  isNamed = false,
   children,
 }: WithTooltipProps) {
+  const title = keys ? `${label} ${keys}` : label;
   if (!getHost().hasOuterToolbar) {
-    return cloneElement(children, {
-      title: keys ? `${label} ${keys}` : label,
-    });
+    return cloneElement(children, { title: isNamed ? undefined : title });
   }
+  const isDisabled = children.props.disabled === true;
   return (
     <Tooltip.Root
+      disabled={isNamed || isDisabled}
       disableHoverablePopup
       onOpenChange={(isOpen, details) => {
         const caption = details.trigger?.querySelector("[data-caption]");
-        if (isOpen && caption?.checkVisibility()) {
+        if (isOpen && caption && caption.getClientRects().length > 0) {
           details.cancel();
+        }
+        if (details.reason === "escape-key") {
+          details.allowPropagation();
         }
       }}
     >
-      <Tooltip.Trigger delay={DELAY} render={children} />
+      <Tooltip.Trigger
+        delay={DELAY}
+        render={isDisabled ? cloneElement(children, { title }) : children}
+      />
       <Tooltip.Portal>
         <Tooltip.Positioner
           side={side}

@@ -101,18 +101,14 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
   return (
     <>
       <Menu.Root modal={false}>
-        {isWide ? (
-          trigger
-        ) : (
-          <WithTooltip label={title} side="right">
-            {trigger}
-          </WithTooltip>
-        )}
+        <WithTooltip label={title} side="right" isNamed={isWide}>
+          {trigger}
+        </WithTooltip>
         <Menu.Portal>
           <Menu.Positioner
             side={isWide ? "top" : "right"}
             align={isWide ? "start" : "end"}
-            sideOffset={6}
+            sideOffset={isWide ? 4 : 8}
             className="z-20"
           >
             <Menu.Popup

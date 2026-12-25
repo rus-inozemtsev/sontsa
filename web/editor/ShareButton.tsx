@@ -6,6 +6,7 @@ import { type Ref, useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 import { ActionButton } from "@/editor/ActionButton";
 import { getHost, type ShareApp } from "@/editor/host";
+import { SHARE_KEYS } from "@/editor/shortcuts";
 import { useTranslator } from "@/editor/translator";
 
 type ShareButtonProps = {
@@ -54,12 +55,20 @@ export function ShareButton({
       isCompact={isCompact}
       caption={t("Share")}
       label={t("Upload the picture and copy the link")}
+      keys={SHARE_KEYS}
       Icon={Share2}
       disabled={disabled}
       action={copyLink}
       menu={
         appItems.length > 0
-          ? [{ name: t("Copy link"), ...copyLink }, ...appItems]
+          ? [
+              {
+                name: t("Copy link"),
+                keys: getHost().hasOuterToolbar ? SHARE_KEYS : undefined,
+                ...copyLink,
+              },
+              ...appItems,
+            ]
           : []
       }
     />

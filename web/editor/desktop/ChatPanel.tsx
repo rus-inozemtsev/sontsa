@@ -34,6 +34,7 @@ import { WithTooltip } from "@/editor/WithTooltip";
  * Renders the chat with Claude next to the canvas.
  *
  * - if Claude Code is not installed — renders the hint about it instead
+ * - covers the canvas in a narrow window
  * - keeps the conversation and releases the focus when the chat is hidden
  * - if the user is not signed in — shows a button that starts the sign-in
  * - sends the canvas with a message if it has changed since the last sent picture
@@ -178,7 +179,7 @@ export function ChatPanel({
     <aside
       ref={panelRef}
       aria-label="Chat"
-      className={`w-sidebar shrink-0 flex-col border-l text-sm ${isOpen ? "flex" : "hidden"}`}
+      className={`w-sidebar shrink-0 flex-col border-l text-sm max-md:absolute max-md:inset-0 max-md:z-10 max-md:w-full max-md:border-l-0 max-md:bg-surface ${isOpen ? "flex" : "hidden"}`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing) {
           (document.activeElement as HTMLElement | null)?.blur();
@@ -194,10 +195,8 @@ export function ChatPanel({
           <Button
             variant="quiet"
             size="icon"
-
             aria-label="New chat"
             disabled={chat.messages.length === 0}
-            focusableWhenDisabled
             onClick={handleReset}
           >
             <SquarePen />
@@ -259,11 +258,9 @@ export function ChatPanel({
                 <Button
                   variant="secondary"
                   size="icon"
-
                   aria-label="Send"
                   disabled={!canSend}
-                  focusableWhenDisabled
-                  className="aria-disabled:bg-selected aria-disabled:text-faint aria-disabled:opacity-100"
+                  className="disabled:bg-selected disabled:text-faint disabled:opacity-100"
                   onClick={handleSend}
                 >
                   <ArrowUp />

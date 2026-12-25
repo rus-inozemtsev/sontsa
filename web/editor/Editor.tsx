@@ -17,7 +17,7 @@ import { useEditor } from "@/editor/useEditor";
 import { useSidebar } from "@/editor/useSidebar";
 
 /** Styles of the panel with a frame. */
-const PANEL_CLASS = "overflow-hidden rounded-panel border bg-panel";
+const PANEL_CLASS = "isolate overflow-hidden rounded-panel border bg-panel";
 
 /**
  * Renders the editor for a computer.

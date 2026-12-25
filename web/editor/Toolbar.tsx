@@ -24,7 +24,7 @@ import { Button } from "@/editor/components/ui/button";
 import { getHost, type ShareApp } from "@/editor/host";
 import { IS_MAC, isCommandHeld } from "@/editor/platform";
 import { ShareButton } from "@/editor/ShareButton";
-import { SAVE_KEYS } from "@/editor/shortcuts";
+import { COPY_KEYS, SAVE_KEYS } from "@/editor/shortcuts";
 import { finishTextInput } from "@/editor/textInput";
 import { ToolHint } from "@/editor/ToolHint";
 import { TOOLS } from "@/editor/tools";
@@ -233,7 +233,6 @@ export function Toolbar({
               aria-label={t("Crop the image")}
               aria-pressed={isCropping}
               disabled={!canCrop}
-              focusableWhenDisabled={isOuter}
               onClick={onCrop}
             >
               <Crop />
@@ -264,7 +263,6 @@ export function Toolbar({
               variant="quiet"
               aria-label={t("New canvas")}
               disabled={!canCreate}
-              focusableWhenDisabled
               className={OUTER_ICON_CLASS}
               onClick={onCreate}
             >
@@ -281,7 +279,6 @@ export function Toolbar({
             variant="quiet"
             aria-label={t("Save as PNG")}
             disabled={!canExport}
-            focusableWhenDisabled={isOuter}
             className={OUTER_ICON_CLASS}
             onClick={onSave}
           >
@@ -295,6 +292,7 @@ export function Toolbar({
           ref={copyButtonRef}
           caption={t("Copy")}
           label={t("Copy the picture")}
+          keys={COPY_KEYS}
           Icon={Copy}
           disabled={!canExport}
           action={{ doneCaption: "Copied", run: onCopy }}

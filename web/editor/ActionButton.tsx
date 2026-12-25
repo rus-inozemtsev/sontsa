@@ -10,7 +10,7 @@ import { Menu } from "@base-ui/react/menu";
 import { Check, LoaderCircle, type LucideIcon } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
 import { showError } from "@/editor/error";
-import { getHost } from "@/editor/host";
+import { Key } from "@/editor/Key";
 import { type Text, useTranslator } from "@/editor/translator";
 import { WithTooltip } from "@/editor/WithTooltip";
 
@@ -35,12 +35,14 @@ type ActionButtonProps = {
   ref?: Ref<HTMLButtonElement>;
   caption: string;
   label: string;
+  /** Label of the shortcut that presses the button. */
+  keys?: string;
   Icon: LucideIcon;
   disabled: boolean;
   /** Hides the caption, so that only the icon shows the result. */
   isCompact?: boolean;
   action: Action;
-  menu?: (Action & { name: string })[];
+  menu?: (Action & { name: string; keys?: string })[];
 };
 
 /**
@@ -55,6 +57,7 @@ export function ActionButton({
   ref,
   caption,
   label,
+  keys,
   Icon,
   disabled,
   isCompact = false,
@@ -111,7 +114,6 @@ export function ActionButton({
       variant="quiet"
       aria-label={label}
       disabled={disabled || isRunning}
-      focusableWhenDisabled={getHost().hasOuterToolbar}
       className={isCompact ? "size-touch [&_svg]:size-5" : OUTER_ICON_CLASS}
       onClick={handleClick}
     >
@@ -127,7 +129,11 @@ export function ActionButton({
   );
 
   if (menu.length === 0) {
-    return <WithTooltip label={label}>{button}</WithTooltip>;
+    return (
+      <WithTooltip label={label} keys={keys}>
+        {button}
+      </WithTooltip>
+    );
   }
   return (
     <Menu.Root
@@ -155,6 +161,11 @@ export function ActionButton({
                 className="ui-menu-item outline-none select-none data-highlighted:bg-hover"
               >
                 {item.name}
+                {item.keys && (
+                  <span className="ml-auto pl-4">
+                    <Key>{item.keys}</Key>
+                  </span>
+                )}
               </Menu.Item>
             ))}
           </Menu.Popup>

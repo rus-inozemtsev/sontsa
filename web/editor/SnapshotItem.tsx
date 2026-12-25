@@ -41,7 +41,7 @@ type ItemButtonProps = {
 /** Renders a small button of a picture. The keyboard reaches its action through the picture. */
 function ItemButton({ title, isPressed, onClick, children }: ItemButtonProps) {
   return (
-    <WithTooltip label={title}>
+    <WithTooltip label={title} side="right">
       <Button
         variant="quiet"
         size="icon-small"
@@ -118,13 +118,9 @@ export function SnapshotItem({
       {...handlers}
       className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-1.5" : isSquare ? "" : "p-1"} ${isOpen ? "bg-selected" : ""}`}
     >
-      {isWide ? (
-        button
-      ) : (
-        <WithTooltip label={time} side="right">
-          {button}
-        </WithTooltip>
-      )}
+      <WithTooltip label={time} side="right" isNamed={isWide}>
+        {button}
+      </WithTooltip>
       {isWide && (
         <div className="flex min-h-7 items-center gap-0.5 pt-1 pl-1">
           <span className="mr-auto text-xs text-muted tabular-nums">
