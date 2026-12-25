@@ -56,7 +56,7 @@ export function WindowDialog({
     }
     event.preventDefault();
     event.stopPropagation();
-    if (!event.repeat && (isOpen || !document.querySelector("[role=dialog]"))) {
+    if (!event.repeat && (isOpen || !document.querySelector(".ui-dialog"))) {
       onOpenChange(!isOpen);
     }
   });

@@ -10,7 +10,7 @@ import { WithCaption } from "@/editor/WithCaption";
 export const COLOR_MODIFIER = IS_MAC ? "⌥" : "Alt+";
 
 /** Styles of a button with a color. */
-export const SWATCH_BUTTON_CLASS =
+const SWATCH_BUTTON_CLASS =
   "group flex size-8 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:size-touch";
 
 /** Renders the circle of a color. The circle is outlined inside a pressed button. */

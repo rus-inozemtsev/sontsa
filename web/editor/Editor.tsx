@@ -22,7 +22,7 @@ const PANEL_CLASS = "overflow-hidden rounded-panel border bg-panel";
  * Renders the editor for a computer.
  *
  * - shows the list of the pictures, the toolbar, the canvas and the chat
- * - shows the whole picture again when the chat appears or disappears
+ * - shows the whole picture again when the chat appears or disappears, except during a change of the shapes
  * - shows the scale and the buttons of the crop over the canvas
  */
 export function Editor() {
@@ -45,7 +45,11 @@ export function Editor() {
   const isChatShown = chatPanel.isAvailable && chatPanel.isOpen;
   const shownChatRef = useRef(isChatShown);
 
-  const showAll = useEffectEvent(editor.canvas.showAll);
+  const showAll = useEffectEvent(() => {
+    if (!editor.isChanging) {
+      editor.canvas.showAll();
+    }
+  });
 
   useEffect(() => {
     if (shownChatRef.current !== isChatShown) {

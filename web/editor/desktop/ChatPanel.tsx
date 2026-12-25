@@ -26,19 +26,20 @@ import { isCommandHeld } from "@/editor/platform";
 import type { Shape } from "@/editor/shapes";
 import { CHAT_KEYS } from "@/editor/desktop/shortcuts";
 import { useChat } from "@/editor/desktop/useChat";
+import { isChatToggleShortcut } from "@/editor/useChatVisibility";
 import { getHistoryAction } from "@/editor/useHistory";
 
 /**
  * Renders the chat with Claude next to the canvas.
  *
  * - if Claude Code is not installed — renders the hint about it instead
- * - keeps the conversation while the chat is hidden
+ * - keeps the conversation and releases the focus when the chat is hidden
  * - if the user is not signed in — shows a button that starts the sign-in
  * - sends the canvas with a message if it has changed since the last sent picture
  * - sends the message with Enter and shows the answer while it is being written
  * - Command or Control with J — opens the chat and moves the focus to the message, or to the sign-in button
  * - Escape — returns the focus to the canvas
- * - keeps the keyboard events away from the shortcuts of the editor, except for undo and redo
+ * - keeps the keyboard events away from the shortcuts of the editor, except for undo, redo and the shortcut of the chat
  */
 export function ChatPanel({
   isOpen,
@@ -62,6 +63,17 @@ export function ChatPanel({
   useEffect(() => {
     reportAvailability(isAvailable);
   }, [isAvailable]);
+
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (
+      !isOpen &&
+      focused instanceof HTMLElement &&
+      panelRef.current?.contains(focused)
+    ) {
+      focused.blur();
+    }
+  }, [isOpen]);
 
   const handleGlobalKeyDown = useEffectEvent(
     (event: globalThis.KeyboardEvent) => {
@@ -170,7 +182,7 @@ export function ChatPanel({
         if (event.key === "Escape" && !event.nativeEvent.isComposing) {
           (document.activeElement as HTMLElement | null)?.blur();
         }
-        if (!getHistoryAction(event)) {
+        if (!getHistoryAction(event) && !isChatToggleShortcut(event)) {
           event.stopPropagation();
         }
       }}
