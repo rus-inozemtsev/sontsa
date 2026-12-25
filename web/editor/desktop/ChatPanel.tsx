@@ -28,6 +28,7 @@ import { CHAT_KEYS } from "@/editor/desktop/shortcuts";
 import { useChat } from "@/editor/desktop/useChat";
 import { isChatToggleShortcut } from "@/editor/useChatVisibility";
 import { getHistoryAction } from "@/editor/useHistory";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /**
  * Renders the chat with Claude next to the canvas.
@@ -189,16 +190,19 @@ export function ChatPanel({
     >
       <header className="flex items-center justify-between border-b py-1 pr-1 pl-4">
         <h2 className="font-medium">Chat</h2>
-        <Button
-          variant="quiet"
-          size="icon"
-          title="New chat"
-          aria-label="New chat"
-          disabled={chat.messages.length === 0}
-          onClick={handleReset}
-        >
-          <SquarePen />
-        </Button>
+        <WithTooltip label="New chat">
+          <Button
+            variant="quiet"
+            size="icon"
+
+            aria-label="New chat"
+            disabled={chat.messages.length === 0}
+            focusableWhenDisabled
+            onClick={handleReset}
+          >
+            <SquarePen />
+          </Button>
+        </WithTooltip>
       </header>
       {chat.access === "ready" ? (
         <>
@@ -251,17 +255,20 @@ export function ChatPanel({
             />
             <div className="flex items-center justify-between">
               <Key>{CHAT_KEYS}</Key>
-              <Button
-                variant="secondary"
-                size="icon"
-                title="Send"
-                aria-label="Send"
-                disabled={!canSend}
-                className="disabled:bg-selected disabled:text-faint disabled:opacity-100"
-                onClick={handleSend}
-              >
-                <ArrowUp />
-              </Button>
+              <WithTooltip label="Send">
+                <Button
+                  variant="secondary"
+                  size="icon"
+
+                  aria-label="Send"
+                  disabled={!canSend}
+                  focusableWhenDisabled
+                  className="aria-disabled:bg-selected aria-disabled:text-faint aria-disabled:opacity-100"
+                  onClick={handleSend}
+                >
+                  <ArrowUp />
+                </Button>
+              </WithTooltip>
             </div>
           </div>
         </>

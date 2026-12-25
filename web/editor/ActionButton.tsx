@@ -10,7 +10,9 @@ import { Menu } from "@base-ui/react/menu";
 import { Check, LoaderCircle, type LucideIcon } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
 import { showError } from "@/editor/error";
+import { getHost } from "@/editor/host";
 import { type Text, useTranslator } from "@/editor/translator";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /** Time during which the button shows the result, in milliseconds. */
 const DONE_DURATION = 2000;
@@ -20,7 +22,11 @@ const MENU_CLOSE_DELAY = 150;
 
 /** Styles of a button that becomes square without its caption in the toolbar above the panel. */
 export const OUTER_ICON_CLASS =
-  "@max-5xl:group-data-outer/toolbar:w-control @max-5xl:group-data-outer/toolbar:p-0";
+  "@max-6xl:group-data-outer/toolbar:w-control @max-6xl:group-data-outer/toolbar:p-0";
+
+/** Styles of a caption that the toolbar hides if there is little space. */
+export const CAPTION_CLASS =
+  "@max-5xl:hidden @max-6xl:group-data-outer/toolbar:hidden";
 
 /** Asynchronous action and the caption that shows its result. */
 type Action = { doneCaption: Text; run: () => Promise<void> };
@@ -103,16 +109,17 @@ export function ActionButton({
     <Button
       ref={ref}
       variant="quiet"
-      title={menu.length > 0 ? undefined : label}
       aria-label={label}
       disabled={disabled || isRunning}
+      focusableWhenDisabled={getHost().hasOuterToolbar}
       className={isCompact ? "size-touch [&_svg]:size-5" : OUTER_ICON_CLASS}
       onClick={handleClick}
     >
       {icon}
       <span
+        data-caption
         role={isCompact ? "status" : undefined}
-        className={isCompact ? "sr-only" : "@max-5xl:hidden"}
+        className={isCompact ? "sr-only" : CAPTION_CLASS}
       >
         {doneCaption === null ? caption : t(doneCaption)}
       </span>
@@ -120,7 +127,7 @@ export function ActionButton({
   );
 
   if (menu.length === 0) {
-    return button;
+    return <WithTooltip label={label}>{button}</WithTooltip>;
   }
   return (
     <Menu.Root

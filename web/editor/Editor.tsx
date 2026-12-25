@@ -7,6 +7,7 @@ import { CropBar } from "@/editor/CropBar";
 import { EditorCanvas } from "@/editor/EditorCanvas";
 import { getHost } from "@/editor/host";
 import { copyPicture, savePicture, shareScene } from "@/editor/output";
+import { SidebarToggle } from "@/editor/SidebarToggle";
 import { SnapshotPanel } from "@/editor/SnapshotPanel";
 import { Toolbar } from "@/editor/Toolbar";
 import { TouchActions } from "@/editor/TouchActions";
@@ -76,20 +77,30 @@ export function Editor() {
           copyButtonRef={copyButtonRef}
           tool={editor.tool}
           color={editor.color}
+          canCreate={editor.canCreate}
           canExport={shapes.length > 0}
           canCrop={crop.canCrop}
           isCropping={cropDraft !== null}
+          onCreate={editor.createPicture}
           onToolChange={editor.changeTool}
           onColorChange={editor.changeColor}
           onCrop={crop.toggleCrop}
           onSave={() => savePicture(shapes)}
           onCopy={() => copyPicture(shapes)}
           onShare={(app) => shareScene(scene, shapes, app)}
-        >
-          {ChatToggle && chatPanel.isAvailable && (
-            <ChatToggle isOpen={chatPanel.isOpen} onToggle={chatPanel.toggle} />
-          )}
-        </Toolbar>
+          start={
+            <SidebarToggle isWide={sidebar.isWide} onToggle={sidebar.toggle} />
+          }
+          end={
+            ChatToggle &&
+            chatPanel.isAvailable && (
+              <ChatToggle
+                isOpen={chatPanel.isOpen}
+                onToggle={chatPanel.toggle}
+              />
+            )
+          }
+        />
         <div
           className={`relative flex min-h-0 flex-1 ${hasOuterToolbar ? PANEL_CLASS : ""}`}
         >

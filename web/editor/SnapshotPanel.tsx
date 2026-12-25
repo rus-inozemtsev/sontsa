@@ -10,17 +10,18 @@ import {
   useRef,
   useState,
 } from "react";
-import { Check, PanelLeft, Plus, Undo2 } from "lucide-react";
+import { Check, Plus, Undo2 } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
 import { getHost, type Snapshot } from "@/editor/host";
 import { IS_MAC, isCommandHeld } from "@/editor/platform";
-import { PICTURES_KEYS } from "@/editor/shortcuts";
+import { SidebarToggle } from "@/editor/SidebarToggle";
 import { groupByDay } from "@/editor/snapshotGroups";
 import { SnapshotItem } from "@/editor/SnapshotItem";
 import type { PointerPosition } from "@/editor/useSnapshotDrag";
 import { useSnapshots } from "@/editor/snapshots";
 import { useSnapshotActions } from "@/editor/useSnapshotActions";
 import { useTranslator } from "@/editor/translator";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /** Offsets by which the arrow keys move the focus in the list. */
 const STEPS: Record<string, number> = {
@@ -45,6 +46,7 @@ type SnapshotPanelProps = {
  *
  * - wide form — shows large pictures with their times and buttons
  * - compact form — shows small pictures and the icon of the menu
+ * - toolbar inside the panel — shows the buttons that change the width and start an empty canvas
  * - groups the pictures by day from the newest to the oldest
  * - moves the focus with the arrow keys, opens, pins and deletes the focused picture, adds it to the canvas and copies its link
  * - restores deleted pictures for a limited time and erases them after it
@@ -64,7 +66,7 @@ export function SnapshotPanel({
   const { components, newKeys, getStorageHint, hasOuterToolbar } = getHost();
   const translator = useTranslator();
   const { t } = translator;
-  const { WindowHeader, PictureActions, Menu } = components;
+  const { PictureActions, Menu } = components;
   const { snapshots, openId } = useSnapshots();
   const listRef = useRef<HTMLDivElement>(null);
   const isFocusRequestedRef = useRef(false);
@@ -215,55 +217,57 @@ export function SnapshotPanel({
     event.stopPropagation();
   }
 
-  const toggleTitle = t(
-    isWide ? "Make the panel compact" : "Make the panel wide",
-  );
+  const compactWidth = hasOuterToolbar ? "w-12" : "w-22";
+  const overlayTop = IS_MAC ? "max-lg:top-11" : "max-lg:top-13";
+  const overlayClass = hasOuterToolbar
+    ? `max-lg:bottom-0 max-lg:h-auto max-lg:border-y max-lg:pt-2 ${overlayTop}`
+    : "max-lg:inset-y-0";
 
   return (
     <div
-      className={isWide ? "w-sidebar shrink-0 max-lg:w-22" : "w-22 shrink-0"}
+      className={`shrink-0 ${isWide ? `w-sidebar ${hasOuterToolbar ? "max-lg:w-12" : "max-lg:w-22"}` : compactWidth}`}
     >
       <aside
-        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? "w-sidebar max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg" : ""} ${WindowHeader && IS_MAC ? "" : "pt-2"}`}
+        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? `w-sidebar max-lg:absolute max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg ${overlayClass}` : ""} ${hasOuterToolbar && IS_MAC ? "" : "pt-2"}`}
       >
-        {WindowHeader && <WindowHeader hasName={isWide} />}
         <section
           aria-label={t("Recent pictures")}
           className="flex min-h-0 flex-1 flex-col gap-1"
           onKeyDown={handleKeyDown}
         >
-          <header
-            className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : hasOuterToolbar ? "flex-col gap-2" : "pointer-coarse:flex-col"}`}
-          >
-            <Button
-              variant="quiet"
-              size="icon"
-              title={`${toggleTitle} ${PICTURES_KEYS}`}
-              aria-label={toggleTitle}
-              aria-expanded={isWide}
-              className="aria-expanded:bg-transparent aria-expanded:hover:bg-hover"
-              onClick={onToggle}
+          {hasOuterToolbar ? (
+            isWide && (
+              <h2 className="flex h-control shrink-0 items-center px-2 font-medium">
+                {t("Pictures")}
+              </h2>
+            )
+          ) : (
+            <header
+              className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col"}`}
             >
-              <PanelLeft />
-            </Button>
-            {isWide && (
-              <h2 className="mr-auto truncate font-medium">{t("Pictures")}</h2>
-            )}
-            <Button
-              variant="quiet"
-              size="icon"
-              title={`${t("New canvas")} ${newKeys}`}
-              aria-label={t("New canvas")}
-              disabled={!canCreate}
-              onClick={onCreate}
-            >
-              <Plus />
-            </Button>
-          </header>
+              <SidebarToggle isWide={isWide} onToggle={onToggle} />
+              {isWide && (
+                <h2 className="mr-auto truncate font-medium">
+                  {t("Pictures")}
+                </h2>
+              )}
+              <WithTooltip label={t("New canvas")} keys={newKeys}>
+                <Button
+                  variant="quiet"
+                  size="icon"
+                  aria-label={t("New canvas")}
+                  disabled={!canCreate}
+                  onClick={onCreate}
+                >
+                  <Plus />
+                </Button>
+              </WithTooltip>
+            </header>
+          )}
           {PictureActions && <PictureActions isWide={isWide} />}
           <div
             ref={listRef}
-            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : hasOuterToolbar ? "" : "gap-3 pt-1"}`}
+            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : hasOuterToolbar ? "-mx-2 -mt-1 gap-1 px-2 pt-1.5" : "gap-3 pt-1"}`}
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">
@@ -278,9 +282,7 @@ export function SnapshotPanel({
                       {title}
                     </h3>
                   )}
-                  <ul
-                    className={`flex flex-col ${!isWide && hasOuterToolbar ? "" : "gap-1"}`}
-                  >
+                  <ul className="flex flex-col gap-1">
                     {snapshots.map((snapshot) => (
                       <SnapshotItem
                         key={snapshot.id}
@@ -313,15 +315,22 @@ export function SnapshotPanel({
                   </Button>
                 </div>
               ) : (
-                <Button
-                  variant="secondary"
-                  size="icon"
-                  title={t("Restore the deleted picture")}
-                  aria-label={t("Restore the deleted picture")}
-                  onClick={restorePicture}
+                <WithTooltip
+                  label={t("Restore the deleted picture")}
+                  side="right"
                 >
-                  <Undo2 />
-                </Button>
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={t("Restore the deleted picture")}
+                    className={
+                      hasOuterToolbar ? "size-8 pointer-coarse:size-touch" : ""
+                    }
+                    onClick={restorePicture}
+                  >
+                    <Undo2 />
+                  </Button>
+                </WithTooltip>
               ))}
             {isCopied &&
               (isWide ? (

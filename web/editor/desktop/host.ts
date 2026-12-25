@@ -16,7 +16,6 @@ import { EmptyCanvas } from "@/editor/desktop/EmptyCanvas";
 import { watchPictures } from "@/editor/desktop/pictures";
 import { getInstalledApps } from "@/editor/desktop/share";
 import { fileStorage } from "@/editor/desktop/storage";
-import { WindowHeader } from "@/editor/desktop/WindowHeader";
 import type { Host } from "@/editor/host";
 import { isCommandHeld } from "@/editor/platform";
 import { byPlatform } from "@/editor/shortcuts";
@@ -24,7 +23,6 @@ import { byPlatform } from "@/editor/shortcuts";
 /** Environment of the desktop app. */
 export const desktopHost: Host = {
   components: {
-    WindowHeader,
     PictureActions: null,
     HeaderLink: null,
     Menu: AccountMenu,

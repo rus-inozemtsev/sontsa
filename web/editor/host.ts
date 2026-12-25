@@ -80,8 +80,6 @@ export type ChatPanelProps = {
 
 /** Parts of the interface that depend on the environment. */
 type HostComponents = {
-  /** Header above the list of the pictures. */
-  WindowHeader: ComponentType<{ hasName: boolean }> | null;
   /** Buttons above the list that add new pictures. */
   PictureActions: ComponentType<{ isWide: boolean }> | null;
   /** Link in the header next to the actions. */

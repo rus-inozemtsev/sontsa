@@ -9,6 +9,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Button } from "@/editor/components/ui/button";
 import { showError } from "@/editor/error";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /** Page with the installation steps of Claude Code. */
 const SETUP_URL = "https://code.claude.com/docs/en/setup";
@@ -58,15 +59,16 @@ export function ChatInstallHint() {
         </button>{" "}
         to turn on the chat
       </p>
-      <Button
-        variant="quiet"
-        size="icon-small"
-        title="Do not show again"
-        aria-label="Do not show again"
-        onClick={handleClose}
-      >
-        <X />
-      </Button>
+      <WithTooltip label="Do not show again">
+        <Button
+          variant="quiet"
+          size="icon-small"
+          aria-label="Do not show again"
+          onClick={handleClose}
+        >
+          <X />
+        </Button>
+      </WithTooltip>
     </div>
   );
 }

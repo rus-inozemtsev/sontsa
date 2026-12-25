@@ -7,13 +7,14 @@ import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ImageIcon, Link, Pin, Trash2 } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
-import type { Snapshot } from "@/editor/host";
+import { getHost, type Snapshot } from "@/editor/host";
 import { getActiveLink } from "@/editor/link";
 import {
   type PointerPosition,
   useSnapshotDrag,
 } from "@/editor/useSnapshotDrag";
 import { useTranslator } from "@/editor/translator";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 type SnapshotItemProps = {
   snapshot: Snapshot;
@@ -40,17 +41,18 @@ type ItemButtonProps = {
 /** Renders a small button of a picture. The keyboard reaches its action through the picture. */
 function ItemButton({ title, isPressed, onClick, children }: ItemButtonProps) {
   return (
-    <Button
-      variant="quiet"
-      size="icon-small"
-      tabIndex={-1}
-      title={title}
-      aria-label={title}
-      aria-pressed={isPressed}
-      onClick={onClick}
-    >
-      {children}
-    </Button>
+    <WithTooltip label={title}>
+      <Button
+        variant="quiet"
+        size="icon-small"
+        tabIndex={-1}
+        aria-label={title}
+        aria-pressed={isPressed}
+        onClick={onClick}
+      >
+        {children}
+      </Button>
+    </WithTooltip>
   );
 }
 
@@ -58,6 +60,7 @@ function ItemButton({ title, isPressed, onClick, children }: ItemButtonProps) {
  * Renders a picture in the list.
  *
  * - shows the thumbnail and highlights the open picture
+ * - compact form next to the toolbar above the panel — shows a square thumbnail
  * - wide form — shows the time and the buttons next to the thumbnail
  * - shows the marks of a shared and of a pinned picture
  * - can be dragged to the canvas, its thumbnail follows the pointer
@@ -83,36 +86,45 @@ export function SnapshotItem({
   const link = getActiveLink(snapshot);
   const { drag, handlers } = useSnapshotDrag(onDrop);
   const time = formatTime(new Date(createdAt));
+  const isSquare = !isWide && getHost().hasOuterToolbar;
   const states = [link && t("shared"), isPinned && t("pinned")].filter(Boolean);
+  const button = (
+    <button
+      type="button"
+      data-snapshot={id}
+      tabIndex={isReachable ? 0 : -1}
+      aria-label={[t("Picture"), time, ...states].join(", ")}
+      aria-current={isOpen}
+      onFocus={onFocus}
+      onClick={onOpen}
+      onAnimationEnd={onBlinkEnd}
+      className={`flex items-center justify-center overflow-hidden rounded-md border bg-canvas outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 ${isSquare ? "size-8 pointer-coarse:size-touch" : "w-full aspect-16/10"} ${isOpen && !isWide ? "border-foreground" : ""} ${isOpen && isSquare ? "border-2 p-0.5" : ""} ${isBlinking ? "animate-added" : ""}`}
+    >
+      {thumbnailUrl ? (
+        <img
+          src={thumbnailUrl}
+          alt=""
+          loading="lazy"
+          draggable={false}
+          className={`size-full ${isWide ? "object-contain" : "object-cover"}`}
+        />
+      ) : (
+        <ImageIcon className={`text-muted ${isWide ? "size-6" : "size-4"}`} />
+      )}
+    </button>
+  );
   return (
     <li
       {...handlers}
-      className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-1.5" : "p-1"} ${isOpen ? "bg-selected" : ""}`}
+      className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-1.5" : isSquare ? "" : "p-1"} ${isOpen ? "bg-selected" : ""}`}
     >
-      <button
-        type="button"
-        data-snapshot={id}
-        tabIndex={isReachable ? 0 : -1}
-        aria-label={[t("Picture"), time, ...states].join(", ")}
-        aria-current={isOpen}
-        title={isWide ? undefined : time}
-        onFocus={onFocus}
-        onClick={onOpen}
-        onAnimationEnd={onBlinkEnd}
-        className={`flex w-full items-center justify-center overflow-hidden rounded-md border bg-canvas outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 aspect-16/10 ${isOpen && !isWide ? "border-foreground" : ""} ${isBlinking ? "animate-added" : ""}`}
-      >
-        {thumbnailUrl ? (
-          <img
-            src={thumbnailUrl}
-            alt=""
-            loading="lazy"
-            draggable={false}
-            className={`size-full ${isWide ? "object-contain" : "object-cover"}`}
-          />
-        ) : (
-          <ImageIcon className={`text-muted ${isWide ? "size-6" : "size-4"}`} />
-        )}
-      </button>
+      {isWide ? (
+        button
+      ) : (
+        <WithTooltip label={time} side="right">
+          {button}
+        </WithTooltip>
+      )}
       {isWide && (
         <div className="flex min-h-7 items-center gap-0.5 pt-1 pl-1">
           <span className="mr-auto text-xs text-muted tabular-nums">

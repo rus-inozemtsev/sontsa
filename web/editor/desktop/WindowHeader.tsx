@@ -39,9 +39,9 @@ function useFullScreen() {
  *
  * - moves the window when it is dragged
  * - leaves space for the window buttons
- * - shows the name of the app next to them if there is enough space
+ * - shows the name of the app next to them
  */
-export function WindowHeader({ hasName }: { hasName: boolean }) {
+export function WindowHeader() {
   const isFullScreen = useFullScreen();
   if (!IS_MAC) {
     return null;
@@ -49,14 +49,12 @@ export function WindowHeader({ hasName }: { hasName: boolean }) {
   return (
     <header
       data-tauri-drag-region
-      className="window-header -mx-2"
+      className="window-header"
       style={isFullScreen ? { paddingLeft: EDGE_PADDING } : undefined}
     >
-      {hasName && (
-        <span data-tauri-drag-region className="window-name">
-          Sontsa
-        </span>
-      )}
+      <span data-tauri-drag-region className="window-name">
+        Sontsa
+      </span>
     </header>
   );
 }

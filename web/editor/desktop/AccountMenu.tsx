@@ -27,6 +27,7 @@ import {
 } from "@/editor/shortcuts";
 import { ShortcutsDialog } from "@/editor/ShortcutsDialog";
 import { useTranslator } from "@/editor/translator";
+import { WithTooltip } from "@/editor/WithTooltip";
 
 /** Address of the documentation. */
 const DOCS_URL = "https://plotno.by/docs/sontsa";
@@ -81,27 +82,36 @@ export function AccountMenu({ isWide }: { isWide: boolean }) {
     }
   }
 
+  const trigger = (
+    <Menu.Trigger
+      ref={triggerRef}
+      aria-label={`Profile: ${title}`}
+      className={`flex shrink-0 items-center text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "h-11 gap-2.5 rounded-control px-2" : "size-8 justify-center rounded-full pointer-coarse:size-touch"}`}
+    >
+      <Avatar name={name} />
+      {isWide && (
+        <>
+          <span className="min-w-0 truncate">{title}</span>
+          <ChevronsUpDown className="ml-auto size-4 shrink-0 text-faint" />
+        </>
+      )}
+    </Menu.Trigger>
+  );
+
   return (
     <>
       <Menu.Root modal={false}>
-        <Menu.Trigger
-          ref={triggerRef}
-          title={isWide ? undefined : title}
-          aria-label={`Profile: ${title}`}
-          className={`flex h-11 shrink-0 items-center gap-2.5 rounded-control text-left outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30 data-popup-open:bg-hover ${isWide ? "px-2" : "justify-center"}`}
-        >
-          <Avatar name={name} />
-          {isWide && (
-            <>
-              <span className="min-w-0 truncate">{title}</span>
-              <ChevronsUpDown className="ml-auto size-4 shrink-0 text-faint" />
-            </>
-          )}
-        </Menu.Trigger>
+        {isWide ? (
+          trigger
+        ) : (
+          <WithTooltip label={title} side="right">
+            {trigger}
+          </WithTooltip>
+        )}
         <Menu.Portal>
           <Menu.Positioner
-            side="top"
-            align="start"
+            side={isWide ? "top" : "right"}
+            align={isWide ? "start" : "end"}
             sideOffset={6}
             className="z-20"
           >

@@ -34,7 +34,6 @@ function getFileName() {
 /** Environment of the browser. */
 export const webHost: Host = {
   components: {
-    WindowHeader: null,
     PictureActions,
     HeaderLink: IS_MAC ? DownloadLink : null,
     Menu: AppMenu,
