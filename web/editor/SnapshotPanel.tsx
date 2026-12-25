@@ -10,11 +10,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { Check, Plus, Undo2 } from "lucide-react";
+import { Check, Undo2 } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
 import { getHost, type Snapshot } from "@/editor/host";
-import { IS_MAC, isCommandHeld } from "@/editor/platform";
-import { SidebarToggle } from "@/editor/SidebarToggle";
+import { isCommandHeld } from "@/editor/platform";
 import { groupByDay } from "@/editor/snapshotGroups";
 import { SnapshotItem } from "@/editor/SnapshotItem";
 import type { PointerPosition } from "@/editor/useSnapshotDrag";
@@ -46,7 +45,6 @@ type SnapshotPanelProps = {
  *
  * - wide form — shows large pictures with their times and buttons
  * - compact form — shows small pictures and the icon of the menu
- * - toolbar inside the panel — shows the buttons that change the width and start an empty canvas
  * - groups the pictures by day from the newest to the oldest
  * - moves the focus with the arrow keys, opens, pins and deletes the focused picture, adds it to the canvas and copies its link
  * - restores deleted pictures for a limited time and erases them after it
@@ -63,7 +61,7 @@ export function SnapshotPanel({
   onAdd,
   onDelete,
 }: SnapshotPanelProps) {
-  const { components, newKeys, getStorageHint, hasOuterToolbar } = getHost();
+  const { components, getStorageHint, hasWindowHeader } = getHost();
   const translator = useTranslator();
   const { t } = translator;
   const { PictureActions, Menu } = components;
@@ -217,57 +215,27 @@ export function SnapshotPanel({
     event.stopPropagation();
   }
 
-  const compactWidth = hasOuterToolbar ? "w-12" : "w-22";
-  const overlayTop = IS_MAC ? "max-lg:top-11" : "max-lg:top-13";
-  const overlayClass = hasOuterToolbar
-    ? `max-lg:bottom-0 max-lg:h-auto max-lg:border-y max-lg:pt-2 ${overlayTop}`
-    : "max-lg:inset-y-0";
+  const overlayTop = hasWindowHeader ? "max-lg:top-11" : "max-lg:top-13";
 
   return (
-    <div
-      className={`shrink-0 ${isWide ? `w-sidebar ${hasOuterToolbar ? "max-lg:w-12" : "max-lg:w-22"}` : compactWidth}`}
-    >
+    <div className={`shrink-0 ${isWide ? "w-sidebar max-lg:w-12" : "w-12"}`}>
       <aside
-        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? `w-sidebar max-lg:absolute max-lg:left-0 max-lg:z-10 max-lg:rounded-r-panel max-lg:border-r max-lg:bg-surface max-lg:shadow-lg ${overlayClass}` : ""} ${hasOuterToolbar && IS_MAC ? "" : "pt-2"}`}
+        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? `w-sidebar max-lg:absolute max-lg:bottom-0 max-lg:left-0 max-lg:z-10 max-lg:h-auto max-lg:rounded-r-panel max-lg:border-y max-lg:border-r max-lg:bg-surface max-lg:pt-2 max-lg:shadow-lg ${overlayTop}` : ""} ${hasWindowHeader ? "" : "pt-2"}`}
       >
         <section
           aria-label={t("Recent pictures")}
           className="flex min-h-0 flex-1 flex-col gap-1"
           onKeyDown={handleKeyDown}
         >
-          {hasOuterToolbar ? (
-            isWide && (
-              <h2 className="flex h-control shrink-0 items-center px-2 font-medium">
-                {t("Pictures")}
-              </h2>
-            )
-          ) : (
-            <header
-              className={`flex shrink-0 items-center px-1 ${isWide ? "gap-2" : "pointer-coarse:flex-col"}`}
-            >
-              <SidebarToggle isWide={isWide} onToggle={onToggle} />
-              {isWide && (
-                <h2 className="mr-auto truncate font-medium">
-                  {t("Pictures")}
-                </h2>
-              )}
-              <WithTooltip label={t("New canvas")} keys={newKeys}>
-                <Button
-                  variant="quiet"
-                  size="icon"
-                  aria-label={t("New canvas")}
-                  disabled={!canCreate}
-                  onClick={onCreate}
-                >
-                  <Plus />
-                </Button>
-              </WithTooltip>
-            </header>
+          {isWide && (
+            <h2 className="flex h-control shrink-0 items-center px-2 font-medium">
+              {t("Pictures")}
+            </h2>
           )}
           {PictureActions && <PictureActions isWide={isWide} />}
           <div
             ref={listRef}
-            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : hasOuterToolbar ? "-mx-2 -mt-1 gap-1 px-2 pt-1.5" : "gap-3 pt-1"}`}
+            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "-mx-2 -mt-1 gap-1 px-2 pt-1.5"}`}
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">
@@ -323,9 +291,7 @@ export function SnapshotPanel({
                     variant="secondary"
                     size="icon"
                     aria-label={t("Restore the deleted picture")}
-                    className={
-                      hasOuterToolbar ? "size-8 pointer-coarse:size-touch" : ""
-                    }
+                    className="size-8 pointer-coarse:size-touch"
                     onClick={restorePicture}
                   >
                     <Undo2 />

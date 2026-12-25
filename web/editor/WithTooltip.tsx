@@ -5,7 +5,6 @@
  */
 import { cloneElement, type ReactElement } from "react";
 import { Tooltip } from "@base-ui/react/tooltip";
-import { getHost } from "@/editor/host";
 import { Key } from "@/editor/Key";
 
 /** Time after which the tooltip appears under the pointer, in milliseconds. */
@@ -27,8 +26,8 @@ type WithTooltipProps = {
 /**
  * Names a button that shows only an icon.
  *
- * - toolbar inside the panel or a disabled button — uses the tooltip of the system
- * - toolbar above the panel — shows the name and the key of the button after a delay, and at once when the keyboard moves the focus to it
+ * - a disabled button — uses the tooltip of the system
+ * - shows the name and the key of the button after a delay, and at once when the keyboard moves the focus to it
  * - keeps the tooltip closed while the button shows its caption
  * - Escape — closes the tooltip and reaches the editor
  */
@@ -40,9 +39,6 @@ export function WithTooltip({
   children,
 }: WithTooltipProps) {
   const title = keys ? `${label} ${keys}` : label;
-  if (!getHost().hasOuterToolbar) {
-    return cloneElement(children, { title: isNamed ? undefined : title });
-  }
   const isDisabled = children.props.disabled === true;
   return (
     <Tooltip.Root

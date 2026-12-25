@@ -16,9 +16,6 @@ import { useChatVisibility } from "@/editor/useChatVisibility";
 import { useEditor } from "@/editor/useEditor";
 import { useSidebar } from "@/editor/useSidebar";
 
-/** Styles of the panel with a frame. */
-const PANEL_CLASS = "isolate overflow-hidden rounded-panel border bg-panel";
-
 /**
  * Renders the editor for a computer.
  *
@@ -28,8 +25,7 @@ const PANEL_CLASS = "isolate overflow-hidden rounded-panel border bg-panel";
  */
 export function Editor() {
   const { t } = useTranslator();
-  const { components, hasOuterToolbar } = getHost();
-  const { Chat, ChatToggle, EmptyCanvas } = components;
+  const { Chat, ChatToggle, EmptyCanvas } = getHost().components;
   const canvasRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const copyButtonRef = useRef<HTMLButtonElement>(null);
@@ -70,9 +66,7 @@ export function Editor() {
         onAdd={pictures.addSnapshot}
         onDelete={pictures.closeDeleted}
       />
-      <main
-        className={`@container mr-2 mb-2 flex min-w-0 flex-1 flex-col ${hasOuterToolbar ? "" : `mt-2 ${PANEL_CLASS}`}`}
-      >
+      <main className="@container mr-2 mb-2 flex min-w-0 flex-1 flex-col">
         <Toolbar
           copyButtonRef={copyButtonRef}
           tool={editor.tool}
@@ -101,9 +95,7 @@ export function Editor() {
             )
           }
         />
-        <div
-          className={`relative flex min-h-0 flex-1 ${hasOuterToolbar ? PANEL_CLASS : ""}`}
-        >
+        <div className="relative isolate flex min-h-0 flex-1 overflow-hidden rounded-panel border bg-panel">
           <EditorCanvas
             canvasRef={canvasRef}
             svgRef={svgRef}

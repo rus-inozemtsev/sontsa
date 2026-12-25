@@ -64,7 +64,7 @@ export function ShareButton({
           ? [
               {
                 name: t("Copy link"),
-                keys: getHost().hasOuterToolbar ? SHARE_KEYS : undefined,
+                keys: SHARE_KEYS,
                 ...copyLink,
               },
               ...appItems,
