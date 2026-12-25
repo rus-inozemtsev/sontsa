@@ -1,4 +1,5 @@
 /**
+ * @see https://tailwindcss.com/docs/hover-focus-and-other-states#pointer-and-any-pointer
  * @see https://react.dev/reference/react/useEffectEvent
  * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView

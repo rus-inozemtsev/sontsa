@@ -1,4 +1,5 @@
 /**
+ * @see https://tailwindcss.com/docs/responsive-design#container-queries
  * @see https://react.dev/reference/react/useEffect
  * @see https://react.dev/reference/react-dom/components/common
  * @see https://lucide.dev/guide/packages/lucide-react

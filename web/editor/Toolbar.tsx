@@ -1,4 +1,5 @@
 /**
+ * @see https://tailwindcss.com/docs/responsive-design#container-queries
  * @see https://ui.shadcn.com/docs/components/button
  * @see https://lucide.dev/guide/packages/lucide-react
  * @see https://react.dev/reference/react/useEffectEvent
@@ -241,7 +242,10 @@ export function Toolbar({
           <ColorPicker color={color} onChange={onColorChange} />
         </div>
       </div>
-      <div className="@container/actions flex flex-1 items-center justify-end gap-1 @max-2xl:gap-0 pointer-coarse:@max-3xl:gap-0">
+      <div
+        data-tauri-drag-region={IS_MAC || undefined}
+        className="@container/actions flex flex-1 items-center justify-end gap-1 @max-2xl:gap-0 pointer-coarse:@max-3xl:gap-0"
+      >
         {HeaderLink && <HeaderLink />}
         <WithTooltip label={t("New canvas")} keys={newKeys}>
           <Button
