@@ -182,7 +182,13 @@ export function usePointerActions({
     }
   }
 
-  /** Finishes the text input, adds a shape of the active tool at the pressed point and starts to draw it. */
+  /**
+   * Starts to draw a shape of the active tool.
+   *
+   * - finishes the text input
+   * - adds the shape at the pressed point
+   * - starts the drag that changes it
+   */
   function startShape(
     event: PointerEvent,
     type: Exclude<Tool, "select" | "text">,
