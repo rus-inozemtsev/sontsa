@@ -215,12 +215,14 @@ export function SnapshotPanel({
     event.stopPropagation();
   }
 
-  const overlayTop = hasWindowHeader ? "max-lg:top-11" : "max-lg:top-13";
+  const overlayTop = hasWindowHeader
+    ? "not-pointer-coarse:max-lg:top-11 pointer-coarse:max-lg:top-13"
+    : "not-pointer-coarse:max-lg:top-13 pointer-coarse:max-lg:top-15";
 
   return (
     <div className={`shrink-0 ${isWide ? "w-sidebar max-lg:w-12" : "w-12"}`}>
       <aside
-        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? `w-sidebar max-lg:absolute max-lg:bottom-0 max-lg:left-0 max-lg:z-10 max-lg:h-auto max-lg:rounded-r-panel max-lg:border-y max-lg:border-r max-lg:bg-surface max-lg:pt-2 max-lg:shadow-lg ${overlayTop}` : ""} ${hasWindowHeader ? "" : "pt-2"}`}
+        className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? `w-sidebar max-lg:absolute max-lg:bottom-0 max-lg:left-0 max-lg:z-10 max-lg:h-auto max-lg:rounded-r-panel max-lg:border-y max-lg:border-r max-lg:bg-surface max-lg:pt-2 max-lg:shadow-lg ${overlayTop}` : "pointer-coarse:px-0.5"} ${hasWindowHeader ? "" : "pt-2"}`}
       >
         <section
           aria-label={t("Recent pictures")}
@@ -235,7 +237,7 @@ export function SnapshotPanel({
           {PictureActions && <PictureActions isWide={isWide} />}
           <div
             ref={listRef}
-            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "-mx-2 -mt-1 gap-1 px-2 pt-1.5"}`}
+            className={`flex min-h-0 flex-1 flex-col overflow-y-auto scrollbar-none ${isWide ? "gap-4" : "-mx-2 -mt-1 gap-1 px-2 pt-1.5 pointer-coarse:-mx-0.5 pointer-coarse:px-0.5"}`}
           >
             {snapshots.length === 0 && isWide && (
               <p className="m-auto max-w-48 text-center text-balance text-muted">

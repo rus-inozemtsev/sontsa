@@ -66,7 +66,7 @@ export function Editor() {
         onAdd={pictures.addSnapshot}
         onDelete={pictures.closeDeleted}
       />
-      <main className="@container mr-2 mb-2 flex min-w-0 flex-1 flex-col">
+      <main className="@container/editor mr-2 mb-2 flex min-w-0 flex-1 flex-col">
         <Toolbar
           copyButtonRef={copyButtonRef}
           tool={editor.tool}
