@@ -22,11 +22,11 @@ const MENU_CLOSE_DELAY = 150;
 
 /** Styles of a button that becomes square without its caption. */
 export const ICON_CLASS =
-  "@max-6xl:w-control @max-6xl:p-0 @max-toolbar:group-data-long/toolbar:w-control @max-toolbar:group-data-long/toolbar:p-0";
+  "@max-6xl/editor:w-control @max-6xl/editor:p-0 @max-2xl/actions:group-data-long/toolbar:w-control @max-2xl/actions:group-data-long/toolbar:p-0 pointer-coarse:min-w-touch";
 
 /** Styles of a caption that the toolbar hides if there is little space. */
 export const CAPTION_CLASS =
-  "@max-6xl:hidden @max-toolbar:group-data-long/toolbar:hidden";
+  "@max-6xl/editor:hidden @max-2xl/actions:group-data-long/toolbar:hidden";
 
 /** Asynchronous action and the caption that shows its result. */
 type Action = { doneCaption: Text; run: () => Promise<void> };

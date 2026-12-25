@@ -182,7 +182,7 @@ export function Toolbar({
     <header
       data-tauri-drag-region={IS_MAC || undefined}
       data-long={hasLongToolbar || undefined}
-      className={`group/toolbar flex shrink-0 items-center gap-3 pb-2 ${hasWindowHeader ? "" : "pt-2"}`}
+      className={`group/toolbar flex shrink-0 items-center gap-3 pb-2 pointer-coarse:@max-3xl:gap-1 ${hasWindowHeader ? "" : "pt-2"}`}
     >
       {start}
       <Divider className="h-4" />
@@ -190,12 +190,12 @@ export function Toolbar({
         data-tauri-drag-region={IS_MAC || undefined}
         role="toolbar"
         aria-label={t("Drawing tools")}
-        className="flex min-w-0 items-center gap-x-3"
+        className="flex min-w-0 items-center gap-x-3 pointer-coarse:@max-3xl:gap-x-1"
       >
         <div
           role="group"
           aria-label={t("Tool")}
-          className="flex gap-1 @max-2xl:gap-0"
+          className="flex gap-1 @max-2xl:gap-0 pointer-coarse:@max-3xl:gap-0"
         >
           {TOOLS.map(({ tool, label, Icon }, index) => (
             <WithTooltip
@@ -231,17 +231,17 @@ export function Toolbar({
             </Button>
           </WithTooltip>
         </div>
-        <Divider className="h-4 @max-4xl:hidden" />
+        <Divider className="h-4 not-pointer-coarse:@max-4xl:hidden pointer-coarse:@max-6xl:hidden" />
         <ColorSwatches
           color={color}
           onChange={onColorChange}
-          className="flex items-center gap-1 @max-4xl:hidden"
+          className="flex items-center gap-1 not-pointer-coarse:@max-4xl:hidden pointer-coarse:@max-6xl:hidden"
         />
-        <div className="@4xl:hidden">
+        <div className="not-pointer-coarse:@4xl:hidden pointer-coarse:@6xl:hidden">
           <ColorPicker color={color} onChange={onColorChange} />
         </div>
       </div>
-      <div className="ml-auto flex shrink-0 items-center gap-1 @max-2xl:gap-0">
+      <div className="@container/actions flex flex-1 items-center justify-end gap-1 @max-2xl:gap-0 pointer-coarse:@max-3xl:gap-0">
         {HeaderLink && <HeaderLink />}
         <WithTooltip label={t("New canvas")} keys={newKeys}>
           <Button
