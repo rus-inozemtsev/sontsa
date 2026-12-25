@@ -3,7 +3,7 @@
  * @see https://react.dev/reference/react/useEffect
  * @see https://react.dev/reference/react-dom/components/common
  * @see https://lucide.dev/guide/packages/lucide-react
- * @see https://base-ui.com/react/components/menu
+ * @see https://base-ui.com/react/components/menu#positioner
  * @see https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer
  */
 import { type Ref, useEffect, useState } from "react";
@@ -32,6 +32,9 @@ export const CAPTION_CLASS =
 /** Asynchronous action and the caption that shows its result. Without the caption the result is not shown. */
 type Action = { doneCaption?: Text; run: () => Promise<void> };
 
+/** Action in the menu of a button. */
+type MenuAction = Action & { name: string; keys?: string; disabled?: boolean };
+
 type ActionButtonProps = {
   ref?: Ref<HTMLButtonElement>;
   caption: string;
@@ -42,10 +45,11 @@ type ActionButtonProps = {
   disabled: boolean;
   /** Hides the caption, so that only the icon shows the result. */
   isCompact?: boolean;
-  /** Main action. Without it a press opens the menu. */
-  action?: Action;
-  menu?: (Action & { name: string; keys?: string; disabled?: boolean })[];
-};
+} & (
+  | { action: Action; menu?: MenuAction[] }
+  /** Without a main action a press opens the menu. */
+  | { action?: undefined; menu: MenuAction[] }
+);
 
 /**
  * Renders a button that runs an asynchronous action.
@@ -156,14 +160,18 @@ export function ActionButton({
         render={button}
       />
       <Menu.Portal>
-        <Menu.Positioner sideOffset={4} align="end" className="z-10">
+        <Menu.Positioner
+          sideOffset={4}
+          align="end"
+          className="z-10 data-anchor-hidden:invisible"
+        >
           <Menu.Popup className="ui-menu outline-none">
             {menu.map((item) => (
               <Menu.Item
                 key={item.name}
                 disabled={item.disabled}
                 onClick={() => run(item)}
-                className="ui-menu-item outline-none select-none data-disabled:opacity-50 data-highlighted:bg-hover"
+                className="ui-menu-item outline-none select-none data-highlighted:bg-hover"
               >
                 {item.name}
                 {item.keys && (
