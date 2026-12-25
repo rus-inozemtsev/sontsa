@@ -293,7 +293,7 @@ export function Toolbar({
             caption={t("More")}
             label={t("More")}
             Icon={Ellipsis}
-            disabled={!canCreate}
+            disabled={!canCreate && !canExport}
             menu={[
               {
                 name: t("New canvas"),
