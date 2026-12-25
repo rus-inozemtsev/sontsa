@@ -28,7 +28,7 @@ function getTheme() {
 }
 
 /** Applies the colors of the theme to the document and passes the theme to the environment. */
-function applyTheme() {
+export function applyTheme() {
   const theme = getTheme();
   const isDark =
     theme === "system" ? matchMedia(DARK_SCHEME).matches : theme === "dark";

@@ -1,0 +1,103 @@
+/**
+ * @see https://v2.tauri.app/develop/calling-rust/#returning-array-buffers
+ * @see https://v2.tauri.app/develop/calling-frontend/#event-system
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
+ */
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { applyTheme } from "@/editor/appearance";
+import { getPixelScale, loadImage } from "@/editor/image";
+
+/** Event that tells that there is a new screenshot. */
+const TAKEN_EVENT = "capture-taken";
+
+/** Screenshot with its width on the screen. */
+type Picture = { url: string; width: number };
+
+/** State and actions of the dialog about a new screenshot. */
+export type Capture = ReturnType<typeof useCapture>;
+
+/** Shows the window of the dialog in the colors of its page. */
+function show() {
+  const isDark = document.documentElement.dataset.theme === "app-dark";
+  invoke("show_capture", { isDark }).catch((error) =>
+    console.error("Failed to show the screenshot:", error),
+  );
+}
+
+/**
+ * Connects the dialog about a new screenshot to the native part of the app.
+ *
+ * - reads each new screenshot and applies the current theme
+ * - runs the decision of the user and removes the picture
+ * - keeps the picture if the decision fails
+ */
+export function useCapture() {
+  const [picture, setPicture] = useState<Picture | null>(null);
+  const [isCopyFailed, setIsCopyFailed] = useState(false);
+  const lastRequest = useRef(0);
+
+  /** Reads the screenshot that waits for the decision, unless a newer one is being read. */
+  const load = useEffectEvent(async () => {
+    const request = ++lastRequest.current;
+    const bytes = await invoke<ArrayBuffer>("read_capture");
+    if (bytes.byteLength === 0) {
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
+    let width: number;
+    try {
+      const { naturalWidth } = await loadImage(url);
+      width = Math.round(naturalWidth / (await getPixelScale(url)));
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+    if (request !== lastRequest.current) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    applyTheme();
+    setIsCopyFailed(false);
+    setPicture({ url, width });
+  });
+
+  /** Runs a command and removes the picture, or calls the handler of a failure. */
+  async function decide(command: string, onError?: () => void) {
+    try {
+      await invoke(command);
+      setPicture(null);
+    } catch (error) {
+      console.error("Failed to use the screenshot:", error);
+      onError?.();
+    }
+  }
+
+  useEffect(() => {
+    const update = () =>
+      load().catch((error) =>
+        console.error("Failed to read the screenshot:", error),
+      );
+    const subscription = listen(TAKEN_EVENT, update);
+    subscription.then(update);
+    return () => {
+      subscription.then((stop) => stop());
+    };
+  }, []);
+
+  useEffect(() => {
+    if (picture) {
+      return () => URL.revokeObjectURL(picture.url);
+    }
+  }, [picture]);
+
+  return {
+    picture,
+    isCopyFailed,
+    show,
+    open: () => decide("open_capture"),
+    copy: () => decide("copy_capture", () => setIsCopyFailed(true)),
+    discard: () => decide("close_capture"),
+  };
+}

@@ -7,13 +7,10 @@ import { showError } from "@/editor/error";
 import type { PictureListener } from "@/editor/host";
 import { IS_MAC } from "@/editor/platform";
 
-/** Event that delivers a new screenshot as a data URL. */
-const SCREENSHOT_EVENT = "screenshot-captured";
-
-/** Event that tells that another program opened pictures in the app. */
+/** Event that tells that there are new pictures: screenshots or files that another program opened. */
 const OPENED_EVENT = "pictures-opened";
 
-/** Passes the pictures that other programs opened to the listener. */
+/** Passes the new pictures to the listener. */
 async function takeOpenedPictures(listener: PictureListener) {
   try {
     for (const url of await invoke<string[]>("take_opened_pictures")) {
@@ -25,24 +22,18 @@ async function takeOpenedPictures(listener: PictureListener) {
 }
 
 /**
- * Watches the new pictures.
+ * Watches the new pictures on macOS.
  *
- * - passes each screenshot to the listener
- * - on macOS — passes the pictures that other programs opened, also before the start of the editor
+ * - passes each picture to the listener, also those that came before the start of the editor
  * - returns the function that stops it
  */
 export function watchPictures(listener: PictureListener) {
-  const subscriptions = [
-    listen<string>(SCREENSHOT_EVENT, ({ payload }) => listener(payload)),
-  ];
-  if (IS_MAC) {
-    const opened = listen(OPENED_EVENT, () => takeOpenedPictures(listener));
-    opened.then(() => takeOpenedPictures(listener));
-    subscriptions.push(opened);
+  if (!IS_MAC) {
+    return () => {};
   }
+  const subscription = listen(OPENED_EVENT, () => takeOpenedPictures(listener));
+  subscription.then(() => takeOpenedPictures(listener));
   return () => {
-    for (const subscription of subscriptions) {
-      subscription.then((stop) => stop());
-    }
+    subscription.then((stop) => stop());
   };
 }

@@ -7,9 +7,8 @@ type GlobalAction = { id: string; action: string };
 /** Actions that take screenshots. */
 export const CAPTURE_ACTIONS: GlobalAction[] = IS_MAC
   ? [
-      { id: "area", action: "Capture an area" },
-      { id: "window", action: "Capture a window" },
       { id: "screen", action: "Capture the screen" },
+      { id: "area", action: "Capture an area or a window" },
     ]
   : [];
 
