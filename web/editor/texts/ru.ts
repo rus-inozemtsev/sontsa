@@ -53,6 +53,7 @@ export const ru = {
   "Recent pictures": "Недавние картинки",
   "Make the panel compact": "Сузить панель",
   "Make the panel wide": "Расширить панель",
+  More: "Ещё",
   "New canvas": "Новый холст",
   "Your pictures are kept here, in this browser only":
     "Ваши картинки хранятся здесь, только в этом браузере",
