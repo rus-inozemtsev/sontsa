@@ -115,10 +115,10 @@ export function getFontSize(shape: Shape & { type: "text" }) {
   return lineHeight / LINE_HEIGHT;
 }
 
-/** Tells whether both sides of a shape on the screen are smaller than the smallest side. */
-export function isTooSmall(shape: Shape, zoom: number) {
+/** Tells whether both sides of a shape on the screen are smaller than a size, by default the smallest side of a new shape. */
+export function isTooSmall(shape: Shape, zoom: number, size = MIN_SIZE) {
   const { width, height } = getBox(shape);
-  return width * zoom < MIN_SIZE && height * zoom < MIN_SIZE;
+  return width * zoom < size && height * zoom < size;
 }
 
 /** Returns the space that a shape takes outside its bounding box. */

@@ -13,6 +13,7 @@ import {
 import { clampPoint, getUncropped } from "@/editor/crop";
 import { type Drag, dragFrame, dragShape } from "@/editor/drag";
 import {
+  type ArrowShape,
   END_HANDLE,
   getBox,
   getStrokeGeometry,
@@ -28,6 +29,9 @@ import type { ShapeStore } from "@/editor/useShapes";
 import type { useTextTool } from "@/editor/useTextTool";
 import type { useView } from "@/editor/useView";
 import { toScene } from "@/editor/view";
+
+/** Smallest side on the screen of a new arrow that is started on another arrow. */
+const MIN_SIZE_ON_ARROW = 10;
 
 type PointerActionsOptions = {
   svgRef: RefObject<SVGSVGElement | null>;
@@ -68,6 +72,9 @@ export function usePointerActions({
   const { createId, addShape, updateShape, removeShape, setSelectedId } = store;
   const dragRef = useRef<Drag | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+
+  /** Arrow on which the last press was made with the arrow tool. */
+  const pressedArrowRef = useRef<ArrowShape | null>(null);
 
   /** Tells whether the pointer adds or edits a text. */
   const isTyping = tool === "text" && !cropDraft && !isSpaceHeld;
@@ -130,13 +137,14 @@ export function usePointerActions({
   /**
    * Handles a press on the canvas before its shapes do.
    *
-   * - clears the text selection of the page
+   * - clears the text selection of the page and forgets the arrow of the previous press
    * - second finger — cancels the action of the first one
    * - Space key is held — starts to move the scene
    * - otherwise — ends the selection of the whole scene
    */
   function handlePointerDownCapture(event: PointerEvent) {
     getSelection()?.removeAllRanges();
+    pressedArrowRef.current = null;
     if (!event.isPrimary) {
       event.stopPropagation();
       revertDrag();
@@ -228,9 +236,20 @@ export function usePointerActions({
     }
   }
 
-  /** Selects the pressed shape and starts to move it. */
+  /**
+   * Handles a press on a shape.
+   *
+   * - arrow tool — remembers the pressed arrow and lets the scene start a new one
+   * - selection tool — selects the shape and starts to move it
+   */
   function handleShapePointerDown(event: PointerEvent, shape: Shape) {
-    if (event.button !== 0 || tool !== "select" || cropDraft) {
+    if (event.button !== 0 || cropDraft) {
+      return;
+    }
+    if (tool === "arrow" && shape.type === "arrow") {
+      pressedArrowRef.current = shape;
+    }
+    if (tool !== "select") {
       return;
     }
     setSelectedId(shape.id);
@@ -289,9 +308,14 @@ export function usePointerActions({
     }
     const isNew =
       drag?.type === "stroke" || (drag?.type === "resize" && drag.isNew);
+    const minSize = pressedArrowRef.current ? MIN_SIZE_ON_ARROW : undefined;
     if (
       isNew &&
-      isTooSmall(dragShape(drag, getPoint(event), event.shiftKey), view.zoom)
+      isTooSmall(
+        dragShape(drag, getPoint(event), event.shiftKey),
+        view.zoom,
+        minSize,
+      )
     ) {
       removeShape(drag.shape.id);
     }
@@ -312,10 +336,11 @@ export function usePointerActions({
     }
   }
 
-  /** Edits the selected text or the label of the selected arrow. */
+  /** Edits the selected text, or the label of the arrow that is selected or pressed with the arrow tool. */
   function handleDoubleClick() {
-    if (selected && isEditable(selected)) {
-      editText(selected);
+    const shape = selected ?? pressedArrowRef.current;
+    if (shape && isEditable(shape)) {
+      editText(shape);
     }
   }
 
