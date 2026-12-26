@@ -3,17 +3,19 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint
  * @see https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations
  * @see https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#signal
+ * @see https://react.dev/reference/react/useEffectEvent
  * @see https://react.dev/reference/react/useState
  */
 import {
   type MouseEvent,
   type PointerEvent,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from "react";
 import { type PointerPosition, isDragStarted } from "@/editor/dragThreshold";
-import { getHost, type Host } from "@/editor/host";
+import { getHost } from "@/editor/host";
 import { renderSnapshot } from "@/editor/output";
 
 /** Selector of the element that shows the canvas. */
@@ -22,8 +24,16 @@ const CANVAS_SELECTOR = "[data-canvas]";
 /** Position of the dragged picture and whether it can be dropped there. */
 type SnapshotDrag = PointerPosition & { isOverCanvas: boolean };
 
-/** Position of a press and whether it has become a drag. */
-type Press = PointerPosition & { isDragged: boolean };
+/** Position of a press and the state of the drag that it has become. */
+type Press = PointerPosition & {
+  isDragged: boolean;
+  /** Tells whether the window has lost the focus during the press. */
+  isBlurred: boolean;
+  /** Tells whether the drag has left the window. */
+  isOutside: boolean;
+  /** Picture for other apps, or null if they cannot receive it. */
+  picture: Promise<ArrayBuffer | null> | null;
+};
 
 /** Receiver of the picture that the system drags over the window. */
 type Receiver = {
@@ -34,6 +44,16 @@ type Receiver = {
 
 /** Transfer of the drag to the system: the receiver of the picture and the position where the button was released before the system answered. */
 type Transfer = { receiver: Receiver; releasedAt: SnapshotDrag | null };
+
+/** Tells whether the pointer is outside the page of the window. */
+function isOutsideWindow({ clientX, clientY }: PointerPosition): boolean {
+  return (
+    clientX < 0 ||
+    clientY < 0 ||
+    clientX >= window.innerWidth ||
+    clientY >= window.innerHeight
+  );
+}
 
 /** Returns the position of the pointer and tells whether the canvas is under it. */
 function locate({ clientX, clientY }: PointerPosition): SnapshotDrag {
@@ -119,7 +139,8 @@ function receiveDrag(onDrop: (position: PointerPosition) => void): Receiver {
  *
  * - starts after the pointer passes the threshold, except for a touch, which scrolls the list
  * - directs all pointer events to the picture during the drag
- * - renders the picture and transfers the drag to the system if other apps can receive it
+ * - renders the picture if other apps can receive it
+ * - the pointer leaves the window or the window loses the focus — transfers the drag to the system
  * - release over the canvas — passes the position to the callback
  * - release in another place of the window or Escape — cancels the drag
  * - ignores the click that ends a drag
@@ -154,19 +175,33 @@ export function useSnapshotDrag(
     }
   }
 
+  /** Renders the picture for other apps. Returns null if the rendering has failed. */
+  async function prepare(): Promise<ArrayBuffer | null> {
+    try {
+      return await renderSnapshot(id);
+    } catch (error) {
+      console.error("Failed to prepare the picture:", error);
+      return null;
+    }
+  }
+
   /**
    * Transfers the drag to the system.
    *
-   * - renders the picture and does nothing more if the press is over
+   * - waits for the picture and does nothing more if the press is over or the pointer is back in the window
    * - the system has begun the drag — finishes the one inside the window
    * - the system has not begun it — goes on inside the window or finishes with the release that came in the meantime
    */
-  async function transfer(
-    press: Press,
-    dragPicture: NonNullable<Host["dragPicture"]>,
-  ) {
-    const picture = await renderSnapshot(id);
-    if (pressRef.current !== press) {
+  async function transfer(press: Press) {
+    const { dragPicture } = getHost();
+    const picture = await press.picture;
+    if (
+      !dragPicture ||
+      !picture ||
+      pressRef.current !== press ||
+      !press.isOutside ||
+      transferRef.current
+    ) {
       return;
     }
     const receiver = receiveDrag(onDrop);
@@ -175,18 +210,28 @@ export function useSnapshotDrag(
     let isBegun = false;
     try {
       isBegun = await dragPicture(picture);
-    } finally {
-      if (isBegun) {
-        stop();
-        if (current.releasedAt) {
-          receiver.release(current.releasedAt);
-        }
-      } else {
-        endTransfer();
-        if (current.releasedAt) {
-          drop(current.releasedAt);
-        }
+    } catch (error) {
+      console.error("Failed to drag the picture:", error);
+    }
+    if (isBegun) {
+      stop();
+      if (current.releasedAt) {
+        receiver.release(current.releasedAt);
       }
+    } else {
+      endTransfer();
+      if (current.releasedAt) {
+        drop(current.releasedAt);
+      }
+    }
+  }
+
+  /** Remembers whether the drag has left the window and transfers it to the system when it leaves. */
+  function setOutside(press: Press, isOutside: boolean) {
+    const isLeaving = isOutside && !press.isOutside;
+    press.isOutside = isOutside;
+    if (isLeaving) {
+      transfer(press);
     }
   }
 
@@ -197,6 +242,14 @@ export function useSnapshotDrag(
     },
     [],
   );
+
+  const handleBlur = useEffectEvent(() => {
+    const { current } = pressRef;
+    if (current) {
+      current.isBlurred = true;
+      setOutside(current, true);
+    }
+  });
 
   useEffect(() => {
     if (!isDragging) {
@@ -210,7 +263,11 @@ export function useSnapshotDrag(
       }
     }
     window.addEventListener("keydown", handleKeyDown, true);
-    return () => window.removeEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("blur", handleBlur);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("blur", handleBlur);
+    };
   }, [isDragging]);
 
   /** Starts the drag after the pointer passes the threshold and updates its position. */
@@ -230,13 +287,11 @@ export function useSnapshotDrag(
       press.isDragged = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       isClickIgnoredRef.current = true;
-      const { dragPicture } = getHost();
-      if (dragPicture) {
-        transfer(press, dragPicture).catch((error) =>
-          console.error("Failed to drag the picture:", error),
-        );
+      if (getHost().dragPicture) {
+        press.picture = prepare();
       }
     }
+    setOutside(press, press.isBlurred || isOutsideWindow(event));
     setDrag(locate(event));
   }
 
@@ -249,6 +304,9 @@ export function useSnapshotDrag(
           clientX: event.clientX,
           clientY: event.clientY,
           isDragged: false,
+          isBlurred: false,
+          isOutside: false,
+          picture: null,
         };
       }
     },
