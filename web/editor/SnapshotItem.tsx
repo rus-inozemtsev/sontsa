@@ -61,7 +61,7 @@ function ItemButton({ title, isPressed, onClick, children }: ItemButtonProps) {
  * - compact form — shows a square thumbnail
  * - wide form — shows the time and the buttons next to the thumbnail
  * - shows the marks of a shared and of a pinned picture
- * - can be dragged to the canvas, its thumbnail follows the pointer
+ * - can be dragged to the canvas or to another app, its thumbnail follows the pointer
  * - blinks after it is added to the canvas
  * - opens the picture, copies its link, pins or deletes it
  */
@@ -82,7 +82,7 @@ export function SnapshotItem({
   const { t, formatTime } = useTranslator();
   const { id, createdAt, isPinned, thumbnailUrl } = snapshot;
   const link = getActiveLink(snapshot);
-  const { drag, handlers } = useSnapshotDrag(onDrop);
+  const { drag, handlers } = useSnapshotDrag(id, onDrop);
   const time = formatTime(new Date(createdAt));
   const states = [link && t("shared"), isPinned && t("pinned")].filter(Boolean);
   const button = (

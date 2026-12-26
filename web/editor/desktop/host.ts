@@ -51,5 +51,8 @@ export const desktopHost: Host = {
   copyText: async (text) => writeText(await text),
   copyPicture: async (picture) => invoke("copy_png", await picture),
   savePicture: (picture) => invoke("save_png", picture),
+  dragPicture: IS_MAC
+    ? (picture) => invoke<boolean>("drag_picture", picture)
+    : null,
   getShareApps: getInstalledApps,
 };
