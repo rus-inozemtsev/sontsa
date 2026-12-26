@@ -10,7 +10,10 @@ import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 
 const ORIGIN = "https://sontsa.test";
-const ISSUER = "https://auth.test/api/auth";
+const ISSUER = "https://account.test/api/auth";
+
+/** Issuer of the tokens before the auth service moved to a new address. */
+const PREVIOUS_ISSUER = "https://auth.test/api/auth";
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Smallest valid PNG picture. */
@@ -79,7 +82,7 @@ const storageServer = Bun.serve({
 });
 
 process.env.AUTH_API_URL = authServer.url.href;
-process.env.AUTH_ISSUER = ISSUER;
+process.env.AUTH_ISSUER = `${ISSUER}, ${PREVIOUS_ISSUER}`;
 process.env.PUBLIC_URL = ORIGIN;
 process.env.S3_ENDPOINT = storageServer.url.origin;
 process.env.S3_BUCKET = "test";
@@ -127,11 +130,11 @@ async function readLog(action: () => unknown): Promise<string> {
 }
 
 /** Signs an access token. */
-function signToken(audience = ORIGIN, expiresIn = "5m") {
+function signToken(audience = ORIGIN, expiresIn = "5m", issuer = ISSUER) {
   return new SignJWT({ azp: "sontsa-desktop" })
     .setProtectedHeader({ alg: "EdDSA", kid: "k", typ: "at+jwt" })
     .setSubject("ann")
-    .setIssuer(ISSUER)
+    .setIssuer(issuer)
     .setAudience(audience)
     .setExpirationTime(expiresIn)
     .sign(privateKey);
@@ -168,8 +171,11 @@ test("a picture of a signed-in user has no time limit", async () => {
     origin: ORIGIN,
   };
   expect((await upload(cookie)).body.expiresAt).toBeNull();
-  const token = { authorization: `Bearer ${await signToken()}` };
-  expect((await upload(token)).body.expiresAt).toBeNull();
+  for (const issuer of [ISSUER, PREVIOUS_ISSUER]) {
+    const token = await signToken(ORIGIN, "5m", issuer);
+    const { body } = await upload({ authorization: `Bearer ${token}` });
+    expect(body.expiresAt).toBeNull();
+  }
 });
 
 test("a session is not accepted from another website or if it is invalid", async () => {
@@ -199,6 +205,7 @@ test("an invalid access token is rejected", async () => {
   const tokens = [
     await signToken("https://vada.test"),
     await signToken(ORIGIN, "-5m"),
+    await signToken(ORIGIN, "5m", "https://other.test/api/auth"),
     "text",
     "",
   ];
