@@ -22,6 +22,9 @@ const CANVAS_SELECTOR = "[data-canvas]";
 /** Position of the dragged picture and whether it can be dropped there. */
 type SnapshotDrag = PointerPosition & { isOverCanvas: boolean };
 
+/** Position of a press and whether it has become a drag. */
+type Press = PointerPosition & { isDragged: boolean };
+
 /** Receiver of the picture that the system drags over the window. */
 type Receiver = {
   /** Stops the receiver after the button is released and the last event of the drag has come. */
@@ -109,7 +112,7 @@ export function useSnapshotDrag(
   id: string,
   onDrop: (position: PointerPosition) => void,
 ) {
-  const pressRef = useRef<PointerPosition | null>(null);
+  const pressRef = useRef<Press | null>(null);
   const transferRef = useRef<Transfer | null>(null);
   const isClickIgnoredRef = useRef(false);
   const [drag, setDrag] = useState<SnapshotDrag | null>(null);
@@ -138,14 +141,16 @@ export function useSnapshotDrag(
   /**
    * Transfers the drag to the system.
    *
-   * - renders the picture and does nothing more if the drag is over
+   * - renders the picture and does nothing more if the press is over
    * - the system has begun the drag — finishes the one inside the window
    * - the system has not begun it — goes on inside the window or finishes with the release that came in the meantime
    */
-  async function transfer(dragPicture: NonNullable<Host["dragPicture"]>) {
-    const press = pressRef.current;
+  async function transfer(
+    press: Press,
+    dragPicture: NonNullable<Host["dragPicture"]>,
+  ) {
     const picture = await renderSnapshot(id);
-    if (!press || pressRef.current !== press) {
+    if (pressRef.current !== press) {
       return;
     }
     const receiver = receiveDrag(onDrop);
@@ -169,7 +174,13 @@ export function useSnapshotDrag(
     }
   }
 
-  useEffect(() => endTransfer, []);
+  useEffect(
+    () => () => {
+      pressRef.current = null;
+      endTransfer();
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!isDragging) {
@@ -196,15 +207,16 @@ export function useSnapshotDrag(
       stop();
       return;
     }
-    if (!isDragging && !isDragStarted(press, event)) {
-      return;
-    }
-    if (!isDragging) {
+    if (!press.isDragged) {
+      if (!isDragStarted(press, event)) {
+        return;
+      }
+      press.isDragged = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       isClickIgnoredRef.current = true;
       const { dragPicture } = getHost();
       if (dragPicture) {
-        transfer(dragPicture).catch((error) =>
+        transfer(press, dragPicture).catch((error) =>
           console.error("Failed to drag the picture:", error),
         );
       }
@@ -217,20 +229,24 @@ export function useSnapshotDrag(
       isClickIgnoredRef.current = false;
       endTransfer();
       if (event.button === 0 && event.pointerType !== "touch") {
-        pressRef.current = { clientX: event.clientX, clientY: event.clientY };
+        pressRef.current = {
+          clientX: event.clientX,
+          clientY: event.clientY,
+          isDragged: false,
+        };
       }
     },
     onPointerMove: follow,
     onPointerLeave: follow,
     onPointerUp(event: PointerEvent) {
       const { current } = transferRef;
-      if (current && isDragging) {
-        current.releasedAt = locate(event);
-      } else if (isDragging) {
-        drop(locate(event));
-      } else {
+      if (!pressRef.current?.isDragged) {
         current?.receiver.release();
         stop();
+      } else if (current) {
+        current.releasedAt = locate(event);
+      } else {
+        drop(locate(event));
       }
     },
     onPointerCancel: stop,
