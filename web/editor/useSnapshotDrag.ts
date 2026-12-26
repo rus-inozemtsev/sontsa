@@ -27,8 +27,8 @@ type Press = PointerPosition & { isDragged: boolean };
 
 /** Receiver of the picture that the system drags over the window. */
 type Receiver = {
-  /** Stops the receiver after the button is released and the last event of the drag has come. */
-  release: () => void;
+  /** Takes the position where the button is released, which is outside the window if the drag is accepted or cancelled, and stops the receiver after the last event of the drag. */
+  release: (position: SnapshotDrag) => void;
   stop: () => void;
 };
 
@@ -48,7 +48,8 @@ function locate({ clientX, clientY }: PointerPosition): SnapshotDrag {
  * - accepts it only over the canvas
  * - drop on the canvas — passes the position to the callback
  * - keeps the events away from the handlers of the dropped files
- * - release of the button — waits for the drop or for the leave of the picture that is over the window
+ * - release outside the canvas — waits for the drop or for the leave of the picture that is over the window
+ * - release over the canvas that the system has not reported as a drop — counts as a drop
  */
 function receiveDrag(onDrop: (position: PointerPosition) => void): Receiver {
   const controller = new AbortController();
@@ -65,6 +66,24 @@ function receiveDrag(onDrop: (position: PointerPosition) => void): Receiver {
     }
   }
 
+  /** Passes the position to the callback if it is over the canvas. */
+  function drop({ clientX, clientY, isOverCanvas }: SnapshotDrag) {
+    if (isOverCanvas) {
+      onDrop({ clientX, clientY });
+    }
+  }
+
+  function release(position: SnapshotDrag) {
+    if (controller.signal.aborted) {
+      return;
+    }
+    if (position.isOverCanvas) {
+      controller.abort();
+      drop(position);
+    } else {
+      update({ isReleased: true });
+    }
+  }
   function handleDragOver(event: DragEvent) {
     update({ isOverWindow: true });
     event.stopPropagation();
@@ -79,10 +98,7 @@ function receiveDrag(onDrop: (position: PointerPosition) => void): Receiver {
     update({ isOverWindow: false });
     event.stopPropagation();
     event.preventDefault();
-    const { clientX, clientY, isOverCanvas } = locate(event);
-    if (isOverCanvas) {
-      onDrop({ clientX, clientY });
-    }
+    drop(locate(event));
   }
   window.addEventListener("dragover", handleDragOver, options);
   window.addEventListener(
@@ -93,7 +109,7 @@ function receiveDrag(onDrop: (position: PointerPosition) => void): Receiver {
   window.addEventListener("drop", handleDrop, options);
 
   return {
-    release: () => update({ isReleased: true }),
+    release,
     stop: () => controller.abort(),
   };
 }
@@ -163,7 +179,7 @@ export function useSnapshotDrag(
       if (isBegun) {
         stop();
         if (current.releasedAt) {
-          receiver.release();
+          receiver.release(current.releasedAt);
         }
       } else {
         endTransfer();
@@ -241,7 +257,7 @@ export function useSnapshotDrag(
     onPointerUp(event: PointerEvent) {
       const { current } = transferRef;
       if (!pressRef.current?.isDragged) {
-        current?.receiver.release();
+        current?.receiver.release(locate(event));
         stop();
       } else if (current) {
         current.releasedAt = locate(event);
