@@ -3,6 +3,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint
  * @see https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations
  * @see https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#signal
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/blur_event
  * @see https://react.dev/reference/react/useEffectEvent
  * @see https://react.dev/reference/react/useState
  */
@@ -42,8 +43,14 @@ type Receiver = {
   stop: () => void;
 };
 
-/** Transfer of the drag to the system: the receiver of the picture and the position where the button was released before the system answered. */
-type Transfer = { receiver: Receiver; releasedAt: SnapshotDrag | null };
+/** Transfer of the drag to the system. */
+type Transfer = {
+  receiver: Receiver;
+  /** Tells whether the system has begun the drag. */
+  isBegun: boolean;
+  /** Position where the button was released before the system answered. */
+  releasedAt: SnapshotDrag | null;
+};
 
 /** Tells whether the pointer is outside the page of the window. */
 function isOutsideWindow({ clientX, clientY }: PointerPosition): boolean {
@@ -190,7 +197,7 @@ export function useSnapshotDrag(
    *
    * - waits for the picture and does nothing more if the press is over or the pointer is back in the window
    * - the system has begun the drag — finishes the one inside the window
-   * - the system has not begun it — goes on inside the window or finishes with the release that came in the meantime
+   * - the system has not begun it — goes on inside the window or, unless it is cancelled, finishes with the release that came in the meantime
    */
   async function transfer(press: Press) {
     const { dragPicture } = getHost();
@@ -205,22 +212,21 @@ export function useSnapshotDrag(
       return;
     }
     const receiver = receiveDrag(onDrop);
-    const current: Transfer = { receiver, releasedAt: null };
+    const current: Transfer = { receiver, isBegun: false, releasedAt: null };
     transferRef.current = current;
-    let isBegun = false;
     try {
-      isBegun = await dragPicture(picture);
+      current.isBegun = await dragPicture(picture);
     } catch (error) {
       console.error("Failed to drag the picture:", error);
     }
-    if (isBegun) {
+    if (current.isBegun) {
       stop();
       if (current.releasedAt) {
         receiver.release(current.releasedAt);
       }
     } else {
       endTransfer();
-      if (current.releasedAt) {
+      if (current.releasedAt && pressRef.current === press) {
         drop(current.releasedAt);
       }
     }
@@ -314,13 +320,13 @@ export function useSnapshotDrag(
     onPointerLeave: follow,
     onPointerUp(event: PointerEvent) {
       const { current } = transferRef;
-      if (!pressRef.current?.isDragged) {
+      if (current && !current.isBegun) {
+        current.releasedAt = locate(event);
+      } else if (pressRef.current?.isDragged) {
+        drop(locate(event));
+      } else {
         current?.receiver.release(locate(event));
         stop();
-      } else if (current) {
-        current.releasedAt = locate(event);
-      } else {
-        drop(locate(event));
       }
     },
     onPointerCancel: stop,
