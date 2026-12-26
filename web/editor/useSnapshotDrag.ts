@@ -22,6 +22,9 @@ import { renderSnapshot } from "@/editor/output";
 /** Selector of the element that shows the canvas. */
 const CANVAS_SELECTOR = "[data-canvas]";
 
+/** Time to wait for the release after a move without a pressed button, in milliseconds. */
+const RELEASE_TIMEOUT = 300;
+
 /** Position of the dragged picture and whether it can be dropped there. */
 type SnapshotDrag = PointerPosition & { isOverCanvas: boolean };
 
@@ -32,6 +35,8 @@ type Press = PointerPosition & {
   isBlurred: boolean;
   /** Tells whether the drag has left the window. */
   isOutside: boolean;
+  /** Timer that stops a press whose release has not come, or null if every move had a pressed button. */
+  releaseTimer: number | null;
   /** Picture for other apps, or null if they cannot receive it. */
   picture: Promise<ArrayBuffer | null> | null;
 };
@@ -276,15 +281,27 @@ export function useSnapshotDrag(
     };
   }, [isDragging]);
 
-  /** Starts the drag after the pointer passes the threshold and updates its position. */
+  /** Stops a press if its release does not come before the timeout. */
+  function awaitRelease(press: Press) {
+    press.releaseTimer ??= window.setTimeout(() => {
+      if (pressRef.current === press) {
+        stop();
+      }
+    }, RELEASE_TIMEOUT);
+  }
+
+  /**
+   * Starts the drag after the pointer passes the threshold and updates its position.
+   *
+   * - a move without a pressed button — goes on and waits for the release, because WebKit reports the state of the button at the time of processing
+   */
   function follow(event: PointerEvent) {
     const press = pressRef.current;
     if (!press) {
       return;
     }
     if (event.buttons === 0) {
-      stop();
-      return;
+      awaitRelease(press);
     }
     if (!press.isDragged) {
       if (!isDragStarted(press, event)) {
@@ -312,6 +329,7 @@ export function useSnapshotDrag(
           isDragged: false,
           isBlurred: false,
           isOutside: false,
+          releaseTimer: null,
           picture: null,
         };
       }
