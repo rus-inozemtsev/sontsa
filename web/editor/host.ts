@@ -122,6 +122,8 @@ export type Host = {
   copyText: (text: Promise<string>) => Promise<void>;
   copyPicture: (picture: Promise<ArrayBuffer>) => Promise<void>;
   savePicture: (picture: ArrayBuffer) => Promise<void>;
+  /** Passes the picture under the pressed pointer to a drag of the system and returns whether the drag has begun, or null if other apps cannot receive a dragged picture. */
+  dragPicture: ((picture: ArrayBuffer) => Promise<boolean>) | null;
   getShareApps: () => Promise<ShareApp[]>;
 };
 

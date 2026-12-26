@@ -4,7 +4,12 @@ import { announceLink } from "@/editor/link";
 import { renderPng } from "@/editor/png";
 import { uploadPicture } from "@/editor/share";
 import type { Shape } from "@/editor/shapes";
-import { type Scene, saveLink } from "@/editor/snapshots";
+import {
+  closeScene,
+  loadScene,
+  type Scene,
+  saveLink,
+} from "@/editor/snapshots";
 
 /** Renders the shapes to a PNG picture, saves it as a file and shows a message if it fails. */
 export async function savePicture(shapes: Shape[]) {
@@ -18,6 +23,16 @@ export async function savePicture(shapes: Shape[]) {
 /** Renders the shapes to a PNG picture and copies it to the clipboard. */
 export async function copyPicture(shapes: Shape[]) {
   await getHost().copyPicture(renderPng(shapes));
+}
+
+/** Renders a saved picture with its marks to a PNG picture. */
+export async function renderSnapshot(id: string) {
+  const { scene, shapes } = await loadScene(id);
+  try {
+    return await renderPng(shapes);
+  } finally {
+    closeScene(scene);
+  }
 }
 
 /**

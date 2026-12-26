@@ -73,5 +73,6 @@ export const webHost: Host = {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), RELEASE_DELAY);
   },
+  dragPicture: null,
   getShareApps: async () => WEB_APPS,
 };
