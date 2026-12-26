@@ -4,6 +4,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations
  * @see https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#signal
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/blur_event
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons
  * @see https://react.dev/reference/react/useEffectEvent
  * @see https://react.dev/reference/react/useState
  */
@@ -291,9 +292,12 @@ export function useSnapshotDrag(
   }
 
   /**
-   * Starts the drag after the pointer passes the threshold and updates its position.
+   * Follows the pointer during a press.
    *
-   * - a move without a pressed button — goes on and waits for the release, because WebKit reports the state of the button at the time of processing
+   * - starts the drag after the pointer passes the threshold
+   * - remembers whether the pointer has left the window
+   * - move with a pressed button — updates the position of the drag
+   * - move without a pressed button — waits for the release
    */
   function follow(event: PointerEvent) {
     const press = pressRef.current;
@@ -315,7 +319,9 @@ export function useSnapshotDrag(
       }
     }
     setOutside(press, press.isBlurred || isOutsideWindow(event));
-    setDrag(locate(event));
+    if (event.buttons !== 0) {
+      setDrag(locate(event));
+    }
   }
 
   const handlers = {
@@ -338,6 +344,7 @@ export function useSnapshotDrag(
     onPointerLeave: follow,
     onPointerUp(event: PointerEvent) {
       const { current } = transferRef;
+      window.clearTimeout(pressRef.current?.releaseTimer ?? undefined);
       if (current && !current.isBegun) {
         current.releasedAt = locate(event);
       } else if (pressRef.current?.isDragged) {
