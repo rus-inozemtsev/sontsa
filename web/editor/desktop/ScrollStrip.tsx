@@ -1,6 +1,7 @@
 /**
  * @see https://lucide.dev/guide/packages/lucide-react
  * @see https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role
+ * @see https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role
  * @see https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
  */
 import { TriangleAlert } from "lucide-react";
@@ -29,7 +30,10 @@ export function ScrollStrip({
 }: ScrollStripProps) {
   return (
     <div className="flex h-full items-center gap-2 bg-background pr-2 pl-4 text-sm text-foreground select-none">
-      <p role="status" className="mr-auto flex items-center gap-2">
+      <p
+        role={isTooFast ? "alert" : "status"}
+        className="mr-auto flex items-center gap-2"
+      >
         <span className="flex size-4 shrink-0 items-center justify-center">
           {isTooFast ? (
             <TriangleAlert aria-hidden className="size-4 text-danger" />
