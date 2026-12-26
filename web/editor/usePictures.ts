@@ -29,7 +29,7 @@ import { finishTextInput } from "@/editor/textInput";
 import { useImageInput } from "@/editor/useImageInput";
 import { useOtherWindows } from "@/editor/useOtherWindows";
 import type { ShapeStore } from "@/editor/useShapes";
-import type { PointerPosition } from "@/editor/useSnapshotDrag";
+import type { PointerPosition } from "@/editor/dragThreshold";
 import type { useView } from "@/editor/useView";
 import {
   DEFAULT_VIEW,

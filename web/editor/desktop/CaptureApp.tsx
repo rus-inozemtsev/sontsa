@@ -8,6 +8,7 @@ import { useEffect, useEffectEvent } from "react";
 import { watchAppearance } from "@/editor/appearance";
 import { Button } from "@/editor/components/ui/button";
 import { type Capture, useCapture } from "@/editor/desktop/useCapture";
+import { usePictureDrag } from "@/editor/desktop/usePictureDrag";
 import { Key } from "@/editor/Key";
 import { isCommandHeld } from "@/editor/platform";
 import { useStart } from "@/editor/useStart";
@@ -27,14 +28,17 @@ function isButtonKey({ code, target }: KeyboardEvent) {
  *
  * - shows the whole picture and never makes it larger than it is on the screen
  * - Enter opens the picture in the editor, Command+C copies it, Escape discards it
+ * - a drag of the picture passes it to another app, the keys do nothing during the drag
  * - removes the focus from the buttons for each new picture
  * - after a failed copy — shows the error between the picture and the buttons
  */
 function CaptureDialog({ capture }: { capture: Capture }) {
-  const { picture, isCopyFailed, show, open, copy, discard } = capture;
+  const { picture, isCopyFailed, isDragging } = capture;
+  const { show, open, copy, discard, drag } = capture;
+  const dragHandlers = usePictureDrag(drag);
 
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || isButtonKey(event)) {
+    if (isDragging || event.repeat || isButtonKey(event)) {
       return;
     }
     const isCopy = event.code === "KeyC" && isCommandHeld(event);
@@ -67,6 +71,7 @@ function CaptureDialog({ capture }: { capture: Capture }) {
             alt="Screenshot"
             draggable={false}
             onLoad={show}
+            {...dragHandlers}
             className="max-h-full border"
           />
         )}

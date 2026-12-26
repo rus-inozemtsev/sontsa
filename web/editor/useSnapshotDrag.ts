@@ -10,15 +10,10 @@ import {
   useRef,
   useState,
 } from "react";
-
-/** Distance that the pointer passes before a press becomes a drag, in pixels. */
-const DRAG_THRESHOLD = 5;
+import { type PointerPosition, isDragStarted } from "@/editor/dragThreshold";
 
 /** Selector of the element that shows the canvas. */
 const CANVAS_SELECTOR = "[data-canvas]";
-
-/** Position of the pointer in the window. */
-export type PointerPosition = { clientX: number; clientY: number };
 
 /** Position of the dragged picture and whether it can be dropped there. */
 type SnapshotDrag = PointerPosition & { isOverCanvas: boolean };
@@ -82,11 +77,7 @@ export function useSnapshotDrag(onDrop: (position: PointerPosition) => void) {
         stop();
         return;
       }
-      const distance = Math.hypot(
-        event.clientX - press.clientX,
-        event.clientY - press.clientY,
-      );
-      if (!isDragging && distance < DRAG_THRESHOLD) {
+      if (!isDragging && !isDragStarted(press, event)) {
         return;
       }
       if (!isDragging) {

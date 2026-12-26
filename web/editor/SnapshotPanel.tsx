@@ -17,7 +17,7 @@ import { getHost, type Snapshot } from "@/editor/host";
 import { isCommandHeld } from "@/editor/platform";
 import { groupByDay } from "@/editor/snapshotGroups";
 import { SnapshotItem } from "@/editor/SnapshotItem";
-import type { PointerPosition } from "@/editor/useSnapshotDrag";
+import type { PointerPosition } from "@/editor/dragThreshold";
 import { useSnapshots } from "@/editor/snapshots";
 import { useSnapshotActions } from "@/editor/useSnapshotActions";
 import { useTranslator } from "@/editor/translator";

@@ -36,6 +36,7 @@ function show() {
 export function useCapture() {
   const [picture, setPicture] = useState<Picture | null>(null);
   const [isCopyFailed, setIsCopyFailed] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const lastRequest = useRef(0);
 
   /** Reads the screenshot that waits for the decision, unless a newer one is being read. */
@@ -74,6 +75,25 @@ export function useCapture() {
     }
   }
 
+  /**
+   * Drags the picture to another app.
+   *
+   * - waits for the end of the drag
+   * - removes the picture if the other app has accepted it
+   */
+  async function drag() {
+    setIsDragging(true);
+    try {
+      if (await invoke<boolean>("drag_capture")) {
+        setPicture(null);
+      }
+    } catch (error) {
+      console.error("Failed to drag the screenshot:", error);
+    } finally {
+      setIsDragging(false);
+    }
+  }
+
   useEffect(() => {
     const update = () =>
       load().catch((error) =>
@@ -95,6 +115,8 @@ export function useCapture() {
   return {
     picture,
     isCopyFailed,
+    isDragging,
+    drag,
     show,
     open: () => decide("open_capture"),
     copy: () => decide("copy_capture", () => setIsCopyFailed(true)),

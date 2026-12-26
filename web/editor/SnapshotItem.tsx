@@ -9,10 +9,8 @@ import { ImageIcon, Link, Pin, Trash2 } from "lucide-react";
 import { Button } from "@/editor/components/ui/button";
 import type { Snapshot } from "@/editor/host";
 import { getActiveLink } from "@/editor/link";
-import {
-  type PointerPosition,
-  useSnapshotDrag,
-} from "@/editor/useSnapshotDrag";
+import type { PointerPosition } from "@/editor/dragThreshold";
+import { useSnapshotDrag } from "@/editor/useSnapshotDrag";
 import { useTranslator } from "@/editor/translator";
 import { WithTooltip } from "@/editor/WithTooltip";
 
