@@ -8,7 +8,8 @@
 import { and, eq, gt, isNull, lte, or, sql } from "drizzle-orm";
 import { db } from "../../db/client";
 import { files } from "../../db/schema/files";
-import { storage } from "../../storage";
+import { logError } from "../../log-error";
+import { readPicture, storage } from "../../storage";
 
 /** Number of days for which a file of a sender without an account is stored. */
 const LIFETIME_DAYS = 90;
@@ -69,7 +70,7 @@ export abstract class Files {
     if (!file) {
       return null;
     }
-    return { ...file, content: storage.file(id).stream() };
+    return { ...file, content: readPicture(id) };
   }
 
   /**
@@ -89,7 +90,7 @@ export abstract class Files {
         await storage.delete(id);
         await db.delete(files).where(eq(files.id, id));
       } catch (error) {
-        console.error(`Failed to delete the file ${id}:`, error);
+        logError("Failed to delete a file", error);
       }
     }
   }
@@ -111,7 +112,7 @@ export abstract class Files {
         const { size } = await storage.stat(id);
         await db.update(files).set({ size }).where(eq(files.id, id));
       } catch (error) {
-        console.error(`Failed to measure the file ${id}:`, error);
+        logError("Failed to measure a file", error);
       }
     }
     if (unmeasured.length > 0) {

@@ -49,6 +49,7 @@ function getFileName(uploadedAt: Date, timeZone?: string) {
 export const files = new Elysia({ prefix: "/files" })
   .post(
     "/",
+    { body: FilesModel.uploadBody, response: FilesModel.uploadResponse },
     async ({ request, body: { file } }) => {
       const sender = await identifySender(request);
       if (sender === "rejected") {
@@ -60,10 +61,10 @@ export const files = new Elysia({ prefix: "/files" })
       const saved = await Files.upload(file, sender === "user");
       return saved ?? status(507, { error: "no_space" });
     },
-    { body: FilesModel.uploadBody, response: FilesModel.uploadResponse },
   )
   .get(
     "/:id",
+    { params: FilesModel.readParams, query: FilesModel.readQuery },
     async ({ params, query }) => {
       const file = await Files.find(params.id);
       if (!file) {
@@ -80,5 +81,4 @@ export const files = new Elysia({ prefix: "/files" })
         },
       });
     },
-    { params: FilesModel.readParams, query: FilesModel.readQuery },
   );

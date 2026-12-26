@@ -1,9 +1,10 @@
 /**
  * @see https://bun.sh/docs/test
+ * @see https://bun.sh/docs/test/mocks#spies-with-spyon
  * @see https://elysiajs.com/patterns/unit-test.html
  * @see https://github.com/panva/jose/blob/main/docs/jwt/sign/classes/SignJWT.md
  */
-import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
+import { afterAll, beforeAll, beforeEach, expect, spyOn, test } from "bun:test";
 import { eq, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
@@ -42,6 +43,12 @@ const authServer = Bun.serve({
 /** Content of the object storage by the path. */
 const objects = new Map<string, ArrayBuffer>();
 
+/** Id of a picture whose content the storage sends without an end. */
+const ENDLESS_ID = "00000000-0000-4000-8000-000000000001";
+
+/** Tells that the reading of the endless picture has stopped. */
+const stopped = Promise.withResolvers<void>();
+
 /** Object storage that keeps the content in memory. */
 const storageServer = Bun.serve({
   port: 0,
@@ -54,6 +61,17 @@ const storageServer = Bun.serve({
     if (request.method === "DELETE") {
       objects.delete(pathname);
       return new Response(null, { status: 204 });
+    }
+    if (pathname.endsWith(ENDLESS_ID)) {
+      return new Response(
+        new ReadableStream({
+          async pull(controller) {
+            await Bun.sleep(5);
+            controller.enqueue(new Uint8Array(PICTURE));
+          },
+          cancel: () => stopped.resolve(),
+        }),
+      );
     }
     const content = objects.get(pathname);
     return new Response(content ?? null, { status: content ? 200 : 404 });
@@ -71,6 +89,7 @@ process.env.S3_SECRET_ACCESS_KEY = "test";
 const { app } = await import("../src/app");
 const { db } = await import("../src/db/client");
 const { files } = await import("../src/db/schema/files");
+const { logError } = await import("../src/log-error");
 const { Files } = await import("../src/modules/files/service");
 
 /** Number of the last network from which a test sent a picture. */
@@ -92,8 +111,19 @@ async function upload(headers: Record<string, string> = {}) {
 }
 
 /** Requests a picture. */
-function read(id: string) {
-  return app.handle(new Request(`${ORIGIN}/api/files/${id}`));
+function read(id: string, method = "GET") {
+  return app.handle(new Request(`${ORIGIN}/api/files/${id}`, { method }));
+}
+
+/** Runs an action and returns the text that it writes to the error log. */
+async function readLog(action: () => unknown): Promise<string> {
+  const log = spyOn(console, "error").mockImplementation(() => {});
+  try {
+    await action();
+    return log.mock.calls.flat().join("\n");
+  } finally {
+    log.mockRestore();
+  }
 }
 
 /** Signs an access token. */
@@ -225,4 +255,108 @@ test("the size of the old pictures is measured", async () => {
   const [file] = await db.select().from(files).where(eq(files.id, id));
   expect(file?.size).toBe(PICTURE.length);
   expect(file?.expiresAt).toBeNull();
+});
+
+test("only PNG pictures are accepted", async () => {
+  const jpeg = Buffer.from("ffd8ffe000104a464946000101", "hex");
+  const contents: [BlobPart, string][] = [
+    [jpeg, "image/png"],
+    [jpeg, "image/jpeg"],
+    [PICTURE, "image/jpeg"],
+    ["<svg xmlns='http://www.w3.org/2000/svg'/>", "image/png"],
+    ["", "image/png"],
+  ];
+  for (const [content, type] of contents) {
+    const body = new FormData();
+    body.append("file", new File([content], "a.png", { type }));
+    const request = new Request(`${ORIGIN}/api/files`, {
+      method: "POST",
+      body,
+    });
+    expect((await app.handle(request)).status).toBe(422);
+  }
+  expect(objects.size).toBe(0);
+});
+
+test("a HEAD request tells whether a picture exists", async () => {
+  const { id } = (await upload()).body;
+  const log = await readLog(async () => {
+    const response = await read(id, "HEAD");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/png");
+    expect(await response.text()).toBe("");
+    expect((await read(crypto.randomUUID(), "HEAD")).status).toBe(404);
+    await Bun.sleep(20);
+  });
+  expect(log).toBe("");
+});
+
+test("a canceled download stops the reading of the picture", async () => {
+  await db.insert(files).values({ id: ENDLESS_ID, type: "image/png" });
+  const log = await readLog(async () => {
+    await using server = Bun.serve({
+      port: 0,
+      fetch: (request) => app.handle(request),
+    });
+    const url = new URL(`/api/files/${ENDLESS_ID}`, server.url);
+    const download = new AbortController();
+    const response = await fetch(url, { signal: download.signal });
+    await response.body?.getReader().read();
+    download.abort();
+    const isStopped = stopped.promise.then(() => true);
+    expect(await Promise.race([isStopped, Bun.sleep(500)])).toBe(true);
+  });
+  expect(log).toBe("");
+});
+
+test("the log contains the errors without the ids of the pictures", async () => {
+  const { id } = (await upload()).body;
+  objects.clear();
+  await db.update(files).set({ size: 0 });
+  const measured = await readLog(() => Files.measure());
+  expect(measured).toContain("Failed to measure a file: Error [S3Error]");
+  expect(measured).not.toContain(id);
+  const returned = await readLog(async () => {
+    const reading = (await read(id)).arrayBuffer();
+    expect(await reading.catch(() => null)).toBeNull();
+  });
+  expect(returned).toContain("Failed to read a picture: Error [S3Error]");
+  expect(returned).not.toContain(id);
+  await db.execute(
+    sql.raw(`alter table files add constraint broken check (id <> '${id}')
+      not valid`),
+  );
+  try {
+    const failed = await readLog(async () => {
+      await db
+        .update(files)
+        .set({ type: "image/webp" })
+        .where(eq(files.id, id))
+        .catch((reason) => logError("Failed", reason));
+    });
+    expect(failed).toContain("23514");
+    expect(failed).not.toContain(id);
+  } finally {
+    await db.execute(sql`alter table files drop constraint broken`);
+  }
+});
+
+test("only the failures of the service get into the log", async () => {
+  const cookie = "better-auth.session_token=broken";
+  const failed = await readLog(async () => {
+    expect((await upload({ cookie, origin: ORIGIN })).status).toBe(500);
+  });
+  expect(failed).toContain("Auth API answered with status 500");
+  const rejected = await readLog(async () => {
+    expect((await read("text")).status).toBe(422);
+    expect((await read(crypto.randomUUID())).status).toBe(404);
+    expect((await read("a/b")).status).toBe(404);
+    const request = new Request(`${ORIGIN}/api/files`, {
+      method: "POST",
+      headers: { "content-type": "text/plain" },
+      body: "text",
+    });
+    expect((await app.handle(request)).status).toBe(415);
+  });
+  expect(rejected).toBe("");
 });

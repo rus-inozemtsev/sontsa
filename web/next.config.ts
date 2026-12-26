@@ -2,6 +2,7 @@
  * @see https://www.fumadocs.dev/docs/mdx/next
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
+ * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
  * @see https://nextjs.org/docs/app/guides/static-exports
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/pageExtensions
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/webpack
@@ -52,6 +53,12 @@ const website: NextConfig = {
     { source: "/en/:path+", destination: "/:path+", permanent: true },
   ],
   headers: () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Strict-Transport-Security", value: "max-age=63072000" },
+      ],
+    },
     ...[EDITOR_PATH, MOBILE_PATH].map((source) => ({
       source,
       headers: [
