@@ -17,14 +17,32 @@ function required(name: string): string {
   return value;
 }
 
+/**
+ * Reads a required environment variable with a list of values.
+ *
+ * - splits the variable by commas and removes the spaces around the values
+ * - throws an error if the list has no values
+ * - returns the values
+ */
+function requiredList(name: string): string[] {
+  const values = required(name)
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  if (values.length === 0) {
+    throw new Error(`Environment variable ${name} has no values`);
+  }
+  return values;
+}
+
 /** Settings of the service. All of them come from the environment. */
 export const env = {
   /** Connection string of the Postgres database. */
   databaseUrl: required("DATABASE_URL"),
   /** Address of the auth API. */
   authApiUrl: required("AUTH_API_URL"),
-  /** Issuer of the access tokens. */
-  authIssuer: required("AUTH_ISSUER"),
+  /** Accepted issuers of the access tokens. */
+  authIssuers: requiredList("AUTH_ISSUER"),
   /** Origin of the website. It is also the audience of the access tokens. */
   publicUrl: new URL(required("PUBLIC_URL")).origin,
   /** Object storage with the shared pictures. */

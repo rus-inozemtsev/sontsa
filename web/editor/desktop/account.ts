@@ -7,7 +7,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { createStore, useStore } from "@/editor/store";
 
 /** Page where the user changes the profile. */
-const ACCOUNT_URL = "https://auth.plotno.by";
+const ACCOUNT_URL = "https://account.plotno.by";
 
 /** Shortest time between two requests of the profile, in milliseconds. */
 const REFRESH_INTERVAL = 15 * 60 * 1000;
