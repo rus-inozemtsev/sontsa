@@ -9,6 +9,7 @@ export const CAPTURE_ACTIONS: GlobalAction[] = IS_MAC
   ? [
       { id: "screen", action: "Capture the screen" },
       { id: "area", action: "Capture an area or a window" },
+      { id: "scroll", action: "Capture a scrolling window" },
     ]
   : [];
 

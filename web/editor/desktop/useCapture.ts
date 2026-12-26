@@ -7,13 +7,17 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { applyTheme } from "@/editor/appearance";
+import type { ScrollEnd } from "@/editor/desktop/ScrollEndNotice";
 import { getPixelScale, loadImage } from "@/editor/image";
 
 /** Event that tells that there is a new screenshot. */
 const TAKEN_EVENT = "capture-taken";
 
+/** Result of a capture with scrolling. */
+type ScrollResult = { isScrolled: boolean; end: ScrollEnd | null };
+
 /** Screenshot with its width on the screen. */
-type Picture = { url: string; width: number };
+type Picture = ScrollResult & { url: string; width: number };
 
 /** State and actions of the dialog about a new screenshot. */
 export type Capture = ReturnType<typeof useCapture>;
@@ -32,8 +36,9 @@ function show() {
  * - reads each new screenshot and applies the current theme
  * - runs the decision of the user and removes the picture
  * - keeps the picture if the decision fails
+ * - calls the handler when a new screenshot replaces the previous one
  */
-export function useCapture() {
+export function useCapture(onLoad: () => void) {
   const [picture, setPicture] = useState<Picture | null>(null);
   const [isCopyFailed, setIsCopyFailed] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -46,6 +51,7 @@ export function useCapture() {
     if (bytes.byteLength === 0) {
       return;
     }
+    const result = await invoke<ScrollResult>("get_scroll_result");
     const url = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
     let width: number;
     try {
@@ -61,7 +67,8 @@ export function useCapture() {
     }
     applyTheme();
     setIsCopyFailed(false);
-    setPicture({ url, width });
+    setPicture({ ...result, url, width });
+    onLoad();
   });
 
   /** Runs a command and removes the picture, or calls the handler of a failure. */
