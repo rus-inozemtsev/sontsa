@@ -11,7 +11,6 @@ import { ScrollEndNotice } from "@/editor/desktop/ScrollEndNotice";
 import { ScrollStrip } from "@/editor/desktop/ScrollStrip";
 import { type Capture, useCapture } from "@/editor/desktop/useCapture";
 import { usePictureDrag } from "@/editor/desktop/usePictureDrag";
-import { useScrollStrip } from "@/editor/desktop/useScrollStrip";
 import { Key } from "@/editor/Key";
 import { isCommandHeld } from "@/editor/platform";
 import { useStart } from "@/editor/useStart";
@@ -111,8 +110,8 @@ function CaptureDialog({ capture }: { capture: Capture }) {
 
 /** Renders the strip while a window is captured, and the dialog about a new screenshot otherwise. */
 function CaptureWindow() {
-  const { strip, close, cancel, finish } = useScrollStrip();
-  const capture = useCapture(close);
+  const capture = useCapture();
+  const { strip, cancel, finish } = capture.scroll;
   return strip ? (
     <ScrollStrip {...strip} onCancel={cancel} onDone={finish} />
   ) : (

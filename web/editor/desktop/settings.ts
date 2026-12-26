@@ -7,6 +7,8 @@ import { invoke } from "@tauri-apps/api/core";
 
 /** Settings of the app. The shortcuts are stored by the ids of their actions. */
 type Settings = {
+  /** Ids of the actions that the system supports. */
+  actions: string[];
   shortcuts: Record<string, string>;
   isLaunchedAtLogin: boolean;
   version: string;
@@ -14,6 +16,7 @@ type Settings = {
 
 /** Settings that were loaded last. */
 let settings: Settings = {
+  actions: [],
   shortcuts: {},
   isLaunchedAtLogin: false,
   version: "",

@@ -2,17 +2,17 @@
  * @see https://v2.tauri.app/develop/calling-rust/
  * @see https://v2.tauri.app/develop/calling-frontend/#event-system
  */
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { applyTheme } from "@/editor/appearance";
+import { applyTheme, isDarkTheme } from "@/editor/appearance";
 import { getShortcutLabel } from "@/editor/desktop/shortcuts";
 
-/** Event with the state of the strip, or with null when the strip is removed. */
+/** Event with the state of the strip. */
 const STRIP_EVENT = "scroll-strip";
 
-/** State of the strip in the native part of the app. */
-type Strip = { isTooFast: boolean; shortcut: string | null };
+/** State of the strip in the native part of the app. Each capture has its own number. */
+type Strip = { capture: number; isTooFast: boolean; shortcut: string | null };
 
 /** Runs a command of the capture and logs its failure. */
 function run(command: string, options?: Record<string, unknown>) {
@@ -24,16 +24,22 @@ function run(command: string, options?: Record<string, unknown>) {
 /**
  * Connects the strip of a capture with scrolling to the native part of the app.
  *
- * - applies the current theme and shows the window when the strip appears
+ * - applies the current theme and shows the window at the start of each capture
+ * - calls the handler when the state of the strip changes
  * - returns the state of the strip, or null while no window is captured
  */
-export function useScrollStrip() {
+export function useScrollStrip(onChange: () => void) {
   const [strip, setStrip] = useState<Strip | null>(null);
-  const isShown = strip !== null;
+  const capture = strip?.capture;
+
+  const update = useEffectEvent((next: Strip) => {
+    setStrip(next);
+    onChange();
+  });
 
   useEffect(() => {
-    const subscription = listen<Strip | null>(STRIP_EVENT, ({ payload }) =>
-      setStrip(payload),
+    const subscription = listen<Strip>(STRIP_EVENT, ({ payload }) =>
+      update(payload),
     );
     return () => {
       subscription.then((stop) => stop());
@@ -41,12 +47,11 @@ export function useScrollStrip() {
   }, []);
 
   useEffect(() => {
-    if (isShown) {
+    if (capture !== undefined) {
       applyTheme();
-      const isDark = document.documentElement.dataset.theme === "app-dark";
-      run("show_scroll_strip", { isDark });
+      run("show_scroll_strip", { isDark: isDarkTheme() });
     }
-  }, [isShown]);
+  }, [capture]);
 
   return {
     strip: strip && {

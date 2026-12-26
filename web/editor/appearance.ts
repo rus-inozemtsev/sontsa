@@ -36,6 +36,11 @@ export function applyTheme() {
   applyOutside(theme, isDark);
 }
 
+/** Tells whether the colors of the document are dark. */
+export function isDarkTheme() {
+  return document.documentElement.dataset.theme === "app-dark";
+}
+
 /**
  * Changes the theme.
  *
