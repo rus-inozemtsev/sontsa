@@ -6,26 +6,22 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { applyTheme, isDarkTheme } from "@/editor/appearance";
-import type { ScrollEnd } from "@/editor/desktop/ScrollEndNotice";
-import { useScrollStrip } from "@/editor/desktop/useScrollStrip";
+import { applyTheme } from "@/editor/appearance";
 import { getPixelScale, loadImage } from "@/editor/image";
 
-/** Event that tells that the page has to read the screenshot. */
+/** Event that tells that there is a new screenshot. */
 const TAKEN_EVENT = "capture-taken";
 
-/** Result of a capture with scrolling. */
-type ScrollResult = { isScrolled: boolean; end: ScrollEnd | null };
-
 /** Screenshot with its width on the screen. */
-type Picture = ScrollResult & { url: string; width: number };
+type Picture = { url: string; width: number };
 
 /** State and actions of the dialog about a new screenshot. */
 export type Capture = ReturnType<typeof useCapture>;
 
 /** Shows the window of the dialog in the colors of its page. */
 function show() {
-  invoke("show_capture", { isDark: isDarkTheme() }).catch((error) =>
+  const isDark = document.documentElement.dataset.theme === "app-dark";
+  invoke("show_capture", { isDark }).catch((error) =>
     console.error("Failed to show the screenshot:", error),
   );
 }
@@ -36,7 +32,6 @@ function show() {
  * - reads each new screenshot and applies the current theme
  * - runs the decision of the user and removes the picture
  * - keeps the picture if the decision fails
- * - while a window is captured with scrolling — returns the strip and does not change the picture
  */
 export function useCapture() {
   const [picture, setPicture] = useState<Picture | null>(null);
@@ -44,22 +39,13 @@ export function useCapture() {
   const [isDragging, setIsDragging] = useState(false);
   const lastRequest = useRef(0);
 
-  const scroll = useScrollStrip(() => {
-    lastRequest.current++;
-  });
-
-  /**
-   * Reads the screenshot that waits for the decision.
-   *
-   * - applies the current theme and shows the screenshot in place of the previous one
-   * - does nothing if a newer screenshot is being read or a new strip is shown
-   */
-  async function read(request: number) {
+  /** Reads the screenshot that waits for the decision, unless a newer one is being read. */
+  const load = useEffectEvent(async () => {
+    const request = ++lastRequest.current;
     const bytes = await invoke<ArrayBuffer>("read_capture");
     if (bytes.byteLength === 0) {
       return;
     }
-    const result = await invoke<ScrollResult>("get_scroll_result");
     const url = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
     let width: number;
     try {
@@ -75,20 +61,7 @@ export function useCapture() {
     }
     applyTheme();
     setIsCopyFailed(false);
-    setPicture({ ...result, url, width });
-  }
-
-  /** Starts to read the screenshot and removes the strip when it is read. */
-  const load = useEffectEvent(async () => {
-    const request = ++lastRequest.current;
-    try {
-      await read(request);
-    } catch (error) {
-      console.error("Failed to read the screenshot:", error);
-    }
-    if (request === lastRequest.current) {
-      scroll.close();
-    }
+    setPicture({ url, width });
   });
 
   /** Runs a command and removes the picture, or calls the handler of a failure. */
@@ -122,7 +95,10 @@ export function useCapture() {
   }
 
   useEffect(() => {
-    const update = () => load();
+    const update = () =>
+      load().catch((error) =>
+        console.error("Failed to read the screenshot:", error),
+      );
     const subscription = listen(TAKEN_EVENT, update);
     subscription.then(update);
     return () => {
@@ -137,7 +113,6 @@ export function useCapture() {
   }, [picture]);
 
   return {
-    scroll,
     picture,
     isCopyFailed,
     isDragging,

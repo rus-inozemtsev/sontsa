@@ -7,8 +7,6 @@
 import { useEffect, useEffectEvent } from "react";
 import { watchAppearance } from "@/editor/appearance";
 import { Button } from "@/editor/components/ui/button";
-import { ScrollEndNotice } from "@/editor/desktop/ScrollEndNotice";
-import { ScrollStrip } from "@/editor/desktop/ScrollStrip";
 import { type Capture, useCapture } from "@/editor/desktop/useCapture";
 import { usePictureDrag } from "@/editor/desktop/usePictureDrag";
 import { Key } from "@/editor/Key";
@@ -29,17 +27,14 @@ function isButtonKey({ code, target }: KeyboardEvent) {
  * Renders the dialog about a new screenshot.
  *
  * - shows the whole picture and never makes it larger than it is on the screen
- * - fits a picture of a scrolled window to the width and lets the user scroll it
  * - Enter opens the picture in the editor, Command+C copies it, Escape discards it
  * - a drag of the picture passes it to another app, the keys do nothing during the drag
  * - removes the focus from the buttons for each new picture
- * - tells why a capture with scrolling has ended early
  * - after a failed copy — shows the error between the picture and the buttons
  */
 function CaptureDialog({ capture }: { capture: Capture }) {
   const { picture, isCopyFailed, isDragging } = capture;
   const { show, open, copy, discard, drag } = capture;
-  const isScrolled = picture?.isScrolled ?? false;
   const dragHandlers = usePictureDrag(drag);
 
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -67,33 +62,26 @@ function CaptureDialog({ capture }: { capture: Capture }) {
       <header className="window-header">
         <span className="window-name">Sontsa</span>
       </header>
-      <div
-        key={picture?.url}
-        tabIndex={isScrolled ? 0 : undefined}
-        className={`flex min-h-0 flex-1 justify-center bg-canvas p-4 outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 focus-visible:ring-inset ${isScrolled ? "items-start overflow-y-auto" : "items-center"}`}
-      >
+      <div className="flex min-h-0 flex-1 items-center justify-center bg-canvas p-4">
         {picture && (
           <img
+            key={picture.url}
             src={picture.url}
             style={{ maxWidth: `min(100%, ${picture.width}px)` }}
             alt="Screenshot"
             draggable={false}
             onLoad={show}
             {...dragHandlers}
-            className={`border ${isScrolled ? "" : "max-h-full"}`}
+            className="max-h-full border"
           />
         )}
       </div>
-      {picture?.end && <ScrollEndNotice reason={picture.end} />}
       {isCopyFailed && (
         <p role="alert" className="ui-error px-4 pt-3">
           The picture was not copied. Try again or open it in the editor.
         </p>
       )}
-      <div
-        key={`${picture?.url}-buttons`}
-        className="flex items-center gap-2 px-4 py-3"
-      >
+      <div key={picture?.url} className="flex items-center gap-2 px-4 py-3">
         <Button variant="quiet" className="mr-auto -ml-3" onClick={discard}>
           Discard <Key>Esc</Key>
         </Button>
@@ -108,15 +96,9 @@ function CaptureDialog({ capture }: { capture: Capture }) {
   );
 }
 
-/** Renders the strip while a window is captured, and the dialog about a new screenshot otherwise. */
+/** Connects the dialog about a new screenshot to the app. */
 function CaptureWindow() {
-  const capture = useCapture();
-  const { strip, cancel, finish } = capture.scroll;
-  return strip ? (
-    <ScrollStrip {...strip} onCancel={cancel} onDone={finish} />
-  ) : (
-    <CaptureDialog capture={capture} />
-  );
+  return <CaptureDialog capture={useCapture()} />;
 }
 
 /** Renders the page of the window with the dialog about a new screenshot. */

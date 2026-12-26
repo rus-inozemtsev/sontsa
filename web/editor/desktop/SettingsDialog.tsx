@@ -32,7 +32,7 @@ export function SettingsDialog({
   returnFocusRef,
 }: DialogState) {
   const [error, setError] = useState("");
-  const { actions, shortcuts, isLaunchedAtLogin, version } = useSettings();
+  const { shortcuts, isLaunchedAtLogin, version } = useSettings();
 
   /** Applies a change and shows its error. */
   async function change(run: () => Promise<void>) {
@@ -69,16 +69,14 @@ export function SettingsDialog({
       <div className="ui-settings">
         <section>
           <h3>Keys in any app</h3>
-          {GLOBAL_ACTIONS.filter(({ id }) => actions.includes(id)).map(
-            ({ id, action }) => (
-              <ShortcutField
-                key={id}
-                action={action}
-                shortcut={shortcuts[id] ?? ""}
-                onChange={(shortcut) => change(() => setShortcut(id, shortcut))}
-              />
-            ),
-          )}
+          {GLOBAL_ACTIONS.map(({ id, action }) => (
+            <ShortcutField
+              key={id}
+              action={action}
+              shortcut={shortcuts[id] ?? ""}
+              onChange={(shortcut) => change(() => setShortcut(id, shortcut))}
+            />
+          ))}
           {error && (
             <p role="alert" className="ui-error">
               {error}
