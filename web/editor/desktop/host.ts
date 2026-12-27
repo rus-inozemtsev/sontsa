@@ -36,7 +36,7 @@ export const desktopHost: Host = {
   apiOrigin: "https://sontsa.plotno.by",
   getAccessToken,
   permanentLinkHint: "Links that you share after signing in have no time limit",
-  getStorageHint: () => "Your pictures are kept here, on this computer only",
+  getStorageHint: () => "Your canvases are kept here, on this computer only",
   newKeys: byPlatform("⌘N", "Ctrl+N"),
   isNewShortcut: (event) =>
     event.code === "KeyN" &&

@@ -87,7 +87,7 @@ async function readPicture(transaction: IDBTransaction, id: string) {
     transaction.objectStore("pictures").get(id),
   );
   if (!picture) {
-    throw new Error(getTranslator().t("The picture does not exist any more"));
+    throw new Error(getTranslator().t("The canvas does not exist any more"));
   }
   return picture;
 }
@@ -248,7 +248,7 @@ export const browserStorage: SnapshotStorage = {
     );
     if (!record) {
       throw new Error(
-        getTranslator().t("The image of the picture is not found"),
+        getTranslator().t("The image of the canvas is not found"),
       );
     }
     return record.image;

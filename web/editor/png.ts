@@ -171,7 +171,7 @@ export async function renderPng(
     canvas.toBlob(resolve, "image/png"),
   );
   if (!blob) {
-    throw new Error(getTranslator().t("The picture cannot be encoded"));
+    throw new Error(getTranslator().t("The canvas cannot be encoded"));
   }
   return blob.arrayBuffer();
 }

@@ -49,7 +49,7 @@ async function prepareRestart() {
     await invoke("mark_restart");
     return true;
   } catch (error) {
-    await showError(error, "Failed to save the picture before the update");
+    await showError(error, "Failed to save the canvas before the update");
     return false;
   }
 }

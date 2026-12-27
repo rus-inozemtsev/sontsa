@@ -224,13 +224,13 @@ export function SnapshotPanel({
         className={`flex h-full flex-col gap-1 px-2 pb-3 ${isWide ? `w-sidebar max-lg:absolute max-lg:bottom-0 max-lg:left-0 max-lg:z-10 max-lg:h-auto max-lg:rounded-r-panel max-lg:border-y max-lg:border-r max-lg:bg-surface max-lg:pt-2 max-lg:shadow-lg ${overlayTop}` : "pointer-coarse:px-0.5"} ${hasWindowHeader ? "" : "pt-2"}`}
       >
         <section
-          aria-label={t("Recent pictures")}
+          aria-label={t("Recent canvases")}
           className="flex min-h-0 flex-1 flex-col gap-1"
           onKeyDown={handleKeyDown}
         >
           {isWide && (
             <h2 className="flex h-control shrink-0 items-center px-2 font-medium">
-              {t("Pictures")}
+              {t("Canvases")}
             </h2>
           )}
           {PictureActions && <PictureActions isWide={isWide} />}
@@ -285,13 +285,13 @@ export function SnapshotPanel({
                 </div>
               ) : (
                 <WithTooltip
-                  label={t("Restore the deleted picture")}
+                  label={t("Restore the deleted canvas")}
                   side="right"
                 >
                   <Button
                     variant="secondary"
                     size="icon"
-                    aria-label={t("Restore the deleted picture")}
+                    aria-label={t("Restore the deleted canvas")}
                     className="size-8 pointer-coarse:size-touch"
                     onClick={restorePicture}
                   >

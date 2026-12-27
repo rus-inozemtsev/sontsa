@@ -205,8 +205,8 @@ async function storeScene(scene: Scene, shapes: Shape[]) {
     scene.files.clear();
     await storeScene(scene, shapes);
     showError(
-      getTranslator().t("Your changes are saved as a new picture"),
-      "This picture was changed or deleted in another tab",
+      getTranslator().t("Your changes are saved as a new canvas"),
+      "This canvas was changed or deleted in another tab",
     );
     return;
   }
@@ -239,7 +239,7 @@ export function saveScene(scene: Scene, shapes: Shape[]) {
       console.error("Failed to save the picture:", error);
       if (!isErrorShown) {
         isErrorShown = true;
-        showError(error, "Failed to save the picture in the list");
+        showError(error, "Failed to save the canvas in the list");
       }
     },
   );

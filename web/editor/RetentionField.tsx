@@ -44,10 +44,10 @@ export function RetentionField({
 
   return (
     <section>
-      <h3>{t("Keep pictures")}</h3>
+      <h3>{t("Keep canvases")}</h3>
       <div
         role="group"
-        aria-label={t("Keep pictures")}
+        aria-label={t("Keep canvases")}
         className="flex flex-wrap gap-1"
       >
         {PERIODS.map(({ days, label }) => (
@@ -62,7 +62,7 @@ export function RetentionField({
         ))}
       </div>
       <p className="text-muted">
-        {t("Counted from the last change. Pinned pictures are always kept.")}
+        {t("Counted from the last change. Pinned canvases are always kept.")}
       </p>
     </section>
   );

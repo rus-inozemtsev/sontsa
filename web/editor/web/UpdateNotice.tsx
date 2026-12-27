@@ -24,7 +24,7 @@ export function UpdateNotice({ path }: { path: string }) {
       await flushSnapshots();
       activate(ready);
     } catch (error) {
-      await showError(error, "Failed to save the picture before the update");
+      await showError(error, "Failed to save the canvas before the update");
     }
   }
 

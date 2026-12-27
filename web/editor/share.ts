@@ -17,13 +17,13 @@ const UPLOAD_TIMEOUT = 60 * 1000;
 
 /** Text of the error that is shown when the API cannot be reached. */
 const OFFLINE_MESSAGE: Text =
-  "The link needs an internet connection. Check the connection and try again. You can copy or save the picture without it.";
+  "The link needs an internet connection. Check the connection and try again. You can copy or save the canvas without it.";
 
 /** Texts of the errors by the status of the answer. */
 const REJECTION_MESSAGES: Record<number, Text> = {
-  401: "The server does not accept your sign-in. Sign in again and retry. You can copy or save the picture without a link.",
-  429: "You have shared too many pictures today. Try again tomorrow. You can copy or save the picture without a link.",
-  507: "The server has no space for new pictures. Try again later. You can copy or save the picture without a link.",
+  401: "The server does not accept your sign-in. Sign in again and retry. You can copy or save the canvas without a link.",
+  429: "You have shared too many canvases today. Try again tomorrow. You can copy or save the canvas without a link.",
+  507: "The server has no space for new canvases. Try again later. You can copy or save the canvas without a link.",
 };
 
 /** Sends a picture to the API, on behalf of the user if there is an access token. */
@@ -68,7 +68,7 @@ export async function uploadPicture(picture: ArrayBuffer): Promise<SharedLink> {
     throw new Error(
       t(
         REJECTION_MESSAGES[response.status] ??
-          "The picture cannot be uploaded: {status}",
+          "The canvas cannot be uploaded: {status}",
         { status: response.status },
       ),
     );

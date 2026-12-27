@@ -47,17 +47,17 @@ export const getShortcutGroups = (
   const { t } = translator;
   return [
     {
-      title: t("Picture"),
+      title: t("Canvas"),
       hints: [
         getPasteShortcut(translator),
         ...picture,
         { keys: SAVE_KEYS, action: t("Save as PNG") },
-        { keys: COPY_KEYS, action: t("Copy the picture") },
+        { keys: COPY_KEYS, action: t("Copy the canvas") },
         { keys: SHARE_KEYS, action: t("Copy a link") },
       ],
     },
     {
-      title: t("Recent pictures"),
+      title: t("Recent canvases"),
       hints: [
         { keys: PICTURES_KEYS, action: t("Wide or compact panel") },
         { keys: getHost().newKeys, action: t("New canvas") },
@@ -106,7 +106,7 @@ export const getShortcutGroups = (
       hints: [
         {
           keys: byPlatform("⌘0", "Ctrl+0"),
-          action: t("Show the whole picture"),
+          action: t("Show the whole canvas"),
         },
         { keys: byPlatform("⌘1", "Ctrl+Shift+1"), action: t("Actual size") },
         { keys: byPlatform("⌘+ ⌘−", "Ctrl++ Ctrl+−"), action: t("Zoom") },

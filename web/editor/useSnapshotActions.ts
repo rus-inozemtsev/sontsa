@@ -100,7 +100,7 @@ export function useSnapshotActions({
     try {
       await setPinned(id, !isPinned);
     } catch (error) {
-      await showError(error, "Failed to pin the picture");
+      await showError(error, "Failed to pin the canvas");
     }
   }
 
@@ -111,7 +111,7 @@ export function useSnapshotActions({
       await deleteSnapshot(id);
       setDeleted((current) => [...current, { id, wasOpen: id === openId }]);
     } catch (error) {
-      await showError(error, "Failed to delete the picture");
+      await showError(error, "Failed to delete the canvas");
     }
   }
 
@@ -128,7 +128,7 @@ export function useSnapshotActions({
         onOpen(last.id);
       }
     } catch (error) {
-      await showError(error, "Failed to restore the picture");
+      await showError(error, "Failed to restore the canvas");
     }
   }
 

@@ -78,7 +78,7 @@ function CaptureDialog({ capture }: { capture: Capture }) {
       </div>
       {isCopyFailed && (
         <p role="alert" className="ui-error px-4 pt-3">
-          The picture was not copied. Try again or open it in the editor.
+          The image was not copied. Try again or open it in the editor.
         </p>
       )}
       <div key={picture?.url} className="flex items-center gap-2 px-4 py-3">

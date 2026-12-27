@@ -38,7 +38,7 @@ export function MobileHeader({
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b px-1">
       <IconButton
-        label={t("Recent pictures")}
+        label={t("Recent canvases")}
         Icon={Images}
         onClick={onListOpen}
       />
@@ -74,7 +74,7 @@ export function MobileHeader({
             isCompact
             ref={copyButtonRef}
             caption={t("Copy")}
-            label={t("Copy the picture")}
+            label={t("Copy the canvas")}
             Icon={Copy}
             disabled={!canExport}
             action={{ doneCaption: "Copied", run: () => copyPicture(shapes) }}

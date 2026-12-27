@@ -158,7 +158,7 @@ export function usePictures({
         closeScene(loaded.scene);
       }
     } catch (error) {
-      await showError(error, "Failed to open the picture");
+      await showError(error, "Failed to open the canvas");
     }
   }
 
@@ -172,7 +172,7 @@ export function usePictures({
         showWholeScene(loaded);
       }
     } catch (error) {
-      await showError(error, "Failed to restore the last picture");
+      await showError(error, "Failed to restore the last canvas");
     }
   });
 
@@ -280,7 +280,7 @@ export function usePictures({
       );
       await addImage(url, false, { point, scale: frame.scale });
     } catch (error) {
-      await showError(error, "Failed to add the picture");
+      await showError(error, "Failed to add the canvas");
     }
   }
 

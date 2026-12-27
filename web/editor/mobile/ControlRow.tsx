@@ -31,7 +31,7 @@ export function ControlRow({ editor }: { editor: EditorState }) {
         <Button
           variant="quiet"
           aria-label={t(
-            view.zoom === 1 ? "Show the whole picture" : "Show the actual size",
+            view.zoom === 1 ? "Show the whole canvas" : "Show the actual size",
           )}
           className="h-touch tabular-nums"
           onClick={editor.canvas.toggleSize}

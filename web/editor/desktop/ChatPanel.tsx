@@ -274,7 +274,7 @@ export function ChatPanel({
           <p className="text-muted">
             {chat.access === "signing-in"
               ? "Finish the sign-in in the browser"
-              : "Sign in to Claude to discuss your pictures"}
+              : "Sign in to Claude to discuss your canvases"}
           </p>
           <Button variant="secondary" onClick={chat.signIn}>
             {chat.access === "signing-in" ? "Try again" : "Sign in"}

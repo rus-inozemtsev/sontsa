@@ -54,7 +54,7 @@ export function ShareButton({
       ref={ref}
       isCompact={isCompact}
       caption={t("Share")}
-      label={t("Upload the picture and copy the link")}
+      label={t("Upload the canvas and copy the link")}
       keys={SHARE_KEYS}
       Icon={Share2}
       disabled={disabled}

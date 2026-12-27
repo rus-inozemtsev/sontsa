@@ -48,13 +48,13 @@ export function PicturesScreen({
     <section
       ref={screenRef}
       tabIndex={-1}
-      aria-label={t("Recent pictures")}
+      aria-label={t("Recent canvases")}
       className="absolute inset-0 z-10 flex flex-col bg-background outline-none"
     >
       <header className="flex h-14 shrink-0 items-center gap-1 border-b px-1">
         <IconButton label={t("Close")} Icon={ArrowLeft} onClick={onClose} />
         <h2 className="mr-auto truncate text-base font-semibold">
-          {t("Pictures")}
+          {t("Canvases")}
         </h2>
         <IconButton
           label={t("New canvas")}

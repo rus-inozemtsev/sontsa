@@ -33,7 +33,7 @@ async function shareLink(
 async function shareWithClaude(picture: Promise<ArrayBuffer>) {
   await invoke("copy_png", await picture);
   const isConfirmed = await ask({
-    title: "The picture is copied to the clipboard",
+    title: "The canvas is copied to the clipboard",
     text: `Open a chat in Claude and press ${IS_MAC ? "⌘V" : "Ctrl+V"} to paste it.`,
     confirmLabel: "Open Claude",
   });

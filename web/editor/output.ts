@@ -16,7 +16,7 @@ export async function savePicture(shapes: Shape[]) {
   try {
     await getHost().savePicture(await renderPng(shapes));
   } catch (error) {
-    await showError(error, "Failed to save the picture");
+    await showError(error, "Failed to save the canvas");
   }
 }
 

@@ -48,7 +48,7 @@ export const webHost: Host = {
   getAccessToken: async () => null,
   permanentLinkHint: null,
   getStorageHint: ({ t }) =>
-    t("Your pictures are kept here, in this browser only"),
+    t("Your canvases are kept here, in this browser only"),
   newKeys: "N",
   isNewShortcut: ({ code, metaKey, shiftKey, ctrlKey, altKey, target }) =>
     code === "KeyN" &&

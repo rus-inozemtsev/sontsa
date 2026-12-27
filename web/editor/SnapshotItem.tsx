@@ -90,7 +90,7 @@ export function SnapshotItem({
       type="button"
       data-snapshot={id}
       tabIndex={isReachable ? 0 : -1}
-      aria-label={[t("Picture"), time, ...states].join(", ")}
+      aria-label={[t("Canvas"), time, ...states].join(", ")}
       aria-current={isOpen}
       onFocus={onFocus}
       onClick={onOpen}

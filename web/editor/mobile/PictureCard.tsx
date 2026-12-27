@@ -37,7 +37,7 @@ export function PictureCard({
     <li className="flex min-w-0 flex-col">
       <button
         type="button"
-        aria-label={`${t("Picture")}, ${time}`}
+        aria-label={`${t("Canvas")}, ${time}`}
         aria-current={isOpen}
         onClick={onOpen}
         className="flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-control border bg-canvas outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 aria-current:border-foreground"

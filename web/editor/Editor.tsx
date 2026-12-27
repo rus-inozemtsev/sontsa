@@ -115,7 +115,7 @@ export function Editor() {
                 variant="secondary"
                 title={t(
                   view.zoom === 1
-                    ? "Show the whole picture"
+                    ? "Show the whole canvas"
                     : "Show the actual size",
                 )}
                 className="tabular-nums"

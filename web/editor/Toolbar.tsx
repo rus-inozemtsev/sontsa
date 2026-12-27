@@ -281,7 +281,7 @@ export function Toolbar({
           <ActionButton
             ref={copyButtonRef}
             caption={t("Copy")}
-            label={t("Copy the picture")}
+            label={t("Copy the canvas")}
             keys={COPY_KEYS}
             Icon={Copy}
             disabled={!canExport}
