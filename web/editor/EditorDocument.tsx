@@ -9,8 +9,9 @@ import { THEME_SCRIPT } from "@/editor/theme";
 import "@fontsource-variable/manrope";
 import "@/editor/editor.css";
 
+/** Commissioner with vertical metrics that place the center of the capital letters in the center of the line. */
 const commissioner = localFont({
-  src: "../fonts/commissioner.woff2",
+  src: "../fonts/commissioner-interface.woff2",
   weight: "400 700",
   style: "oblique 0deg 12deg",
   display: "swap",
