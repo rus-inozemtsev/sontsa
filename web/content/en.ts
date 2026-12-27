@@ -6,6 +6,7 @@ export const en: Content = {
     "Sontsa is a free, source-available screenshot app for Mac. Capture a screen, a window or an area, add arrows, text and shapes, then copy the picture, save it as PNG or share a link. Every essential has a keyboard shortcut.",
   tagline: "screenshot app",
   footerTitle: "Sontsa — screenshots",
+  stage: "beta",
   docs: "Docs",
   headline: "The screenshot app we always wished we\u00a0had",
   lead: "Capture the screen, point out what matters and send a link. Free, no account needed.",

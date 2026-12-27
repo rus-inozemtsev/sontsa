@@ -23,13 +23,13 @@ type HeaderProps = {
 /**
  * Renders the header of a page.
  *
- * - shows links to the main page and to the studio
+ * - shows links to the main page and to the studio, with the stage of the product between them
  * - shows the link to the documentation in lower case and the language switcher
  * - shows the button that opens the editor in the browser
  * - on a narrow screen — uses two rows and puts the button with a short name into the first one, on the landing page in the color of the product
  */
 export function Header({ content, languages, isLanding }: HeaderProps) {
-  const { locale, docs, openEditor, openEditorShort } = content;
+  const { locale, stage, docs, openEditor, openEditorShort } = content;
   const editorUrl = `${EDITOR_PATH}?lang=${locale}`;
   return (
     <header className="flex shrink-0 flex-col gap-4 md:flex-row md:items-center md:gap-8">
@@ -38,7 +38,12 @@ export function Header({ content, languages, isLanding }: HeaderProps) {
           <Link href={LOCALES[locale].path}>
             <Logo />
           </Link>
-          <StudioLink locale={locale} />
+          <span className="rounded-full border border-brand-text px-2 py-0.5 text-xs font-semibold text-brand-text">
+            {stage}
+          </span>
+          <span className="max-xs:hidden">
+            <StudioLink locale={locale} />
+          </span>
         </div>
         <a
           href={editorUrl}

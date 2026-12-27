@@ -36,6 +36,7 @@ export type Content = {
   description: string;
   tagline: string;
   footerTitle: string;
+  stage: string;
   docs: string;
   headline: string;
   lead: string;
