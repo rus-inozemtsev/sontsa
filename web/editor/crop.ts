@@ -1,9 +1,9 @@
 import { DEFAULT_COLOR } from "@/editor/colors";
+import { growShape } from "@/editor/resize";
 import {
   type Box,
   getBox,
   getCorners,
-  growShape,
   type ImageShape,
   moveShape,
   type Point,

@@ -4,13 +4,13 @@ import {
   getUncropped,
   moveFrame,
 } from "@/editor/crop";
+import { resizeShape } from "@/editor/resize";
+import { getStrokeGeometry } from "@/editor/paths";
 import {
   getBox,
-  getStrokeGeometry,
   type Handle,
   moveShape,
   type Point,
-  resizeShape,
   type Shape,
 } from "@/editor/shapes";
 import type { View } from "@/editor/view";

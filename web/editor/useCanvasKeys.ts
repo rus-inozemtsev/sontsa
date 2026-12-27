@@ -3,9 +3,9 @@
  */
 import { useState } from "react";
 import { growFrame, moveFrame } from "@/editor/crop";
+import { growShape } from "@/editor/resize";
 import {
   getDefaultCorners,
-  growShape,
   isEditable,
   moveShape,
   type Shape,

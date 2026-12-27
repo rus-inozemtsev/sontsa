@@ -12,11 +12,11 @@ import {
 } from "react";
 import { clampPoint, getUncropped } from "@/editor/crop";
 import { type Drag, dragFrame, dragShape } from "@/editor/drag";
+import { getStrokeGeometry } from "@/editor/paths";
 import {
   type ArrowShape,
   END_HANDLE,
   getBox,
-  getStrokeGeometry,
   type Handle,
   isEditable,
   isTooSmall,

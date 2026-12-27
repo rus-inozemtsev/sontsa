@@ -44,16 +44,13 @@ export const FONT_SIZE = 24;
 export const STROKE_WIDTH = 4;
 
 /** Smallest side of a new shape on the screen. */
-const MIN_SIZE = 4;
+export const MIN_SIZE = 4;
 
 /** Size on the screen of a shape that is added with the keyboard. */
 const DEFAULT_SIZE: Size = { width: 160, height: 100 };
 
 /** Length of the lines that form an arrowhead relative to the outline width. */
-const ARROWHEAD_RATIO = 4.5;
-
-/** Angle between an arrow and each line of its arrowhead, in radians. */
-const ARROWHEAD_ANGLE = Math.PI / 6;
+export const ARROWHEAD_RATIO = 4.5;
 
 /** Handle that moves the end point of a shape. */
 export const END_HANDLE: Handle = { x: "end", y: "end" };
@@ -208,101 +205,6 @@ export function placeShape(shape: Shape, start: Point, end?: Point): Shape {
   );
 }
 
-/**
- * Returns the width-to-height ratio that a shape keeps while it is resized.
- *
- * - text and image — their current ratio
- * - rectangle and ellipse — equal sides if the Shift key is pressed
- * - otherwise — no ratio
- */
-function getLockedRatio(shape: Shape, isShiftPressed: boolean) {
-  if (shape.type === "text" || shape.type === "image") {
-    const { width, height } = getBox(shape);
-    return width / height;
-  }
-  if (
-    isShiftPressed &&
-    (shape.type === "rectangle" || shape.type === "ellipse")
-  ) {
-    return 1;
-  }
-  return null;
-}
-
-/**
- * Moves a handle of a shape to a point.
- *
- * - keeps the opposite handle in place
- * - line or arrow with the Shift key — places both ends on the nearest horizontal or vertical
- * - if the ratio is locked — moves the point to the nearest larger box with this ratio
- * - returns the resized shape
- */
-export function resizeShape(
-  shape: Shape,
-  handle: Handle,
-  pointer: Point,
-  isShiftPressed: boolean,
-): Shape {
-  let { x, y } = pointer;
-  const ratio = getLockedRatio(shape, isShiftPressed);
-  const anchor = getHandlePoint(shape, {
-    x: handle.x === "start" ? "end" : "start",
-    y: handle.y === "start" ? "end" : "start",
-  });
-  if (isShiftPressed && isLinear(shape)) {
-    if (Math.abs(x - anchor.x) >= Math.abs(y - anchor.y)) {
-      y = anchor.y;
-    } else {
-      x = anchor.x;
-    }
-  }
-  if (ratio !== null) {
-    const width = Math.max(
-      Math.abs(x - anchor.x),
-      Math.abs(y - anchor.y) * ratio,
-      MIN_SIZE,
-    );
-    x = anchor.x + (x < anchor.x ? -width : width);
-    y = anchor.y + (y < anchor.y ? -width : width) / ratio;
-  }
-
-  const resized = {
-    ...shape,
-    start: { ...shape.start },
-    end: { ...shape.end },
-  };
-  resized[handle.x].x = x;
-  resized[handle.y].y = y;
-  return resized;
-}
-
-/**
- * Changes the size of a shape by an offset.
- *
- * - line or arrow — moves the end point
- * - otherwise — moves the bottom right corner and keeps the smallest side
- * - if the ratio is locked — changes both sides in proportion
- */
-export function growShape(shape: Shape, dx: number, dy: number): Shape {
-  const { start, end } = shape;
-  if (isLinear(shape)) {
-    return { ...shape, end: { x: end.x + dx, y: end.y + dy } };
-  }
-  const { x, y, width, height } = getBox(shape);
-  const ratio = getLockedRatio(shape, false);
-  const growX = ratio === null ? dx : dx + dy * ratio;
-  const growY = ratio === null ? dy : dy + dx / ratio;
-  const corner = {
-    x: x + Math.max(Math.min(width, MIN_SIZE), width + growX),
-    y: y + Math.max(Math.min(height, MIN_SIZE), height + growY),
-  };
-  const handle: Handle = {
-    x: start.x <= end.x ? "end" : "start",
-    y: start.y <= end.y ? "end" : "start",
-  };
-  return resizeShape(shape, handle, corner, false);
-}
-
 /** Returns the start and the end of a new shape with the default size around a point. */
 export function getDefaultCorners(
   type: DrawnType,
@@ -348,68 +250,4 @@ export function replaceText(shape: EditableShape, text: string): Shape {
   const { x, y } = getBox(shape);
   const size = measureText(text, getFontSize(shape));
   return { ...shape, text, ...getCorners({ x, y, ...size }) };
-}
-
-/**
- * Converts a freehand stroke to the geometry of a shape.
- *
- * - finds the bounding box of the points
- * - converts the points to fractions of the box sides
- */
-export function getStrokeGeometry(points: Point[]) {
-  const xs = points.map(({ x }) => x);
-  const ys = points.map(({ y }) => y);
-  const start = { x: Math.min(...xs), y: Math.min(...ys) };
-  const end = { x: Math.max(...xs), y: Math.max(...ys) };
-  const width = end.x - start.x || 1;
-  const height = end.y - start.y || 1;
-  return {
-    start,
-    end,
-    points: points.map(({ x, y }) => ({
-      x: (x - start.x) / width,
-      y: (y - start.y) / height,
-    })),
-  };
-}
-
-/**
- * Builds the smooth SVG path of a freehand stroke.
- *
- * - converts the points from fractions of the box sides to scene coordinates
- * - connects the midpoints of adjacent points with quadratic curves
- * - ends the path at the last point
- */
-export function getStrokePath({ start, end }: Shape, fractions: Point[]) {
-  const points = fractions.map(({ x, y }) => ({
-    x: start.x + x * (end.x - start.x),
-    y: start.y + y * (end.y - start.y),
-  }));
-  const curves = points.slice(1).map((point, index) => {
-    const previous = points[index];
-    const middle = {
-      x: (previous.x + point.x) / 2,
-      y: (previous.y + point.y) / 2,
-    };
-    return `Q ${previous.x} ${previous.y} ${middle.x} ${middle.y}`;
-  });
-  const last = points[points.length - 1];
-  return `M ${points[0].x} ${points[0].y} ${curves.join(" ")} L ${last.x} ${last.y}`;
-}
-
-/**
- * Builds the SVG path of an arrow.
- *
- * - draws a line from the start to the end
- * - draws two arrowhead lines from the end
- */
-export function getArrowPath({ start, end }: Shape, strokeWidth: number) {
-  const length = ARROWHEAD_RATIO * strokeWidth;
-  const angle = Math.atan2(end.y - start.y, end.x - start.x);
-  const [left, right] = [-ARROWHEAD_ANGLE, ARROWHEAD_ANGLE].map((offset) => {
-    const x = end.x - length * Math.cos(angle + offset);
-    const y = end.y - length * Math.sin(angle + offset);
-    return `${x} ${y}`;
-  });
-  return `M ${start.x} ${start.y} L ${end.x} ${end.y} M ${left} L ${end.x} ${end.y} L ${right}`;
 }

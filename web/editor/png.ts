@@ -12,12 +12,11 @@ import { getCanvasFont } from "@/editor/canvasFont";
 import { getTextColor } from "@/editor/colors";
 import { loadImage } from "@/editor/image";
 import { getPictureFrame, type PictureFrame } from "@/editor/pictureFrame";
+import { getStrokePath, getArrowPath } from "@/editor/paths";
 import {
   type ArrowShape,
-  getArrowPath,
   getBox,
   getFontSize,
-  getStrokePath,
   type Shape,
 } from "@/editor/shapes";
 import { getTranslator } from "@/editor/translator";

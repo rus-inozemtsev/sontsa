@@ -2,19 +2,17 @@
  * @see https://bun.sh/docs/test/writing-tests
  */
 import { describe, expect, test } from "bun:test";
+import { growShape, resizeShape } from "@/editor/resize";
+import { getStrokeGeometry, getStrokePath } from "@/editor/paths";
 import {
   getBounds,
   getBox,
   getFontSize,
-  getStrokeGeometry,
-  getStrokePath,
-  growShape,
   type ImageShape,
   isTooSmall,
   moveLayer,
   moveShape,
   placeShape,
-  resizeShape,
   type Shape,
 } from "@/editor/shapes";
 

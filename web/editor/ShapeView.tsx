@@ -3,12 +3,8 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pointer-events
  */
 import { ArrowView } from "@/editor/ArrowView";
-import {
-  getBox,
-  getFontSize,
-  getStrokePath,
-  type Shape,
-} from "@/editor/shapes";
+import { getStrokePath } from "@/editor/paths";
+import { getBox, getFontSize, type Shape } from "@/editor/shapes";
 
 /** Width of the invisible outline that receives pointer events of lines, arrows and freehand strokes, relative to the visible one. */
 const HIT_RATIO = 5;

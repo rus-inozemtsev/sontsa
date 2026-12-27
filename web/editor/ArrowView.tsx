@@ -10,7 +10,8 @@ import {
   PLATE_OPACITY,
 } from "@/editor/arrowLabel";
 import { getTextColor } from "@/editor/colors";
-import { type ArrowShape, getArrowPath } from "@/editor/shapes";
+import { getArrowPath } from "@/editor/paths";
+import { type ArrowShape } from "@/editor/shapes";
 
 type ArrowViewProps = {
   arrow: ArrowShape;
