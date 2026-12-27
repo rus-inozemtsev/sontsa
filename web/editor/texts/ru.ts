@@ -146,8 +146,8 @@ export const ru = {
   "The canvas cannot be uploaded: {status}":
     "Холст не удалось загрузить: {status}",
   "The canvas cannot be encoded": "Холст не удалось преобразовать в PNG",
-  "The image is not saved": "Изображение не сохранено",
-  "The image is not loaded": "Изображение не загружено",
+  "The image is not saved": "Картинка не сохранена",
+  "The image is not loaded": "Картинка не загружена",
   "The browser has blocked the new tab. Allow it and retry.":
     "Браузер не дал открыть новую вкладку. Разрешите её и повторите.",
   "The changes are cancelled": "Изменения отменены",

@@ -150,8 +150,8 @@ export const be: Record<Text, string> = {
   "The canvas cannot be uploaded: {status}":
     "Палатно не ўдалося загрузіць: {status}",
   "The canvas cannot be encoded": "Палатно не ўдалося пераўтварыць у PNG",
-  "The image is not saved": "Відарыс не захаваны",
-  "The image is not loaded": "Відарыс не загружаны",
+  "The image is not saved": "Малюнак не захаваны",
+  "The image is not loaded": "Малюнак не загружаны",
   "The browser has blocked the new tab. Allow it and retry.":
     "Браўзер не даў адкрыць новую ўкладку. Дазвольце яе і паўтарыце.",
   "The changes are cancelled": "Змены адменены",
