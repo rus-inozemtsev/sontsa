@@ -20,12 +20,14 @@ import {
   type Handle,
   isEditable,
   isTooSmall,
+  type Point,
   type Shape,
   STROKE_WIDTH,
   type Tool,
 } from "@/editor/shapes";
 import { finishTextInput } from "@/editor/textInput";
 import type { useCrop } from "@/editor/useCrop";
+import { useShiftKey } from "@/editor/useShiftKey";
 import type { ShapeStore } from "@/editor/useShapes";
 import type { useTextTool } from "@/editor/useTextTool";
 import type { useView } from "@/editor/useView";
@@ -74,6 +76,9 @@ export function usePointerActions({
   const dragRef = useRef<Drag | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
+  /** Last point of the pointer action in scene coordinates. It is empty until the pointer moves. */
+  const lastPointRef = useRef<Point | null>(null);
+
   /** Arrow on which the last press was made with the arrow tool. */
   const pressedArrowRef = useRef<ArrowShape | null>(null);
 
@@ -90,6 +95,7 @@ export function usePointerActions({
     event.stopPropagation();
     svgRef.current!.setPointerCapture(event.pointerId);
     dragRef.current = drag;
+    lastPointRef.current = null;
     setIsDragging(true);
   }
 
@@ -293,9 +299,18 @@ export function usePointerActions({
         setCropDraft({ ...cropDraft, frame });
       }
     } else {
-      updateShape(dragShape(drag, getPoint(event), event.shiftKey));
+      const point = getPoint(event);
+      lastPointRef.current = point;
+      updateShape(dragShape(drag, point, event.shiftKey));
     }
   }
+
+  useShiftKey((isPressed) => {
+    const drag = dragRef.current;
+    if (drag?.type === "resize" && lastPointRef.current) {
+      updateShape(dragShape(drag, lastPointRef.current, isPressed));
+    }
+  });
 
   /**
    * Finishes the pointer action.
