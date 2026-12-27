@@ -114,7 +114,7 @@ export function useCanvasChat(
     }
     const { frame } = movesRef.current;
     if (!frame) {
-      throw new Error("The user has opened another picture");
+      throw new Error("The user has opened another canvas");
     }
     if (isShapeBusy(id)) {
       throw new Error("The user is changing this object now");

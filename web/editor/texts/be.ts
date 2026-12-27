@@ -129,6 +129,7 @@ export const be: Record<Text, string> = {
   "Failed to delete the canvas": "Не ўдалося выдаліць палатно",
   "Failed to restore the canvas": "Не ўдалося вярнуць палатно",
   "Failed to add the image": "Не ўдалося дадаць малюнак",
+  "Failed to open the image": "Не ўдалося адкрыць малюнак",
   "Failed to open the canvas": "Не ўдалося адкрыць палатно",
   "Failed to restore the last canvas": "Не ўдалося адкрыць апошняе палатно",
   "Failed to add the canvas": "Не ўдалося дадаць палатно",

@@ -125,6 +125,7 @@ export const ru = {
   "Failed to delete the canvas": "Не удалось удалить холст",
   "Failed to restore the canvas": "Не удалось вернуть холст",
   "Failed to add the image": "Не удалось добавить картинку",
+  "Failed to open the image": "Не удалось открыть картинку",
   "Failed to open the canvas": "Не удалось открыть холст",
   "Failed to restore the last canvas": "Не удалось открыть последний холст",
   "Failed to add the canvas": "Не удалось добавить холст",

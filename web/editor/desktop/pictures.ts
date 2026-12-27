@@ -17,7 +17,7 @@ async function takeOpenedPictures(listener: PictureListener) {
       await listener(url);
     }
   } catch (error) {
-    await showError(error, "Failed to open the canvas");
+    await showError(error, "Failed to open the image");
   }
 }
 
