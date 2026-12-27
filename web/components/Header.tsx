@@ -27,6 +27,7 @@ type HeaderProps = {
  * - shows the link to the documentation in lower case and the language switcher
  * - shows the button that opens the editor in the browser
  * - on a narrow screen — uses two rows and puts the button with a short name into the first one, on the landing page in the color of the product
+ * - on the narrowest screen — hides the link to the studio
  */
 export function Header({ content, languages, isLanding }: HeaderProps) {
   const { locale, stage, docs, openEditor, openEditorShort } = content;
