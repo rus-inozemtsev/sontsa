@@ -25,7 +25,7 @@ export function ShortcutsDialog({
         {groups.map(({ title, hints }) => (
           <section key={title} className="flex flex-col gap-3">
             <h3 className="font-semibold">{title}</h3>
-            <dl className="ui-keys">
+            <dl className="ui-keys items-center">
               {hints.map(({ keys, action }) => (
                 <div key={action}>
                   <dt className="w-40">

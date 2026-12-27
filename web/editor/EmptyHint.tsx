@@ -29,7 +29,7 @@ export function EmptyHint({ hints, action }: EmptyHintProps) {
         </span>
       </h1>
       {action && <div className="pointer-events-auto">{action}</div>}
-      <dl className="ui-keys text-muted pointer-coarse:hidden">
+      <dl className="ui-keys items-center text-muted pointer-coarse:hidden">
         {hints.map(({ action, keys }) => (
           <div key={action}>
             <dt>

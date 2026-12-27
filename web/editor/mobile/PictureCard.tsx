@@ -54,9 +54,7 @@ export function PictureCard({
         )}
       </button>
       <div className="flex items-center">
-        <span className="mr-auto truncate text-xs text-muted tabular-nums">
-          {time}
-        </span>
+        <span className="mr-auto truncate text-xs text-muted">{time}</span>
         {getActiveLink(snapshot) && (
           <IconButton
             label={t("Copy the link")}
