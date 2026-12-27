@@ -113,16 +113,14 @@ export function SnapshotItem({
   return (
     <li
       {...handlers}
-      className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-1.5" : ""} ${isOpen ? "bg-selected" : ""}`}
+      className={`group rounded-control select-none hover:bg-hover ${isWide ? "p-2" : ""} ${isOpen ? "bg-selected" : ""}`}
     >
       <WithTooltip label={time} side="right" isNamed={isWide}>
         {button}
       </WithTooltip>
       {isWide && (
-        <div className="flex min-h-7 items-center gap-0.5 pt-1 pl-1">
-          <span className="mr-auto text-xs text-muted tabular-nums">
-            {time}
-          </span>
+        <div className="flex min-h-7 items-center gap-0.5 pt-1">
+          <span className="mr-auto text-xs text-muted">{time}</span>
           <div className="hidden group-focus-within:flex group-hover:flex pointer-coarse:flex">
             <ItemButton title={t("Delete")} onClick={onDelete}>
               <Trash2 />
