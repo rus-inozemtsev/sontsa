@@ -36,7 +36,7 @@ export type Drag = ShapeDrag | CropDrag | PanDrag;
 export function dragShape(
   drag: ShapeDrag,
   point: Point,
-  isProportional: boolean,
+  isShiftPressed: boolean,
 ): Shape {
   if (drag.type === "stroke") {
     drag.points.push(point);
@@ -46,7 +46,7 @@ export function dragShape(
     const { shape, from } = drag;
     return moveShape(shape, point.x - from.x, point.y - from.y);
   }
-  return resizeShape(drag.shape, drag.handle, point, isProportional);
+  return resizeShape(drag.shape, drag.handle, point, isShiftPressed);
 }
 
 /** Returns the crop frame changed by a pointer action. */

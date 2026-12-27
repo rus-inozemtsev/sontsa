@@ -233,6 +233,7 @@ function getLockedRatio(shape: Shape, isShiftPressed: boolean) {
  * Moves a handle of a shape to a point.
  *
  * - keeps the opposite handle in place
+ * - line or arrow with the Shift key — places both ends on the nearest horizontal or vertical
  * - if the ratio is locked — moves the point to the nearest larger box with this ratio
  * - returns the resized shape
  */
@@ -244,11 +245,18 @@ export function resizeShape(
 ): Shape {
   let { x, y } = pointer;
   const ratio = getLockedRatio(shape, isShiftPressed);
+  const anchor = getHandlePoint(shape, {
+    x: handle.x === "start" ? "end" : "start",
+    y: handle.y === "start" ? "end" : "start",
+  });
+  if (isShiftPressed && isLinear(shape)) {
+    if (Math.abs(x - anchor.x) >= Math.abs(y - anchor.y)) {
+      y = anchor.y;
+    } else {
+      x = anchor.x;
+    }
+  }
   if (ratio !== null) {
-    const anchor = getHandlePoint(shape, {
-      x: handle.x === "start" ? "end" : "start",
-      y: handle.y === "start" ? "end" : "start",
-    });
     const width = Math.max(
       Math.abs(x - anchor.x),
       Math.abs(y - anchor.y) * ratio,

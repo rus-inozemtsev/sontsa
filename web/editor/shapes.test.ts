@@ -135,6 +135,24 @@ describe("resizeShape", () => {
     expect(width).toBe(height);
   });
 
+  test("makes a line and an arrow horizontal or vertical if the Shift key is pressed", () => {
+    for (const type of ["line", "arrow"] as const) {
+      const shape: Shape = { ...rectangle, type };
+      const { start } = shape;
+      const wide = { x: start.x + 50, y: start.y - 40 };
+      const tall = { x: start.x - 40, y: start.y + 50 };
+      expect(resizeShape(shape, end, wide, true).end).toEqual({
+        x: wide.x,
+        y: start.y,
+      });
+      expect(resizeShape(shape, end, tall, true).end).toEqual({
+        x: start.x,
+        y: tall.y,
+      });
+      expect(resizeShape(shape, end, wide, false).end).toEqual(wide);
+    }
+  });
+
   test("keeps the ratio of an image and the opposite corner", () => {
     const resized = resizeShape(
       image,
