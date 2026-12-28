@@ -1,1 +1,0 @@
-- Always follow the Elysia best practices: https://elysiajs.com/essential/best-practice.md
