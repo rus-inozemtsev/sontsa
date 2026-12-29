@@ -25,6 +25,8 @@ type WindowDialogProps = DialogState & {
   isWide?: boolean;
   isShortcut?: (event: KeyboardEvent) => boolean;
   buttons?: ReactNode;
+  /** Element that receives the focus when the dialog opens. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 };
 
@@ -33,7 +35,7 @@ type WindowDialogProps = DialogState & {
  *
  * - opens or closes the dialog with a shortcut
  * - ignores the shortcut while another dialog is open
- * - shows the given buttons and moves the focus to them
+ * - shows the given buttons and moves the focus to the given element or to the first of them
  * - without the given buttons — shows the one that closes the dialog and moves the focus to the dialog
  * - keeps the keyboard events of the open dialog away from the editor
  */
@@ -45,6 +47,7 @@ export function WindowDialog({
   isWide = false,
   isShortcut,
   buttons,
+  initialFocusRef,
   children,
 }: WindowDialogProps) {
   const { t } = useTranslator();
@@ -74,7 +77,7 @@ export function WindowDialog({
         <Dialog.Backdrop className="fixed inset-0 z-20 bg-shade" />
         <Dialog.Popup
           ref={popupRef}
-          initialFocus={buttons ? undefined : popupRef}
+          initialFocus={initialFocusRef ?? (buttons ? undefined : popupRef)}
           finalFocus={returnFocusRef}
           onKeyDown={(event) => {
             if (event.key !== "Escape") {

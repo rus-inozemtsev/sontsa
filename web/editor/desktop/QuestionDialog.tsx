@@ -16,6 +16,7 @@ import { WindowDialog } from "@/editor/WindowDialog";
 export function QuestionDialog() {
   const question = useStore(questionStore);
   const returnFocusRef = useRef<HTMLElement>(null);
+  const confirmRef = useRef<HTMLButtonElement>(null);
   if (!question) {
     return null;
   }
@@ -26,13 +27,18 @@ export function QuestionDialog() {
       isOpen
       onOpenChange={() => answer(false)}
       returnFocusRef={returnFocusRef}
+      initialFocusRef={confirmRef}
       buttons={
         <>
-          <Button variant="primary" onClick={() => answer(true)}>
-            {confirmLabel}
-          </Button>
           <Button variant="secondary" onClick={() => answer(false)}>
             Cancel
+          </Button>
+          <Button
+            ref={confirmRef}
+            variant="primary"
+            onClick={() => answer(true)}
+          >
+            {confirmLabel}
           </Button>
         </>
       }
