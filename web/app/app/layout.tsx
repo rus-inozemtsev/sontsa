@@ -4,6 +4,7 @@
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-viewport
  */
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@/components/Analytics";
 import { EditorDocument } from "@/editor/EditorDocument";
 import { THEME_COLORS } from "@/editor/theme";
 import { PHONE_SCRIPT } from "@/lib/phone";
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <EditorDocument>
       <script dangerouslySetInnerHTML={{ __html: PHONE_SCRIPT }} />
       {children}
+      <Analytics />
     </EditorDocument>
   );
 }

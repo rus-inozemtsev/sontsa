@@ -4,6 +4,7 @@
  */
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/Analytics";
 import { CookieNotice } from "@/components/CookieNotice";
 import type { Content } from "@/lib/content";
 import { VISITOR_SCRIPT } from "@/lib/visitor";
@@ -39,6 +40,7 @@ export function Document({ content, children }: DocumentProps) {
       <body className="bg-background font-sans text-lg text-foreground antialiased">
         {children}
         <CookieNotice content={content} />
+        <Analytics />
       </body>
     </html>
   );

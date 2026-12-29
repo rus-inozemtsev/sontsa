@@ -4,6 +4,7 @@
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-viewport
  */
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@/components/Analytics";
 import { EditorDocument } from "@/editor/EditorDocument";
 import { THEME_COLORS } from "@/editor/theme";
 import { EDITOR_DESCRIPTION, EDITOR_PATH, NAME, SITE_URL } from "@/lib/site";
@@ -24,5 +25,10 @@ export const viewport: Viewport = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <EditorDocument>{children}</EditorDocument>;
+  return (
+    <EditorDocument>
+      {children}
+      <Analytics />
+    </EditorDocument>
+  );
 }

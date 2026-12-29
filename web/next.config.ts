@@ -7,6 +7,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/pageExtensions
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/webpack
  * @see https://rspack.rs/plugins/webpack/split-chunks-plugin#splitchunksminchunks
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
 import { createMDX } from "fumadocs-mdx/next";
 import withRspack from "next-rspack";
@@ -30,6 +31,12 @@ const website: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   webpack: splitPackages,
+  rewrites: () => [
+    {
+      source: "/stats/:path(script.js|api/send)",
+      destination: "http://umami-web:3000/:path",
+    },
+  ],
   redirects: () => [
     {
       source: EDITOR_PATH,

@@ -17,6 +17,7 @@ import { ShortcutsDialog } from "@/editor/ShortcutsDialog";
 import { promptInstall, useInstallWay } from "@/editor/web/install";
 import { InstallDialog } from "@/editor/web/InstallDialog";
 import { DOWNLOAD_URL, openPage } from "@/editor/web/links";
+import { trackDownload } from "@/lib/analytics";
 import { SettingsDialog } from "@/editor/web/SettingsDialog";
 import { getOpenShortcut } from "@/editor/web/shortcuts";
 import { useTranslator } from "@/editor/translator";
@@ -115,7 +116,12 @@ export function AppMenu({ isWide, isPhone = false }: AppMenuProps) {
               </MenuItem>
               <Menu.Separator className="my-1.5 border-t" />
               {IS_MAC && !isPhone && (
-                <MenuItem onClick={() => openPage(DOWNLOAD_URL)}>
+                <MenuItem
+                  onClick={() => {
+                    trackDownload(DOWNLOAD_URL);
+                    openPage(DOWNLOAD_URL);
+                  }}
+                >
                   {t("Download for Mac")}
                 </MenuItem>
               )}
